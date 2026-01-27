@@ -99,4 +99,69 @@ class User extends Authenticatable implements MustVerifyEmail
             ->where('status', 'active')
             ->sum('earned_credit_points');
     }
+
+    /**
+     * Get the admin group permissions for this user (FEL-11).
+     */
+    public function adminGroupPermissions()
+    {
+        return $this->hasMany(AdminGroupPermission::class);
+    }
+
+    /**
+     * Check if admin has permission for a specific user group (FEL-11).
+     *
+     * This method checks if the user has the required permission level for a given user group.
+     * Super admins (role == 'admin') automatically have full access to all groups.
+     *
+     * @param int $userGroupId The user group ID to check
+     * @param string $level The required permission level ('view', 'edit', or 'full')
+     * @return bool True if user has permission, false otherwise
+     */
+    public function hasGroupPermission(int $userGroupId, string $level = 'view'): bool
+    {
+        // Super admins (role == 'admin') have full access to all groups
+        if ($this->role === 'admin') {
+            return true;
+        }
+
+        $levels = ['view' => 1, 'edit' => 2, 'full' => 3];
+        $permission = $this->adminGroupPermissions()
+            ->where('user_group_id', $userGroupId)
+            ->first();
+
+        if (!$permission) {
+            return false;
+        }
+
+        return ($levels[$permission->permission_level] ?? 0) >= ($levels[$level] ?? 0);
+    }
+
+    /**
+     * Get all user groups this admin has access to (FEL-11).
+     *
+     * Super admins get all groups. Limited admins only get their assigned groups.
+     *
+     * @param string $minLevel Minimum permission level required ('view', 'edit', or 'full')
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function getAccessibleUserGroups(string $minLevel = 'view')
+    {
+        // Super admins have access to all groups
+        if ($this->role === 'admin') {
+            return UserGroup::all();
+        }
+
+        $levels = ['view' => 1, 'edit' => 2, 'full' => 3];
+        $minLevelValue = $levels[$minLevel] ?? 1;
+
+        $permittedGroupIds = $this->adminGroupPermissions()
+            ->get()
+            ->filter(function ($permission) use ($levels, $minLevelValue) {
+                return ($levels[$permission->permission_level] ?? 0) >= $minLevelValue;
+            })
+            ->pluck('user_group_id');
+
+        return UserGroup::whereIn('id', $permittedGroupIds)->get();
+    }
 }
