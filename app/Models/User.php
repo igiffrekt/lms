@@ -188,4 +188,12 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->tierAssignments()->orderByDesc('assigned_at');
     }
+
+    /**
+     * Get in-person training registrations for this user (FEL-12).
+     */
+    public function inPersonTrainingRegistrations()
+    {
+        return $this->hasMany(InPersonTrainingRegistration::class);
+    }
 }

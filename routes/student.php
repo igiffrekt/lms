@@ -20,6 +20,7 @@ use App\Http\Controllers\student\ReviewController;
 use App\Http\Controllers\student\WishListController;
 use App\Http\Controllers\student\TutorBookingController;
 use App\Http\Controllers\student\DashboardController;
+use App\Http\Controllers\student\InPersonTrainingController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth'])->group(function () {
@@ -149,6 +150,14 @@ Route::middleware(['auth'])->group(function () {
         Route::get('my-bookings/tution-class/join/{booking_id}', 'join_class')->name('tution_class.join');
 
         Route::post('tutor-review', 'tutor_review')->name('tutor_review');
+    });
+
+    // in-person training
+    Route::controller(InPersonTrainingController::class)->group(function () {
+        Route::get('in-person-trainings', 'index')->name('in.person.trainings');
+        Route::post('in-person-training/{id}/register', 'register')->name('in.person.training.register');
+        Route::post('in-person-training/{id}/cancel', 'cancel')->name('in.person.training.cancel');
+        Route::get('my-training-registrations', 'myRegistrations')->name('my.training.registrations');
     });
 
 });
