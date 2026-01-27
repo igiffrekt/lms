@@ -21,6 +21,7 @@ class Course extends Model
         'instructor_ids',
         'price',
         'credit_points',
+        'min_watch_percentage',
         'target_user_group_id',
         'discount_flag',
         'discounted_price',
@@ -77,6 +78,23 @@ class Course extends Model
     public function getCreditPointsDisplayAttribute()
     {
         return $this->credit_points > 0 ? $this->credit_points . ' pont' : '-';
+    }
+
+    /**
+     * Get minimum watch percentage with human-readable suffix
+     */
+    public function getMinWatchPercentageDisplayAttribute(): string
+    {
+        $percentage = $this->min_watch_percentage ?? 80;
+        return $percentage . '%';
+    }
+
+    /**
+     * Get the effective minimum watch percentage (default to 80 if not set)
+     */
+    public function getEffectiveMinWatchPercentageAttribute(): int
+    {
+        return $this->min_watch_percentage ?? 80;
     }
 
     public function instructors($instructors_ids = array()) {
