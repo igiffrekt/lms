@@ -97,6 +97,29 @@ class Course extends Model
         return $this->min_watch_percentage ?? 80;
     }
 
+    /**
+     * Get the requirements for this course.
+     */
+    public function requirements()
+    {
+        return $this->hasMany(CourseRequirement::class);
+    }
+
+    /**
+     * Get active mandatory requirements for a specific user group.
+     *
+     * @param int|null $userGroupId
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function getMandatoryForGroup($userGroupId)
+    {
+        return $this->requirements()
+            ->active()
+            ->mandatory()
+            ->forUserGroup($userGroupId)
+            ->get();
+    }
+
     public function instructors($instructors_ids = array()) {
         if(!is_array($instructors_ids)){
             $instructors_ids = $instructors_ids ? json_decode($instructors_ids , true) : [];
