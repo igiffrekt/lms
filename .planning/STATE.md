@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-01-27)
 ## Current Position
 
 Phase: 1 of 4 (License & Credit Foundation)
-Plan: 5 of 6 in current phase
-Status: In progress
-Last activity: 2026-01-27 - Completed 01-05-PLAN.md (Automatic Credit Award on Course Completion)
+Plan: 6 of 6 in current phase
+Status: Phase complete
+Last activity: 2026-01-27 - Completed 01-06-PLAN.md (Tier Assignment & In-Person Training)
 
-Progress: [█████░░░░░░] 42%
+Progress: [██████░░░░░] 50%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: ~18 minutes
-- Total execution time: 1.59 hours
+- Total plans completed: 6
+- Average duration: ~15 minutes
+- Total execution time: 1.72 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01 | 5 | 1.59h | 19min |
+| 01 | 6 | 1.72h | 17min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (1.0h), 01-02 (15min), 01-03 (6.5min), 01-04 (7min), 01-05 (6.6min)
-- Trend: Excellent velocity maintained (observer pattern and admin forms well-understood)
+- Last 6 plans: 01-01 (1.0h), 01-02 (15min), 01-03 (6.5min), 01-04 (7min), 01-05 (6.6min), 01-06 (8min)
+- Trend: Excellent velocity - Phase 1 complete in under 2 hours total
 
 *Updated after each plan completion*
 
@@ -44,6 +44,10 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-27 | In-person training capacity (01-06) | Calculate available spots dynamically via accessor | Always accurate, no stale data, simple implementation |
+| 2026-01-27 | Multi-license credit award (01-06) | Award to all active licenses on training completion | User may have multiple licenses, all should benefit from training |
+| 2026-01-27 | Training registration statuses (01-06) | Five-state model: registered/attended/completed/no_show/cancelled | Granular tracking enables accurate reporting and credit award control |
+| 2026-01-27 | Tier history tracking (01-06) | Use valid_until pattern with null for current assignment | Simple query pattern, preserves full history, clear active identification |
 | 2026-01-27 | Course completion detection (01-05) | Observe Watch_history.completed_date instead of Enrollments | Match existing codebase pattern, accurate completion signal |
 | 2026-01-27 | Credit award timing (01-05) | Award immediately via observer pattern | Real-time user feedback, instant license renewal when eligible |
 | 2026-01-27 | Target user group field (01-05) | Add now for Phase 2 content targeting | Prevents future schema changes, foreign key ensures data integrity |
@@ -71,10 +75,10 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-27 22:39 UTC
-Stopped at: Completed 01-05-PLAN.md (Automatic Credit Award on Course Completion) - observer awards credits when users complete courses, admin can set credit values
-Resume file: None - Ready for 01-06 (final foundation task: tier assignments and in-person training)
+Last session: 2026-01-27 22:54 UTC
+Stopped at: Completed 01-06-PLAN.md (Tier Assignment & In-Person Training) - Phase 1 complete! Tier management with history, in-person training with auto-credit awards
+Resume file: None - Phase 1 complete, ready for Phase 2 planning
 
 ---
 *STATE.md initialized: 2026-01-27*
-*Last updated: 2026-01-27*
+*Last updated: 2026-01-27 22:54 UTC*
