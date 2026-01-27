@@ -49,11 +49,14 @@ Plans:
   3. Kotelezo tananyagok megjelennek a felhasznalo csoportjahoz rendelve
   4. Felhasznalo tud fizetni Stripe/Google Pay/Apple Pay-jel
   5. Fizetes utan a tananyag elerhetove valik es "zoldre valt"
-**Plans**: TBD
+**Plans**: 5 plans in 2 waves
 
 Plans:
-- [ ] 02-01: TBD during planning
-- [ ] 02-02: TBD during planning
+- [ ] 02-01-PLAN.md - Course requirements system (mandatory/optional, time-bound, user group targeting)
+- [ ] 02-02-PLAN.md - Video watch verification (80% uninterrupted tracking, credit award integration)
+- [ ] 02-03-PLAN.md - Stripe Checkout with Google Pay/Apple Pay support
+- [ ] 02-04-PLAN.md - Content access control (visual indicators, middleware, enrollment status)
+- [ ] 02-05-PLAN.md - Vimeo domain restriction configuration and guidance
 
 ### Phase 3: Advanced Exam System
 **Goal**: Sport-specific exam system with question bank, scheduling, and specialized grading
@@ -93,8 +96,8 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. License & Credit Foundation | 6/6 | ✓ Complete | 2026-01-28 |
-| 2. Content & Payment | 0/TBD | Not started | - |
+| 1. License & Credit Foundation | 6/6 | Complete | 2026-01-28 |
+| 2. Content & Payment | 0/5 | Planned | - |
 | 3. Advanced Exam System | 0/TBD | Not started | - |
 | 4. Completion & Polish | 0/TBD | Not started | - |
 
