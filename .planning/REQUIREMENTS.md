@@ -141,81 +141,82 @@
 
 ## Traceability
 
-| Requirement | Phase | Status |
-|-------------|-------|--------|
-| LIC-01 | Phase 1 | Complete |
-| LIC-02 | Phase 1 | Complete |
-| LIC-03 | Phase 1 | Complete |
-| LIC-04 | Phase 1 | Complete |
-| LIC-05 | Phase 1 | Complete |
-| LIC-06 | Phase 1 | Complete |
-| LIC-07 | Phase 1 | Complete |
-| LIC-08 | Phase 1 | Complete |
-| VIZ-01 | Phase 3 | Pending |
-| VIZ-02 | Phase 3 | Pending |
-| VIZ-03 | Phase 3 | Pending |
-| VIZ-04 | Phase 3 | Pending |
-| VIZ-05 | Phase 3 | Pending |
-| VIZ-06 | Phase 3 | Pending |
-| VIZ-07 | Phase 3 | Pending |
-| VIZ-08 | Phase 3 | Pending |
-| VIZ-09 | Phase 3 | Pending |
-| VIZ-10 | Phase 3 | Pending |
-| VIZ-11 | Phase 3 | Pending |
-| VIZ-12 | Phase 3 | Pending |
-| VIZ-13 | Phase 3 | Pending |
-| VIZ-14 | Phase 3 | Pending |
-| VIZ-15 | Phase 3 | Pending |
-| VIZ-16 | Phase 3 | Pending |
-| VIZ-17 | Phase 3 | Pending |
-| VIZ-18 | Phase 3 | Pending |
-| VIZ-19 | Phase 3 | Pending |
-| VIZ-20 | Phase 3 | Pending |
-| VIZ-21 | Phase 3 | Pending |
-| VIZ-22 | Phase 3 | Pending |
-| TAN-01 | Phase 2 | Pending |
-| TAN-02 | Phase 2 | Pending |
-| TAN-03 | Phase 2 | Pending |
-| TAN-04 | Phase 2 | Pending |
-| TAN-05 | Phase 2 | Pending |
-| TAN-06 | Phase 2 | Pending |
-| TAN-07 | Phase 2 | Pending |
-| TAN-08 | Phase 2 | Pending |
-| TAN-09 | Phase 2 | Pending |
-| TAN-10 | Phase 2 | Pending |
-| FEL-01 | Phase 1 | Complete |
-| FEL-02 | Phase 1 | Complete |
-| FEL-03 | Phase 1 | Complete |
-| FEL-04 | Phase 1 | Complete |
-| FEL-05 | Phase 1 | Complete |
-| FEL-06 | Phase 1 | Complete |
-| FEL-07 | Phase 1 | Complete |
-| FEL-08 | Phase 1 | Complete |
-| FEL-09 | Phase 1 | Complete |
-| FEL-10 | Phase 1 | Complete |
-| FEL-11 | Phase 1 | Complete |
-| FEL-12 | Phase 1 | Complete |
-| FEL-13 | Phase 1 | Complete |
-| FIZ-01 | Phase 2 | Pending |
-| FIZ-02 | Phase 2 | Pending |
-| FIZ-03 | Phase 2 | Pending |
-| FIZ-04 | Phase 2 | Pending |
-| FIZ-05 | Phase 2 | Pending |
-| FIZ-06 | Phase 2 | Pending |
-| OKL-01 | Phase 4 | Pending |
-| OKL-02 | Phase 4 | Pending |
-| ERT-01 | Phase 4 | Pending |
-| ALA-01 | Phase 4 | Pending |
-| ALA-02 | Phase 1 | Complete |
-| ALA-03 | Phase 1 | Complete |
-| ALA-04 | Phase 4 | Pending |
-| ALA-05 | Phase 4 | Pending |
+| Requirement | Phase | Status | Notes |
+|-------------|-------|--------|-------|
+| LIC-01 | Phase 1 | Complete | |
+| LIC-02 | Phase 1 | Complete | |
+| LIC-03 | Phase 1 | Complete | |
+| LIC-04 | Phase 1 | Complete | |
+| LIC-05 | Phase 1 | Complete | |
+| LIC-06 | Phase 1 | Complete | |
+| LIC-07 | Phase 1 | Complete | |
+| LIC-08 | Phase 1 | Complete | |
+| VIZ-01 | Phase 3 | Pending | |
+| VIZ-02 | Phase 3 | Pending | |
+| VIZ-03 | Phase 3 | Pending | |
+| VIZ-04 | Phase 3 | Pending | |
+| VIZ-05 | Phase 3 | Pending | |
+| VIZ-06 | Phase 3 | Pending | |
+| VIZ-07 | Phase 3 | Pending | |
+| VIZ-08 | Phase 3 | Pending | |
+| VIZ-09 | Phase 3 | Pending | |
+| VIZ-10 | Phase 3 | Pending | |
+| VIZ-11 | Phase 3 | Pending | |
+| VIZ-12 | Phase 3 | Pending | |
+| VIZ-13 | Phase 3 | Pending | |
+| VIZ-14 | Phase 3 | Pending | |
+| VIZ-15 | Phase 3 | Pending | |
+| VIZ-16 | Phase 3 | Pending | |
+| VIZ-17 | Phase 3 | Pending | |
+| VIZ-18 | Phase 3 | Pending | |
+| VIZ-19 | Phase 3 | Pending | |
+| VIZ-20 | Phase 3 | Pending | |
+| VIZ-21 | Phase 3 | Pending | |
+| VIZ-22 | Phase 3 | Pending | |
+| TAN-01 | Phase 2 | Pending | 02-05: Vimeo domain restriction |
+| TAN-02 | Existing | Complete | Already in Academy LMS (document_type_lesson) |
+| TAN-03 | Existing | Complete | Already in Academy LMS (search + categories) |
+| TAN-04 | Phase 2 | Pending | 02-02: 80% watch verification |
+| TAN-05 | Phase 2 | Pending | 02-01: Course requirements |
+| TAN-06 | Phase 2 | Pending | 02-01: Optional/mandatory marking |
+| TAN-07 | Phase 2 | Pending | 02-01: Time-bound requirements |
+| TAN-08 | Phase 1 | Complete | 01-05: credit_points field + edit_pricing.blade.php |
+| TAN-09 | Phase 2 | Pending | 02-02: Re-watch without duplicate credit |
+| TAN-10 | Phase 3 | Deferred | Requires quiz/exam infrastructure |
+| FEL-01 | Phase 1 | Complete | |
+| FEL-02 | Phase 1 | Complete | |
+| FEL-03 | Phase 1 | Complete | |
+| FEL-04 | Phase 1 | Complete | |
+| FEL-05 | Phase 1 | Complete | |
+| FEL-06 | Phase 1 | Complete | |
+| FEL-07 | Phase 1 | Complete | |
+| FEL-08 | Phase 1 | Complete | |
+| FEL-09 | Phase 1 | Complete | |
+| FEL-10 | Phase 1 | Complete | |
+| FEL-11 | Phase 1 | Complete | |
+| FEL-12 | Phase 1 | Complete | |
+| FEL-13 | Phase 1 | Complete | |
+| FIZ-01 | Phase 2 | Pending | 02-03: Stripe Checkout |
+| FIZ-02 | Phase 2 | Pending | 02-03: Google Pay via Stripe |
+| FIZ-03 | Phase 2 | Pending | 02-03: Apple Pay via Stripe |
+| FIZ-04 | Phase 2 | Pending | 02-03, 02-04: Payment flow |
+| FIZ-05 | Future | Deferred | Per-lecture payment - needs separate scoping |
+| FIZ-06 | Phase 2 | Pending | 02-04: Visual access indicators |
+| OKL-01 | Phase 4 | Pending | |
+| OKL-02 | Phase 4 | Pending | |
+| ERT-01 | Phase 4 | Pending | |
+| ALA-01 | Phase 4 | Pending | |
+| ALA-02 | Phase 1 | Complete | |
+| ALA-03 | Phase 1 | Complete | |
+| ALA-04 | Phase 4 | Pending | |
+| ALA-05 | Phase 4 | Pending | |
 
 **Coverage:**
 - v1 requirements: 57 total
-- Mapped to phases: 57
-- Unmapped: 0
+- Mapped to phases: 55
+- Already covered by existing Academy LMS: 2 (TAN-02, TAN-03)
+- Deferred to future: 2 (TAN-10 to Phase 3, FIZ-05 to future phase)
 
 ---
 *Requirements defined: 2025-01-27*
-*Last updated: 2026-01-28 - Phase 1 requirements marked Complete*
+*Last updated: 2026-01-28 - Phase 2 plan revision (TAN-02, TAN-03, TAN-08 clarified)*
