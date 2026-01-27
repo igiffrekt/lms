@@ -164,4 +164,28 @@ class User extends Authenticatable implements MustVerifyEmail
 
         return UserGroup::whereIn('id', $permittedGroupIds)->get();
     }
+
+    /**
+     * Get all tier assignments for this user (FEL-09).
+     */
+    public function tierAssignments()
+    {
+        return $this->hasMany(TierAssignment::class);
+    }
+
+    /**
+     * Get the current tier assignment for this user (FEL-08).
+     */
+    public function currentTier()
+    {
+        return $this->hasOne(TierAssignment::class)->whereNull('valid_until');
+    }
+
+    /**
+     * Get tier assignment history (FEL-09).
+     */
+    public function tierHistory()
+    {
+        return $this->tierAssignments()->orderByDesc('assigned_at');
+    }
 }
