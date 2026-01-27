@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-01-27)
 ## Current Position
 
 Phase: 1 of 4 (License & Credit Foundation)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-01-27 - Roadmap created with 4 phases covering 57 requirements
+Plan: 1 of 6 in current phase
+Status: In progress
+Last activity: 2026-01-27 - Completed 01-01-PLAN.md (Database Foundation)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] 10%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: N/A
-- Total execution time: 0.0 hours
+- Total plans completed: 1
+- Average duration: ~1 hour
+- Total execution time: 1.0 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01 | 1 | 1.0h | 1.0h |
 
 **Recent Trend:**
-- Last 5 plans: N/A
-- Trend: No data yet
+- Last 5 plans: 01-01 (1.0h)
+- Trend: First plan completed
 
 *Updated after each plan completion*
 
@@ -42,9 +42,13 @@ Progress: [░░░░░░░░░░] 0%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- Initialization: Meglévő Academy LMS bővítése (faster than building from scratch)
-- Initialization: Önálló rendszer először, BO integráció később (API még nem ismert)
-- Roadmap: 4 phases derived from requirements - License system first (core value), then content/payment, exams, completion
+| Date | Context | Decision | Impact |
+|------|---------|----------|--------|
+| 2026-01-27 | License-user relationship (01-01) | Use unique constraint on [user_id, license_type_id] | Prevents duplicate licenses per user at database level |
+| 2026-01-27 | Credit point tracking (01-01) | Store earned_credit_points on user_licenses table | Faster queries, denormalized but validated against transactions |
+| 2026-01-27 | User group assignment (01-01) | Nullable foreign key user_group_id | Users can exist without group assignment initially |
+| Initial | Meglévő Academy LMS bővítése | Extend existing system | Faster than building from scratch |
+| Initial | Önálló rendszer először, BO integráció később | Build standalone first | API még nem ismert |
 
 ### Pending Todos
 
@@ -57,8 +61,8 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-27
-Stopped at: Roadmap and STATE.md created, ready to begin Phase 1 planning
-Resume file: None
+Stopped at: Completed 01-01-PLAN.md (Database Foundation) - migrations and models created
+Resume file: None - Ready for 01-02 (License Management Service)
 
 ---
 *STATE.md initialized: 2026-01-27*
