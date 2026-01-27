@@ -513,4 +513,15 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::get('user-license/{id}/manual-credit', 'manualCredit')->name('user-license.manual-credit');
         Route::post('user-license/{id}/manual-credit', 'storeManualCredit')->name('user-license.store-manual-credit');
     });
+
+    // Tier Assignments (License-Credit Foundation)
+    Route::controller(\App\Http\Controllers\Admin\TierAssignmentController::class)->group(function () {
+        Route::get('tier-assignments', 'index')->name('tier.assignments');
+        Route::post('tier-assignment/assign', 'assign')->name('tier.assignment.assign');
+        Route::get('tier-assignment/history/{userId}', 'history')->name('tier.assignment.history');
+        Route::get('tiers', 'tiers')->name('tiers');
+        Route::post('tier/store', 'storeTier')->name('tier.store');
+        Route::post('tier/update/{id}', 'updateTier')->name('tier.update');
+        Route::get('tier/delete/{id}', 'deleteTier')->name('tier.delete');
+    });
 });
