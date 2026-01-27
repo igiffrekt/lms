@@ -24,28 +24,31 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Depends on**: Existing Academy LMS foundation (users, courses, quizzes already built)
 **Requirements**: LIC-01, LIC-02, LIC-03, LIC-04, LIC-05, LIC-06, LIC-07, LIC-08, FEL-01, FEL-02, FEL-03, FEL-04, FEL-05, FEL-06, FEL-07, FEL-08, FEL-09, FEL-10, FEL-11, FEL-12, FEL-13, ALA-02, ALA-03
 **Success Criteria** (what must be TRUE):
-  1. Felhasználó látja dashboardon minden licencét (név, érvényesség, szükséges/megszerzett pontok)
-  2. Tananyag megnézése után automatikusan jóváírásra kerül a kreditpont
-  3. Sikeres kreditpont teljesítés után licenc automatikusan megújul
-  4. Admin tud manuálisan kreditpontot jóváírni külső elismerésekre
-  5. Felhasználó kategorizálható 7 csoportba (edző, játékvezető, versenybíró, stb.)
-**Plans**: TBD
+  1. Felhasznalo latja dashboardon minden licencet (nev, ervenysseg, szukseges/megszerzett pontok)
+  2. Tananyag megnezese utan automatikusan jovairasra kerul a kreditpont
+  3. Sikeres kreditpont teljesites utan licenc automatikusan megujul
+  4. Admin tud manualisan kreditpontot jovairni kulso elismeresekre
+  5. Felhasznalo kategorizalhato 7 csoportba (edzo, jatekvezetok, versenybirok, stb.)
+**Plans**: 6 plans in 4 waves
 
 Plans:
-- [ ] 01-01: TBD during planning
-- [ ] 01-02: TBD during planning
-- [ ] 01-03: TBD during planning
+- [ ] 01-01-PLAN.md - Database foundation (license types, user licenses, credit transactions, user groups)
+- [ ] 01-02-PLAN.md - Seeders and admin CRUD for user groups and license types
+- [ ] 01-03-PLAN.md - License and credit point services + admin user license management
+- [ ] 01-04-PLAN.md - Student dashboard with license status + admin user group assignment
+- [ ] 01-05-PLAN.md - Automatic credit point award on course completion
+- [ ] 01-06-PLAN.md - Tier assignments (keretbesorolas) and in-person training management
 
 ### Phase 2: Content & Payment
 **Goal**: Users can access specialized content with credit point tracking and pay for courses
 **Depends on**: Phase 1 (licenses and user groups must exist)
 **Requirements**: TAN-01, TAN-02, TAN-03, TAN-04, TAN-05, TAN-06, TAN-07, TAN-08, TAN-09, TAN-10, FIZ-01, FIZ-02, FIZ-03, FIZ-04, FIZ-05, FIZ-06
 **Success Criteria** (what must be TRUE):
-  1. Videók Vimeo-ról jelennek meg domain-korlátozással
-  2. Rendszer ellenőrzi a videó 80%-ának megszakítás nélküli megnézését
-  3. Kötelező tananyagok megjelennek a felhasználó csoportjához rendelve
-  4. Felhasználó tud fizetni Stripe/Google Pay/Apple Pay-jel
-  5. Fizetés után a tananyag elérhetővé válik és "zöldre vált"
+  1. Videok Vimeo-rol jelennek meg domain-korlatozassal
+  2. Rendszer ellenorzi a video 80%-anak megszakitas nelkuli megnezeeset
+  3. Kotelezo tananyagok megjelennek a felhasznalo csoportjahoz rendelve
+  4. Felhasznalo tud fizetni Stripe/Google Pay/Apple Pay-jel
+  5. Fizetes utan a tananyag elerhetove valik es "zoldre valt"
 **Plans**: TBD
 
 Plans:
@@ -57,11 +60,11 @@ Plans:
 **Depends on**: Phase 1 (credit points awarded on exam completion), Phase 2 (content for exam prep)
 **Requirements**: VIZ-01, VIZ-02, VIZ-03, VIZ-04, VIZ-05, VIZ-06, VIZ-07, VIZ-08, VIZ-09, VIZ-10, VIZ-11, VIZ-12, VIZ-13, VIZ-14, VIZ-15, VIZ-16, VIZ-17, VIZ-18, VIZ-19, VIZ-20, VIZ-21, VIZ-22
 **Success Criteria** (what must be TRUE):
-  1. Admin tud vizsgát időzíteni (kezdés-vége időpont) és típust beállítani
-  2. Kérdésbank kezelése működik szöveges és videós kérdésekkel
-  3. Excel-ből importálhatók a kérdések kategorizálással és nehézségi fokkal
-  4. Véletlenszerű kérdés kiválasztás működik szűrőkkel (kategória, nehézség)
-  5. Vizsgázó látja az időkorlátot, haladást, és azonnali eredményt kap befejezéskor
+  1. Admin tud vizsgat idoziteni (kezdes-vege idopont) es tipust beallitani
+  2. Kerdesbank kezelese mukodik szoveges es videos kerdesekkel
+  3. Excel-bol importalhatok a kerdesek kategorizalassal es nehezsegi fokkal
+  4. Veletlenszeru kerdes kivalasztas mukodik szurokkel (kategoria, nehezseg)
+  5. Vizsgazo latja az idokorlatot, haladast, es azonnali eredmenyt kap befejezekor
 **Plans**: TBD
 
 Plans:
@@ -74,10 +77,10 @@ Plans:
 **Depends on**: Phase 3 (certificates awarded after exams/courses)
 **Requirements**: OKL-01, OKL-02, ERT-01, ALA-01, ALA-04, ALA-05
 **Success Criteria** (what must be TRUE):
-  1. Kurzus teljesítésekor oklevél generálódik PDF formátumban
-  2. Felhasználó kap push értesítést böngészőben
-  3. Rendszer működik reszponzívan mobilon és tableten
-  4. Online felhasználói útmutató elérhető
+  1. Kurzus teljesitesekor oklevel generalodik PDF formatumban
+  2. Felhasznalo kap push ertesitest bongeszouben
+  3. Rendszer mukodik reszponzivan mobilon es tableten
+  4. Online felhasznaloi utmutato elerheto
 **Plans**: TBD
 
 Plans:
@@ -86,11 +89,11 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. License & Credit Foundation | 0/TBD | Not started | - |
+| 1. License & Credit Foundation | 0/6 | Planned | - |
 | 2. Content & Payment | 0/TBD | Not started | - |
 | 3. Advanced Exam System | 0/TBD | Not started | - |
 | 4. Completion & Polish | 0/TBD | Not started | - |
