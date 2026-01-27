@@ -500,4 +500,17 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::post('license-type/update/{id}', 'update')->name('license-type.update');
         Route::get('license-type/delete/{id}', 'delete')->name('license-type.delete');
     });
+
+    // User Licenses (License-Credit Foundation)
+    Route::controller(\App\Http\Controllers\Admin\UserLicenseController::class)->group(function () {
+        Route::get('user-licenses', 'index')->name('user-licenses.index');
+        Route::get('user-license/create', 'create')->name('user-license.create');
+        Route::post('user-license/store', 'store')->name('user-license.store');
+        Route::get('user-license/{id}', 'show')->name('user-license.show');
+        Route::get('user-license/edit/{id}', 'edit')->name('user-license.edit');
+        Route::post('user-license/update/{id}', 'update')->name('user-license.update');
+        Route::get('user-license/delete/{id}', 'delete')->name('user-license.delete');
+        Route::get('user-license/{id}/manual-credit', 'manualCredit')->name('user-license.manual-credit');
+        Route::post('user-license/{id}/manual-credit', 'storeManualCredit')->name('user-license.store-manual-credit');
+    });
 });
