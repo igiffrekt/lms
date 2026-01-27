@@ -524,4 +524,18 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::post('tier/update/{id}', 'updateTier')->name('tier.update');
         Route::get('tier/delete/{id}', 'deleteTier')->name('tier.delete');
     });
+
+    // In-Person Trainings (License-Credit Foundation)
+    Route::controller(\App\Http\Controllers\Admin\InPersonTrainingController::class)->group(function () {
+        Route::get('in-person-trainings', 'index')->name('in.person.trainings');
+        Route::get('in-person-training/create', 'create')->name('in.person.training.create');
+        Route::post('in-person-training/store', 'store')->name('in.person.training.store');
+        Route::get('in-person-training/edit/{id}', 'edit')->name('in.person.training.edit');
+        Route::post('in-person-training/update/{id}', 'update')->name('in.person.training.update');
+        Route::get('in-person-training/delete/{id}', 'delete')->name('in.person.training.delete');
+        Route::get('in-person-training/{id}/registrations', 'registrations')->name('in.person.training.registrations');
+        Route::post('in-person-training/registration/{id}/complete', 'markComplete')->name('in.person.training.complete');
+        Route::post('in-person-training/registration/{id}/attended', 'markAttended')->name('in.person.training.attended');
+        Route::post('in-person-training/registration/{id}/no-show', 'markNoShow')->name('in.person.training.no.show');
+    });
 });
