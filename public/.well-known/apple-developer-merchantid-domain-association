@@ -1,0 +1,17 @@
+# Apple Pay Domain Verification File
+# ===================================
+#
+# This file is required for Apple Pay to work with Stripe Checkout.
+#
+# SETUP INSTRUCTIONS:
+# 1. Go to Stripe Dashboard -> Settings -> Payment methods -> Apple Pay
+# 2. Click "Add new domain" and enter your domain name
+# 3. Download the verification file from Stripe
+# 4. Replace this placeholder content with the downloaded file content
+#
+# The verification file content will look like a long alphanumeric string.
+#
+# For more information, see:
+# https://stripe.com/docs/stripe-js/elements/payment-request-button#verifying-your-domain-with-apple-pay
+#
+# PLACEHOLDER - Replace with actual verification content from Stripe Dashboard
