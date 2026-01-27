@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-01-27)
 ## Current Position
 
 Phase: 1 of 4 (License & Credit Foundation)
-Plan: 4 of 6 in current phase
+Plan: 5 of 6 in current phase
 Status: In progress
-Last activity: 2026-01-27 - Completed 01-04-PLAN.md (Student Dashboard & License UI)
+Last activity: 2026-01-27 - Completed 01-05-PLAN.md (Automatic Credit Award on Course Completion)
 
-Progress: [████░░░░░░] 40%
+Progress: [█████░░░░░░] 42%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: ~20 minutes
-- Total execution time: 1.48 hours
+- Total plans completed: 5
+- Average duration: ~18 minutes
+- Total execution time: 1.59 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01 | 4 | 1.48h | 22min |
+| 01 | 5 | 1.59h | 19min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (1.0h), 01-02 (15min), 01-03 (6.5min), 01-04 (7min)
-- Trend: Maintaining high velocity (UI tasks also fast with clear requirements)
+- Last 5 plans: 01-01 (1.0h), 01-02 (15min), 01-03 (6.5min), 01-04 (7min), 01-05 (6.6min)
+- Trend: Excellent velocity maintained (observer pattern and admin forms well-understood)
 
 *Updated after each plan completion*
 
@@ -44,6 +44,9 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-27 | Course completion detection (01-05) | Observe Watch_history.completed_date instead of Enrollments | Match existing codebase pattern, accurate completion signal |
+| 2026-01-27 | Credit award timing (01-05) | Award immediately via observer pattern | Real-time user feedback, instant license renewal when eligible |
+| 2026-01-27 | Target user group field (01-05) | Add now for Phase 2 content targeting | Prevents future schema changes, foreign key ensures data integrity |
 | 2026-01-27 | Dashboard view path structure (01-04) | Use dynamic theme-based paths matching MyCoursesController pattern | Dashboard works with any active frontend theme |
 | 2026-01-27 | User group assignment UI (01-04) | Add dropdown to Basic tab in student forms | Simple admin workflow, no separate group management screen needed |
 | 2026-01-27 | Service layer architecture (01-03) | Create dedicated service classes separate from controllers | Business logic reusable across controllers, commands, jobs, and API |
@@ -68,9 +71,9 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-27 23:39 UTC
-Stopped at: Completed 01-04-PLAN.md (Student Dashboard & License UI) - student can view licenses with progress, admin can assign groups
-Resume file: None - Ready for 01-05 or 01-06 (remaining foundation tasks)
+Last session: 2026-01-27 22:39 UTC
+Stopped at: Completed 01-05-PLAN.md (Automatic Credit Award on Course Completion) - observer awards credits when users complete courses, admin can set credit values
+Resume file: None - Ready for 01-06 (final foundation task: tier assignments and in-person training)
 
 ---
 *STATE.md initialized: 2026-01-27*
