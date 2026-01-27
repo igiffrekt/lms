@@ -12,7 +12,7 @@ Transform the existing Academy LMS into a sport-specific learning platform for t
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: License & Credit Foundation** - Core license-credit system with user groups
+- [x] **Phase 1: License & Credit Foundation** - Core license-credit system with user groups
 - [ ] **Phase 2: Content & Payment** - Enhanced content management and payment integration
 - [ ] **Phase 3: Advanced Exam System** - Sport-specific exam features with question bank
 - [ ] **Phase 4: Completion & Polish** - Certificates, notifications, and documentation
@@ -32,12 +32,12 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 6 plans in 4 waves
 
 Plans:
-- [ ] 01-01-PLAN.md - Database foundation (license types, user licenses, credit transactions, user groups)
-- [ ] 01-02-PLAN.md - Seeders and admin CRUD for user groups and license types
-- [ ] 01-03-PLAN.md - License and credit point services + admin user license management
-- [ ] 01-04-PLAN.md - Student dashboard with license status + admin user group assignment
-- [ ] 01-05-PLAN.md - Automatic credit point award on course completion
-- [ ] 01-06-PLAN.md - Tier assignments (keretbesorolas) and in-person training management
+- [x] 01-01-PLAN.md - Database foundation (license types, user licenses, credit transactions, user groups)
+- [x] 01-02-PLAN.md - Seeders and admin CRUD for user groups and license types
+- [x] 01-03-PLAN.md - License and credit point services + admin user license management
+- [x] 01-04-PLAN.md - Student dashboard with license status + admin user group assignment
+- [x] 01-05-PLAN.md - Automatic credit point award on course completion
+- [x] 01-06-PLAN.md - Tier assignments (keretbesorolas) and in-person training management
 
 ### Phase 2: Content & Payment
 **Goal**: Users can access specialized content with credit point tracking and pay for courses
@@ -93,11 +93,11 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. License & Credit Foundation | 0/6 | Planned | - |
+| 1. License & Credit Foundation | 6/6 | ✓ Complete | 2026-01-28 |
 | 2. Content & Payment | 0/TBD | Not started | - |
 | 3. Advanced Exam System | 0/TBD | Not started | - |
 | 4. Completion & Polish | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-01-27*
-*Last updated: 2026-01-27*
+*Last updated: 2026-01-28*
