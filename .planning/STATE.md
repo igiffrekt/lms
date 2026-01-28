@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-01-27)
 ## Current Position
 
 Phase: 2 of 4 (Content & Payment)
-Plan: 2 of 5 in current phase (02-02, 02-03 complete)
+Plan: 3 of 5 in current phase (02-01, 02-02, 02-03 complete)
 Status: In progress
-Last activity: 2026-01-28 - Completed 02-02-PLAN.md (Video Watch Verification)
+Last activity: 2026-01-28 - Completed 02-01-PLAN.md (Course Requirements System)
 
-Progress: [████░░░░░░] 36% (8/22 plans)
+Progress: [████░░░░░░] 41% (9/22 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: ~13 minutes
-- Total execution time: ~2 hours
+- Total plans completed: 9
+- Average duration: ~15 minutes
+- Total execution time: ~2.5 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01 | 6 | 1.72h | 17min |
-| 02 | 2 | 24min | 12min |
+| 02 | 3 | 1.15h | 23min |
 
 **Recent Trend:**
-- Last 8 plans: 01-03 (6.5min), 01-04 (7min), 01-05 (6.6min), 01-06 (8min), 02-03 (12min), 02-02 (12min)
-- Trend: Excellent velocity - maintaining ~10min average
+- Last 6 plans: 01-05 (6.6min), 01-06 (8min), 02-03 (12min), 02-02 (12min), 02-01 (45min)
+- Trend: Steady progress - 02-01 longer due to continuation of interrupted session
 
 *Updated after each plan completion*
 
@@ -45,6 +45,8 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-28 | Null user_group_id semantics (02-01) | null means requirement applies to ALL groups | Simplifies admin workflow for federation-wide requirements |
+| 2026-01-28 | Completion detection in mandatory view (02-01) | Use Watch_history.completed_date | Matches 01-05 pattern for consistent completion detection |
 | 2026-01-28 | Video verification thresholds (02-02) | Gap detection 15s, pause threshold 30s | Balance between strict tracking and user-friendly tolerance |
 | 2026-01-28 | Non-video lesson verification (02-02) | Auto-verify text/PDF/document lessons on course completion | Only video content requires continuous watch tracking |
 | 2026-01-28 | Document-only courses (02-02) | Award credits immediately without video verification | Courses without video don't need watch verification |
@@ -82,7 +84,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 02-02-PLAN.md (Video Watch Verification). Phase 2 progress: 2/5 plans.
+Stopped at: Completed 02-01-PLAN.md (Course Requirements System). Phase 2 progress: 3/5 plans.
 Resume file: None
 
 ---
