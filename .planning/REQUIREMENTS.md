@@ -173,15 +173,15 @@
 | VIZ-20 | Phase 3 | Pending | |
 | VIZ-21 | Phase 3 | Pending | |
 | VIZ-22 | Phase 3 | Pending | |
-| TAN-01 | Phase 2 | Pending | 02-05: Vimeo domain restriction |
+| TAN-01 | Phase 2 | Complete | 02-05: Vimeo domain restriction |
 | TAN-02 | Existing | Complete | Already in Academy LMS (document_type_lesson) |
 | TAN-03 | Existing | Complete | Already in Academy LMS (search + categories) |
-| TAN-04 | Phase 2 | Pending | 02-02: 80% watch verification |
-| TAN-05 | Phase 2 | Pending | 02-01: Course requirements |
-| TAN-06 | Phase 2 | Pending | 02-01: Optional/mandatory marking |
-| TAN-07 | Phase 2 | Pending | 02-01: Time-bound requirements |
+| TAN-04 | Phase 2 | Complete | 02-02: 80% watch verification |
+| TAN-05 | Phase 2 | Complete | 02-01: Course requirements |
+| TAN-06 | Phase 2 | Complete | 02-01: Optional/mandatory marking |
+| TAN-07 | Phase 2 | Complete | 02-01: Time-bound requirements |
 | TAN-08 | Phase 1 | Complete | 01-05: credit_points field + edit_pricing.blade.php |
-| TAN-09 | Phase 2 | Pending | 02-02: Re-watch without duplicate credit |
+| TAN-09 | Phase 2 | Complete | 02-02: Re-watch without duplicate credit |
 | TAN-10 | Phase 3 | Deferred | Requires quiz/exam infrastructure |
 | FEL-01 | Phase 1 | Complete | |
 | FEL-02 | Phase 1 | Complete | |
@@ -196,12 +196,12 @@
 | FEL-11 | Phase 1 | Complete | |
 | FEL-12 | Phase 1 | Complete | |
 | FEL-13 | Phase 1 | Complete | |
-| FIZ-01 | Phase 2 | Pending | 02-03: Stripe Checkout |
-| FIZ-02 | Phase 2 | Pending | 02-03: Google Pay via Stripe |
-| FIZ-03 | Phase 2 | Pending | 02-03: Apple Pay via Stripe |
-| FIZ-04 | Phase 2 | Pending | 02-03, 02-04: Payment flow |
+| FIZ-01 | Phase 2 | Complete | 02-03: Stripe Checkout |
+| FIZ-02 | Phase 2 | Complete | 02-03: Google Pay via Stripe |
+| FIZ-03 | Phase 2 | Complete | 02-03: Apple Pay via Stripe |
+| FIZ-04 | Phase 2 | Complete | 02-03, 02-04: Payment flow |
 | FIZ-05 | Future | Deferred | Per-lecture payment - needs separate scoping |
-| FIZ-06 | Phase 2 | Pending | 02-04: Visual access indicators |
+| FIZ-06 | Phase 2 | Complete | 02-04: Visual access indicators |
 | OKL-01 | Phase 4 | Pending | |
 | OKL-02 | Phase 4 | Pending | |
 | ERT-01 | Phase 4 | Pending | |

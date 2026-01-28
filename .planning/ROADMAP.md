@@ -13,7 +13,7 @@ Transform the existing Academy LMS into a sport-specific learning platform for t
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: License & Credit Foundation** - Core license-credit system with user groups
-- [ ] **Phase 2: Content & Payment** - Enhanced content management and payment integration
+- [x] **Phase 2: Content & Payment** - Enhanced content management and payment integration
 - [ ] **Phase 3: Advanced Exam System** - Sport-specific exam features with question bank
 - [ ] **Phase 4: Completion & Polish** - Certificates, notifications, and documentation
 
@@ -52,11 +52,11 @@ Plans:
 **Plans**: 5 plans in 2 waves
 
 Plans:
-- [ ] 02-01-PLAN.md - Course requirements system (mandatory/optional, time-bound, user group targeting)
-- [ ] 02-02-PLAN.md - Video watch verification (80% uninterrupted tracking, credit award integration)
-- [ ] 02-03-PLAN.md - Stripe Checkout with Google Pay/Apple Pay support
-- [ ] 02-04-PLAN.md - Content access control (visual indicators, middleware, enrollment status)
-- [ ] 02-05-PLAN.md - Vimeo domain restriction configuration and guidance
+- [x] 02-01-PLAN.md - Course requirements system (mandatory/optional, time-bound, user group targeting)
+- [x] 02-02-PLAN.md - Video watch verification (80% uninterrupted tracking, credit award integration)
+- [x] 02-03-PLAN.md - Stripe Checkout with Google Pay/Apple Pay support
+- [x] 02-04-PLAN.md - Content access control (visual indicators, middleware, enrollment status)
+- [x] 02-05-PLAN.md - Vimeo domain restriction configuration and guidance
 
 ### Phase 3: Advanced Exam System
 **Goal**: Sport-specific exam system with question bank, scheduling, and specialized grading
@@ -97,7 +97,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. License & Credit Foundation | 6/6 | Complete | 2026-01-28 |
-| 2. Content & Payment | 0/5 | Planned | - |
+| 2. Content & Payment | 5/5 | Complete | 2026-01-28 |
 | 3. Advanced Exam System | 0/TBD | Not started | - |
 | 4. Completion & Polish | 0/TBD | Not started | - |
 
