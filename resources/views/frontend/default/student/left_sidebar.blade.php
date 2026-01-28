@@ -50,6 +50,13 @@
                     </a>
                 </li>
 
+                <li class="@if (str_starts_with($current_route, 'student.exam')) active @endif">
+                    <a href="{{ route('student.exam.index') }}">
+                        <i class="fi-rr-diploma text-23px me-3 ms-1"></i>
+                        {{ get_phrase('Vizsgak') }}
+                    </a>
+                </li>
+
                 <li class="@if ($current_route == 'my.bootcamps' || $current_route == 'my.bootcamp.details' || $current_route == 'my.bootcamp.invoice') active @endif">
                     <a href="{{ route('my.bootcamps') }}">
                         <i class="fi-rr-video-camera text-23px me-3 ms-1"></i>
