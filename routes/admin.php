@@ -244,6 +244,10 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::get('notification_settings', 'notification_settings')->name('notification.settings');
         Route::any('notification_settings/store/{param1}/{id?}', 'notification_settings_store')->name('notification.settings.store');
 
+        // Vimeo settings (TAN-01 domain restriction)
+        Route::get('vimeo-settings', 'vimeo_settings')->name('vimeo.settings');
+        Route::post('vimeo-settings/update', 'vimeo_settings_update')->name('vimeo.settings.update');
+
         // player settings
         Route::get('player-settings', 'player_settings')->name('player.settings');
         Route::post('player-settings/update', 'player_settings_update')->name('player.settings.update');
