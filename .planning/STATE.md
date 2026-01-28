@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-01-27)
 ## Current Position
 
 Phase: 2 of 4 (Content & Payment)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-01-28 - Phase 1 completed and verified (6/6 plans, 5/5 must-haves)
+Plan: 1 of 5 in current phase (02-03 complete)
+Status: In progress
+Last activity: 2026-01-28 - Completed 02-03-PLAN.md (Stripe Checkout with Wallet Support)
 
-Progress: [██░░░░░░░░] 25%
+Progress: [███░░░░░░░] 32% (7/22 plans)
 
 ## Performance Metrics
 
@@ -30,8 +30,8 @@ Progress: [██░░░░░░░░] 25%
 | 01 | 6 | 1.72h | 17min |
 
 **Recent Trend:**
-- Last 6 plans: 01-01 (1.0h), 01-02 (15min), 01-03 (6.5min), 01-04 (7min), 01-05 (6.6min), 01-06 (8min)
-- Trend: Excellent velocity - Phase 1 complete in under 2 hours total
+- Last 7 plans: 01-02 (15min), 01-03 (6.5min), 01-04 (7min), 01-05 (6.6min), 01-06 (8min), 02-03 (12min)
+- Trend: Excellent velocity - maintaining ~10min average
 
 *Updated after each plan completion*
 
@@ -44,6 +44,8 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-28 | Stripe wallet payments (02-03) | Use payment_method_types ['card', 'link'] for automatic wallet support | Google Pay/Apple Pay enabled on supported devices without extra config |
+| 2026-01-28 | Stripe key management (02-03) | Config fallback: check config/services.php first, fall back to database | Supports .env based setup while maintaining backward compatibility |
 | 2026-01-27 | In-person training capacity (01-06) | Calculate available spots dynamically via accessor | Always accurate, no stale data, simple implementation |
 | 2026-01-27 | Multi-license credit award (01-06) | Award to all active licenses on training completion | User may have multiple licenses, all should benefit from training |
 | 2026-01-27 | Training registration statuses (01-06) | Five-state model: registered/attended/completed/no_show/cancelled | Granular tracking enables accurate reporting and credit award control |
@@ -76,7 +78,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Phase 1 complete and verified! All 6 plans executed, 5/5 must-haves passed. Ready for Phase 2 planning.
+Stopped at: Completed 02-03-PLAN.md (Stripe Checkout with Wallet Support). Phase 2 progress: 1/5 plans.
 Resume file: None
 
 ---
