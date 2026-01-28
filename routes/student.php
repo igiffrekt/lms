@@ -47,6 +47,7 @@ Route::middleware(['auth'])->group(function () {
     // my course routes
     Route::controller(MyCoursesController::class)->group(function () {
         Route::get('my-courses', 'index')->name('my.courses');
+        Route::get('my-courses/mandatory', 'mandatory')->name('my.courses.mandatory');
     });
 
     // quiz routes
