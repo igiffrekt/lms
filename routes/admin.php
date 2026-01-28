@@ -585,4 +585,15 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::delete('exam-questions/{id}', 'delete')->name('exam_question.delete');
         Route::post('exam-questions/{id}/toggle', 'toggle_status')->name('exam_question.toggle');
     });
+
+    // Exams (Advanced Exam System - VIZ-01, VIZ-02, VIZ-03)
+    Route::controller(ExamController::class)->group(function () {
+        Route::get('exams', 'index')->name('exam.index');
+        Route::get('exam/create', 'create')->name('exam.create');
+        Route::post('exam/store', 'store')->name('exam.store');
+        Route::get('exam/edit/{id}', 'edit')->name('exam.edit');
+        Route::post('exam/update/{id}', 'update')->name('exam.update');
+        Route::get('exam/delete/{id}', 'delete')->name('exam.delete');
+        Route::post('exam/question-preview', 'questionPreview')->name('exam.question_preview');
+    });
 });
