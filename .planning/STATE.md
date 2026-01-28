@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-01-27)
 ## Current Position
 
 Phase: 2 of 4 (Content & Payment)
-Plan: 3 of 5 in current phase (02-01, 02-02, 02-03 complete)
+Plan: 4 of 5 in current phase (02-01, 02-02, 02-03, 02-05 complete)
 Status: In progress
-Last activity: 2026-01-28 - Completed 02-01-PLAN.md (Course Requirements System)
+Last activity: 2026-01-28 - Completed 02-05-PLAN.md (Vimeo Integration)
 
-Progress: [████░░░░░░] 41% (9/22 plans)
+Progress: [█████░░░░░] 45% (10/22 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
-- Average duration: ~15 minutes
-- Total execution time: ~2.5 hours
+- Total plans completed: 10
+- Average duration: ~14 minutes
+- Total execution time: ~2.6 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01 | 6 | 1.72h | 17min |
-| 02 | 3 | 1.15h | 23min |
+| 02 | 4 | 1.22h | 18min |
 
 **Recent Trend:**
-- Last 6 plans: 01-05 (6.6min), 01-06 (8min), 02-03 (12min), 02-02 (12min), 02-01 (45min)
-- Trend: Steady progress - 02-01 longer due to continuation of interrupted session
+- Last 6 plans: 01-06 (8min), 02-03 (12min), 02-02 (12min), 02-01 (45min), 02-05 (4min)
+- Trend: Steady progress - 02-05 quick completion for settings/validation work
 
 *Updated after each plan completion*
 
@@ -45,6 +45,9 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-28 | Vimeo settings storage (02-05) | Store in settings table with 'vimeo_allowed_domains' key | Follows existing admin settings pattern |
+| 2026-01-28 | Vimeo URL normalization (02-05) | Normalize all URLs to https://vimeo.com/VIDEO_ID format | Consistent player URL generation |
+| 2026-01-28 | Private video support (02-05) | Extract and preserve video hash for private videos | Private Vimeo videos require hash parameter |
 | 2026-01-28 | Null user_group_id semantics (02-01) | null means requirement applies to ALL groups | Simplifies admin workflow for federation-wide requirements |
 | 2026-01-28 | Completion detection in mandatory view (02-01) | Use Watch_history.completed_date | Matches 01-05 pattern for consistent completion detection |
 | 2026-01-28 | Video verification thresholds (02-02) | Gap detection 15s, pause threshold 30s | Balance between strict tracking and user-friendly tolerance |
@@ -84,7 +87,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 02-01-PLAN.md (Course Requirements System). Phase 2 progress: 3/5 plans.
+Stopped at: Completed 02-05-PLAN.md (Vimeo Integration). Phase 2 progress: 4/5 plans.
 Resume file: None
 
 ---
