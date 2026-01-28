@@ -538,4 +538,14 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::post('in-person-training/registration/{id}/attended', 'markAttended')->name('in.person.training.attended');
         Route::post('in-person-training/registration/{id}/no-show', 'markNoShow')->name('in.person.training.no.show');
     });
+
+    // Course Requirements (Content & Payment - TAN-05, TAN-06, TAN-07)
+    Route::controller(\App\Http\Controllers\Admin\CourseRequirementController::class)->group(function () {
+        Route::get('course-requirements', 'index')->name('course-requirements.index');
+        Route::get('course-requirements/create', 'create')->name('course-requirements.create');
+        Route::post('course-requirements/store', 'store')->name('course-requirements.store');
+        Route::get('course-requirements/edit/{id}', 'edit')->name('course-requirements.edit');
+        Route::put('course-requirements/update/{id}', 'update')->name('course-requirements.update');
+        Route::get('course-requirements/destroy/{id}', 'destroy')->name('course-requirements.destroy');
+    });
 });

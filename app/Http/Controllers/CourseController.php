@@ -271,6 +271,7 @@ class CourseController extends Controller
                 'discount_flag'         => Rule::in(['', '1']),
                 'discounted_price'      => 'required_if:discount_flag,1|min:1|nullable|numeric',
                 'credit_points'         => 'nullable|integer|min:0|max:100',
+                'min_watch_percentage'  => 'nullable|integer|min:50|max:100',
                 'target_user_group_id'  => 'nullable|exists:user_groups,id',
             ];
 
@@ -279,6 +280,7 @@ class CourseController extends Controller
             $data['discount_flag']        = $request->discount_flag;
             $data['discounted_price']     = $request->discounted_price;
             $data['credit_points']        = $request->credit_points ?? 0;
+            $data['min_watch_percentage'] = $request->min_watch_percentage ?? 80;
             $data['target_user_group_id'] = $request->target_user_group_id;
 
             //Course expiry period

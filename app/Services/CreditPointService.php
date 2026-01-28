@@ -4,16 +4,27 @@ namespace App\Services;
 
 use App\Models\UserLicense;
 use App\Models\CreditPointTransaction;
+use App\Models\Course;
 use Illuminate\Support\Collection;
 use Carbon\Carbon;
 
 class CreditPointService
 {
     protected LicenseService $licenseService;
+    protected ?VideoWatchVerificationService $verificationService = null;
 
     public function __construct(LicenseService $licenseService)
     {
         $this->licenseService = $licenseService;
+    }
+
+    /**
+     * Set verification service (optional dependency for canAwardCourseCredits)
+     */
+    public function setVerificationService(VideoWatchVerificationService $verificationService): self
+    {
+        $this->verificationService = $verificationService;
+        return $this;
     }
 
     /**
@@ -131,5 +142,52 @@ class CreditPointService
             ->where('source_type', $sourceType)
             ->where('source_id', $sourceId)
             ->exists();
+    }
+
+    /**
+     * Check if course credits can be awarded for a user's license (TAN-04)
+     * Returns true only if all video lessons in the course are verified
+     *
+     * @param UserLicense $license
+     * @param int $courseId
+     * @return bool
+     */
+    public function canAwardCourseCredits(UserLicense $license, int $courseId): bool
+    {
+        // If already awarded, return false
+        if ($this->alreadyAwarded($license, 'course_completion', $courseId)) {
+            return false;
+        }
+
+        // If verification service not set, use app container
+        $verificationService = $this->verificationService ?? app(VideoWatchVerificationService::class);
+
+        // Check if all lessons are verified
+        return $verificationService->areAllLessonsVerified($license->user_id, $courseId);
+    }
+
+    /**
+     * Get course credit details for display (TAN-04)
+     *
+     * @param int $courseId
+     * @return array
+     */
+    public function getCourseCreditsInfo(int $courseId): array
+    {
+        $course = Course::find($courseId);
+
+        if (!$course) {
+            return [
+                'credit_points' => 0,
+                'min_watch_percentage' => 80,
+                'title' => '',
+            ];
+        }
+
+        return [
+            'credit_points' => $course->credit_points ?? 0,
+            'min_watch_percentage' => $course->effective_min_watch_percentage,
+            'title' => $course->title,
+        ];
     }
 }

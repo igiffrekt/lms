@@ -80,6 +80,16 @@
 </div>
 
 <div class="row mb-3">
+	<label for="min_watch_percentage" class="form-label ol-form-label col-sm-2 col-form-label">{{ get_phrase('Minimum megtekintési arány') }} (%)</label>
+	<div class="col-sm-10">
+		<input type="number" name="min_watch_percentage" value="{{ old('min_watch_percentage', $course_details->min_watch_percentage ?? 80) }}" class="form-control ol-form-control" id="min_watch_percentage" min="50" max="100" step="5" placeholder="80">
+		<small class="form-text text-muted">
+			{{ get_phrase('A kreditpont jóváíráshoz ennyi százalékot kell megszakítás nélkül megnézni (50-100%)') }}
+		</small>
+	</div>
+</div>
+
+<div class="row mb-3">
 	<label for="target_user_group_id" class="form-label ol-form-label col-sm-2 col-form-label">{{ get_phrase('Célcsoport') }}</label>
 	<div class="col-sm-10">
 		<select name="target_user_group_id" class="form-control ol-form-control" id="target_user_group_id">
