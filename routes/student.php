@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\frontend\HomeController;
 use App\Http\Controllers\student\BecomeInstructorController;
 use App\Http\Controllers\student\BlogCommentController;
@@ -163,8 +164,13 @@ Route::middleware(['auth'])->group(function () {
 
 });
 
-//Certificate download
+//Certificate download (PNG - existing)
 Route::get('certificate/{identifier}', [HomeController::class, 'download_certificate'])->name('certificate');
+
+// Certificate PDF download (requires authentication)
+Route::get('certificate/download/{identifier}', [CertificateController::class, 'downloadPdf'])
+    ->name('certificate.download.pdf')
+    ->middleware('auth');
 
 // offline payment
 Route::post('payment/offline/store', [OfflinePaymentController::class, 'store'])->name('payment.offline.store');
