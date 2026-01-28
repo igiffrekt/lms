@@ -242,8 +242,9 @@ class ExamAttemptService
 
     /**
      * Check if user's answer is correct.
+     * Public for use in solutions view (VIZ-14).
      */
-    protected function isAnswerCorrect(ExamQuestion $question, mixed $userAnswer): bool
+    public function isAnswerCorrect(ExamQuestion $question, mixed $userAnswer): bool
     {
         if ($userAnswer === null) {
             return false;

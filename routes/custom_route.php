@@ -23,4 +23,6 @@ Route::middleware(['auth'])->prefix('my-exams')->group(function () {
     Route::get('/{id}/attempt/{attempt}/confirm', [App\Http\Controllers\Student\ExamController::class, 'confirmSubmit'])->name('student.exam.confirm');
     Route::post('/{id}/attempt/{attempt}/submit', [App\Http\Controllers\Student\ExamController::class, 'submit'])->name('student.exam.submit');
     Route::get('/{id}/result/{attempt}', [App\Http\Controllers\Student\ExamController::class, 'result'])->name('student.exam.result');
+    Route::get('/{id}/solutions/{attempt}', [App\Http\Controllers\Student\ExamController::class, 'solutions'])->name('student.exam.solutions');
+    Route::post('/{id}/attempt/{attempt}/comment', [App\Http\Controllers\Student\ExamController::class, 'submitComment'])->name('student.exam.comment');
 });
