@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-27)
 ## Current Position
 
 Phase: 3 of 4 (Advanced Exam System)
-Plan: 1 of TBD in current phase
+Plan: 3 of 7 in current phase
 Status: In progress
-Last activity: 2026-01-28 - Completed 03-01-PLAN.md (Exam Data Foundation)
+Last activity: 2026-01-28 - Completed 03-03-PLAN.md (Excel Question Import)
 
-Progress: [██████░░░░] 52% (12 plans complete)
+Progress: [███████░░░] 61% (14 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Average duration: ~13 minutes
-- Total execution time: ~2.9 hours
+- Total plans completed: 14
+- Average duration: ~12 minutes
+- Total execution time: ~3.1 hours
 
 **By Phase:**
 
@@ -29,11 +29,11 @@ Progress: [██████░░░░] 52% (12 plans complete)
 |-------|-------|-------|----------|
 | 01 | 6 | 1.72h | 17min |
 | 02 | 5 | 1.42h | 17min |
-| 03 | 1 | 8min | 8min |
+| 03 | 3 | 14min | 5min |
 
 **Recent Trend:**
-- Last 6 plans: 03-01 (8min), 02-03 (12min), 02-02 (12min), 02-01 (45min), 02-05 (4min)
-- Trend: Phase 3 started - fast foundation plan
+- Last 6 plans: 03-03 (6min), 03-01 (8min), 02-03 (12min), 02-02 (12min), 02-01 (45min), 02-05 (4min)
+- Trend: Phase 3 progressing fast - import and CRUD features
 
 *Updated after each plan completion*
 
@@ -46,6 +46,10 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-28 | Question import columns (03-03) | Hungarian column names with English type aliases | User-friendly for Hungarian admins |
+| 2026-01-28 | Import workflow (03-03) | Session-based: upload -> preview -> execute | Safe import with validation before commit |
+| 2026-01-28 | Template fallback (03-03) | CSV template until PhpSpreadsheet installed | Usable workflow without dependency |
+| 2026-01-28 | Category lookup (03-03) | Lookup by name or slug with caching | Flexible input with performance optimization |
 | 2026-01-28 | Exam migration timestamps (03-01) | Use 100001+ to avoid conflict with Phase 2 migrations | Clear separation between phases |
 | 2026-01-28 | Exam question types (03-01) | Match existing quiz types: mcq, true_false, fill_blanks | Consistency with existing system |
 | 2026-01-28 | Exam status states (03-01) | Four states: inactive, open, closed, deleted | Soft-delete via 'deleted' status |
@@ -95,7 +99,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 03-01-PLAN.md (Exam Data Foundation) - 5 migrations, 5 models created
+Stopped at: Completed 03-03-PLAN.md (Excel Question Import) - Import service, controller, views, template
 Resume file: None
 
 ---
