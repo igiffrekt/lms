@@ -33,7 +33,9 @@ use App\Http\Controllers\Admin\TutorBookingController;
 use App\Http\Controllers\Admin\KnowledgeBaseController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\ExamController;
+use App\Http\Controllers\Admin\ExamQuestionCommentController;
 use App\Http\Controllers\Admin\ExamQuestionImportController;
+use App\Http\Controllers\Admin\ExamResultController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -595,5 +597,21 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::post('exam/update/{id}', 'update')->name('exam.update');
         Route::get('exam/delete/{id}', 'delete')->name('exam.delete');
         Route::post('exam/question-preview', 'questionPreview')->name('exam.question_preview');
+    });
+
+    // Exam Results (VIZ-18 - Export, Results View)
+    Route::controller(ExamResultController::class)->group(function () {
+        Route::get('exams/{examId}/results', 'index')->name('admin.exam_result.index');
+        Route::get('exams/{examId}/results/export', 'export')->name('admin.exam_result.export');
+        Route::get('exams/{examId}/results/{attemptId}', 'detail')->name('admin.exam_result.detail');
+    });
+
+    // Exam Question Comments (VIZ-16 - User feedback management)
+    Route::controller(ExamQuestionCommentController::class)->group(function () {
+        Route::get('exam-comments', 'index')->name('exam_comment.index');
+        Route::get('exam-comments/{id}', 'show')->name('exam_comment.show');
+        Route::post('exam-comments/{id}/respond', 'respond')->name('exam_comment.respond');
+        Route::delete('exam-comments/{id}', 'delete')->name('exam_comment.delete');
+        Route::post('exam-comments/bulk-status', 'bulkUpdateStatus')->name('exam_comment.bulk_status');
     });
 });
