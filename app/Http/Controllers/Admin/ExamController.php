@@ -379,6 +379,24 @@ class ExamController extends Controller
     }
 
     /**
+     * Toggle exam status between 'inactive' and 'open'.
+     */
+    public function toggle_status($id)
+    {
+        $exam = Exam::findOrFail($id);
+
+        // Toggle between inactive and open
+        $newStatus = $exam->status === 'open' ? 'inactive' : 'open';
+        $exam->update(['status' => $newStatus]);
+
+        return response()->json([
+            'success' => true,
+            'status' => $newStatus,
+            'label' => $this->statuses[$newStatus] ?? $newStatus,
+        ]);
+    }
+
+    /**
      * AJAX endpoint for previewing available questions based on filters.
      */
     public function questionPreview(Request $request)

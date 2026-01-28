@@ -596,6 +596,7 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::get('exam/edit/{id}', 'edit')->name('exam.edit');
         Route::post('exam/update/{id}', 'update')->name('exam.update');
         Route::get('exam/delete/{id}', 'delete')->name('exam.delete');
+        Route::post('exam/{id}/toggle', 'toggle_status')->name('exam.toggle');
         Route::post('exam/question-preview', 'questionPreview')->name('exam.question_preview');
         // AJAX endpoints for course-based quizzes
         Route::get('exam/quizzes/{courseId}', 'getQuizzesForCourse')->name('exam.quizzes');
@@ -604,9 +605,12 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
 
     // Exam Results (VIZ-18 - Export, Results View)
     Route::controller(ExamResultController::class)->group(function () {
+        Route::get('exam-reports', 'reports')->name('admin.exam_reports');
+        Route::get('exam-reports/export-pdf', 'exportReportsPdf')->name('admin.exam_reports.export_pdf');
         Route::get('exams/{examId}/results', 'index')->name('admin.exam_result.index');
         Route::get('exams/{examId}/results/export', 'export')->name('admin.exam_result.export');
         Route::get('exams/{examId}/results/{attemptId}', 'detail')->name('admin.exam_result.detail');
+        Route::get('exams/{examId}/results/{attemptId}/pdf', 'exportPdf')->name('admin.exam_result.pdf');
     });
 
     // Exam Question Comments (VIZ-16 - User feedback management)

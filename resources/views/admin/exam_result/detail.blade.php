@@ -6,11 +6,16 @@
         <div class="col-12">
             <div class="d-flex justify-content-between flex-wrap align-items-center">
                 <div class="d-flex align-items-center">
-                    <h4>Vizsga reszletek - {{ $attempt->user->name ?? 'N/A' }}</h4>
+                    <h4>Vizsga részletek - {{ $attempt->user->name ?? 'N/A' }}</h4>
                 </div>
-                <a href="{{ route('admin.exam_result.index', $exam->id) }}" class="btn btn-outline-primary btn-sm">
-                    <i class="fa fa-arrow-left me-1"></i> Vissza az eredmenyekhez
-                </a>
+                <div class="d-flex gap-2">
+                    <a href="{{ route('admin.exam_result.pdf', [$exam->id, $attempt->id]) }}" class="btn btn-danger btn-sm" target="_blank">
+                        <i class="fa fa-file-pdf me-1"></i> PDF letöltés
+                    </a>
+                    <a href="{{ route('admin.exam_result.index', $exam->id) }}" class="btn btn-outline-primary btn-sm">
+                        <i class="fa fa-arrow-left me-1"></i> Vissza az eredményekhez
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -21,12 +26,12 @@
     <div class="col-md-6">
         <div class="card">
             <div class="card-header">
-                <h5 class="mb-0">Vizsgazo adatai</h5>
+                <h5 class="mb-0">Vizsgázó adatai</h5>
             </div>
             <div class="card-body">
                 <table class="table table-borderless mb-0">
                     <tr>
-                        <td class="text-muted" width="40%">Nev:</td>
+                        <td class="text-muted" width="40%">Név:</td>
                         <td><strong>{{ $attempt->user->name ?? 'N/A' }}</strong></td>
                     </tr>
                     <tr>
@@ -38,15 +43,15 @@
                         <td>{{ $attempt->user->userGroup->name ?? '-' }}</td>
                     </tr>
                     <tr>
-                        <td class="text-muted">Kezdes:</td>
+                        <td class="text-muted">Kezdés:</td>
                         <td>{{ $attempt->started_at?->format('Y-m-d H:i:s') }}</td>
                     </tr>
                     <tr>
-                        <td class="text-muted">Befejezes:</td>
+                        <td class="text-muted">Befejezés:</td>
                         <td>{{ $attempt->completed_at?->format('Y-m-d H:i:s') ?? '-' }}</td>
                     </tr>
                     <tr>
-                        <td class="text-muted">Eltelt ido:</td>
+                        <td class="text-muted">Eltelt idő:</td>
                         <td>{{ $attempt->time_spent_seconds ? gmdate('H:i:s', $attempt->time_spent_seconds) : '-' }}</td>
                     </tr>
                 </table>
@@ -56,7 +61,7 @@
     <div class="col-md-6">
         <div class="card">
             <div class="card-header">
-                <h5 class="mb-0">Eredmeny</h5>
+                <h5 class="mb-0">Eredmény</h5>
             </div>
             <div class="card-body">
                 <div class="text-center mb-3">
@@ -79,11 +84,11 @@
                     </div>
                     <div class="col-4">
                         <h4 class="text-danger">{{ $attempt->wrong_count }}</h4>
-                        <small class="text-muted">Hibas</small>
+                        <small class="text-muted">Hibás</small>
                     </div>
                     <div class="col-4">
                         <h4>{{ count($attempt->questions ?? []) }}</h4>
-                        <small class="text-muted">Osszes</small>
+                        <small class="text-muted">Összes</small>
                     </div>
                 </div>
             </div>
@@ -94,7 +99,7 @@
 <!-- Questions Detail -->
 <div class="card">
     <div class="card-header">
-        <h5 class="mb-0">Kerdesek es valaszok</h5>
+        <h5 class="mb-0">Kérdések és válaszok</h5>
     </div>
     <div class="card-body">
         @forelse($questionsData as $data)
@@ -140,13 +145,13 @@
             @elseif($data['question']->type === 'true_false')
                 <div class="ms-4">
                     <p>
-                        <strong>Felhasznalo valasza:</strong>
+                        <strong>Felhasználó válasza:</strong>
                         <span class="{{ $data['is_correct'] ? 'text-success' : 'text-danger' }}">
                             {{ $data['user_answer'] === 'true' || $data['user_answer'] === true ? 'Igaz' : 'Hamis' }}
                         </span>
                     </p>
                     <p>
-                        <strong>Helyes valasz:</strong>
+                        <strong>Helyes válasz:</strong>
                         <span class="text-success">
                             {{ $data['question']->correct_answer === 'true' || $data['question']->correct_answer === true ? 'Igaz' : 'Hamis' }}
                         </span>
@@ -160,9 +165,9 @@
                     @endphp
                     @foreach($correctFills as $i => $correct)
                         <div class="mb-1">
-                            <strong>Mezo {{ $i + 1 }}:</strong>
+                            <strong>Mező {{ $i + 1 }}:</strong>
                             <span class="{{ isset($userFills[$i]) && strtolower(trim($userFills[$i])) === strtolower(trim($correct)) ? 'text-success' : 'text-danger' }}">
-                                {{ $userFills[$i] ?? '(ures)' }}
+                                {{ $userFills[$i] ?? '(üres)' }}
                             </span>
                             @if(!isset($userFills[$i]) || strtolower(trim($userFills[$i])) !== strtolower(trim($correct)))
                                 <span class="text-success ms-2">(Helyes: {{ $correct }})</span>
@@ -176,14 +181,14 @@
                 <div class="mt-2 ms-4 p-2 bg-light rounded">
                     <small class="text-muted">
                         <i class="fa fa-info-circle me-1"></i>
-                        <strong>Magyarazat:</strong> {{ $data['question']->explanation_text }}
+                        <strong>Magyarázat:</strong> {{ $data['question']->explanation_text }}
                     </small>
                 </div>
             @endif
         </div>
         @empty
         <div class="text-center py-4">
-            <p class="text-muted">Nincsenek kerdesek ehhez a probalkozashoz.</p>
+            <p class="text-muted">Nincsenek kérdések ehhez a próbálkozáshoz.</p>
         </div>
         @endforelse
     </div>
@@ -193,14 +198,14 @@
 @if($attempt->comments && $attempt->comments->count() > 0)
 <div class="card mt-4">
     <div class="card-header">
-        <h5 class="mb-0">Vizsgazo megjegyzesei</h5>
+        <h5 class="mb-0">Vizsgázó megjegyzései</h5>
     </div>
     <div class="card-body">
         @foreach($attempt->comments as $comment)
         <div class="border-bottom pb-2 mb-2">
             <p class="mb-1">{{ $comment->comment }}</p>
             <small class="text-muted">
-                Kerdes #{{ array_search($comment->exam_question_id, $attempt->questions) + 1 ?? '?' }}
+                Kérdés #{{ array_search($comment->exam_question_id, $attempt->questions) + 1 ?? '?' }}
                 - {{ $comment->created_at->format('Y-m-d H:i') }}
             </small>
         </div>

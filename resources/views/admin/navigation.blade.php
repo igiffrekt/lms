@@ -429,7 +429,54 @@
                     </a>
                 </li>
             @endif
-            
+
+            {{-- Vizsgák (Advanced Exam System) --}}
+            @if (has_permission('admin.exam.index'))
+                <li class="sidebar-first-li first-li-have-sub @if (
+                    $current_route == 'admin.exam.index' ||
+                        $current_route == 'admin.exam.create' ||
+                        $current_route == 'admin.exam.edit' ||
+                        $current_route == 'admin.exam_category.index' ||
+                        $current_route == 'admin.exam_questions.index' ||
+                        $current_route == 'admin.exam_question.create' ||
+                        $current_route == 'admin.exam_question.edit' ||
+                        $current_route == 'admin.exam_question.import' ||
+                        $current_route == 'admin.exam_comment.index' ||
+                        $current_route == 'admin.exam_result.index' ||
+                        $current_route == 'admin.exam_reports') active showMenu @endif">
+                    <a href="javascript:void(0);">
+                        <span class="icon fi-rr-clipboard-list-check"></span>
+                        <div class="text">
+                            <span>{{ get_phrase('Vizsgák') }}</span>
+                        </div>
+                    </a>
+                    <ul class="first-sub-menu">
+                        <li class="first-sub-menu-title fs-14px mb-18px">{{ get_phrase('Vizsgák') }}</li>
+                        <li class="sidebar-second-li @if ($current_route == 'admin.exam.index' || $current_route == 'admin.exam.edit') active @endif">
+                            <a href="{{ route('admin.exam.index') }}">{{ get_phrase('Vizsgák kezelése') }}</a>
+                        </li>
+                        <li class="sidebar-second-li @if ($current_route == 'admin.exam.create') active @endif">
+                            <a href="{{ route('admin.exam.create') }}">{{ get_phrase('Új vizsga') }}</a>
+                        </li>
+                        <li class="sidebar-second-li @if ($current_route == 'admin.exam_category.index') active @endif">
+                            <a href="{{ route('admin.exam_category.index') }}">{{ get_phrase('Kategóriák') }}</a>
+                        </li>
+                        <li class="sidebar-second-li @if ($current_route == 'admin.exam_questions.index' || $current_route == 'admin.exam_question.create' || $current_route == 'admin.exam_question.edit') active @endif">
+                            <a href="{{ route('admin.exam_questions.index') }}">{{ get_phrase('Kérdések') }}</a>
+                        </li>
+                        <li class="sidebar-second-li @if ($current_route == 'admin.exam_question.import') active @endif">
+                            <a href="{{ route('admin.exam_question.import') }}">{{ get_phrase('Kérdés importálás') }}</a>
+                        </li>
+                        <li class="sidebar-second-li @if ($current_route == 'admin.exam_comment.index') active @endif">
+                            <a href="{{ route('admin.exam_comment.index') }}">{{ get_phrase('Visszajelzések') }}</a>
+                        </li>
+                        <li class="sidebar-second-li @if ($current_route == 'admin.exam_reports') active @endif">
+                            <a href="{{ route('admin.exam_reports') }}">{{ get_phrase('Riportok') }}</a>
+                        </li>
+                    </ul>
+                </li>
+            @endif
+
         </ul>
     </nav>
 

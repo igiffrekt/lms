@@ -127,16 +127,16 @@
 
                                             <td>
                                                 <div class="dAdmin_info_name">
-                                                    @php
-                                                        $statusBadge = match($exam->status) {
-                                                            'inactive' => 'bg-secondary',
-                                                            'open' => 'bg-success',
-                                                            'closed' => 'bg-danger',
-                                                            'deleted' => 'bg-dark',
-                                                            default => 'bg-secondary'
-                                                        };
-                                                    @endphp
-                                                    <span class="badge {{ $statusBadge }}">{{ $statuses[$exam->status] ?? $exam->status }}</span>
+                                                    @if($exam->status === 'closed')
+                                                        <span class="badge bg-danger">{{ $statuses[$exam->status] ?? $exam->status }}</span>
+                                                    @else
+                                                        <button type="button"
+                                                            class="btn btn-sm status-toggle {{ $exam->status === 'open' ? 'btn-success' : 'btn-secondary' }}"
+                                                            data-exam-id="{{ $exam->id }}"
+                                                            data-url="{{ route('admin.exam.toggle', $exam->id) }}">
+                                                            <span class="status-label">{{ $statuses[$exam->status] ?? $exam->status }}</span>
+                                                        </button>
+                                                    @endif
                                                 </div>
                                             </td>
 
@@ -180,8 +180,9 @@
                                                         <span class="fi-rr-menu-dots-vertical"></span>
                                                     </button>
                                                     <ul class="dropdown-menu">
-                                                        <li><a class="dropdown-item" href="{{ route('admin.exam.edit', $exam->id) }}">{{ get_phrase('Szerkesztes') }}</a></li>
-                                                        <li><a class="dropdown-item" href="javascript:void(0);" onclick="confirmModal('{{ route('admin.exam.delete', $exam->id) }}')">{{ get_phrase('Torles') }}</a></li>
+                                                        <li><a class="dropdown-item" href="{{ route('admin.exam_result.index', $exam->id) }}"><i class="fi-rr-chart-histogram me-2"></i>{{ get_phrase('Eredmenyek') }}</a></li>
+                                                        <li><a class="dropdown-item" href="{{ route('admin.exam.edit', $exam->id) }}"><i class="fi-rr-edit me-2"></i>{{ get_phrase('Szerkesztes') }}</a></li>
+                                                        <li><a class="dropdown-item" href="javascript:void(0);" onclick="confirmModal('{{ route('admin.exam.delete', $exam->id) }}')"><i class="fi-rr-trash me-2"></i>{{ get_phrase('Torles') }}</a></li>
                                                     </ul>
                                                 </div>
                                             </td>
@@ -209,4 +210,37 @@
     </div>
     <!-- End Admin area -->
 @endsection
-@push('js')@endpush
+@push('js')
+<script>
+    $(document).ready(function() {
+        // Status toggle button click handler
+        $('.status-toggle').on('click', function() {
+            var button = $(this);
+            var url = button.data('url');
+
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    if (response.success) {
+                        // Update button appearance
+                        button.find('.status-label').text(response.label);
+
+                        if (response.status === 'open') {
+                            button.removeClass('btn-secondary').addClass('btn-success');
+                        } else {
+                            button.removeClass('btn-success').addClass('btn-secondary');
+                        }
+                    }
+                },
+                error: function() {
+                    alert('{{ get_phrase("Hiba tortent a statusz valtoztatasa soran.") }}');
+                }
+            });
+        });
+    });
+</script>
+@endpush
