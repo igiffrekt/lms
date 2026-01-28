@@ -27,6 +27,9 @@ class EventServiceProvider extends ServiceProvider
     {
         // Register observer for automatic credit point award on course completion (LIC-05)
         \App\Models\Watch_history::observe(\App\Observers\CourseProgressObserver::class);
+
+        // Register observer for exam attempt completion - credit points and practice tracking (VIZ-22)
+        \App\Models\ExamAttempt::observe(\App\Observers\ExamAttemptObserver::class);
     }
 
     /**
