@@ -10,27 +10,28 @@ See: .planning/PROJECT.md (updated 2026-01-27)
 ## Current Position
 
 Phase: 2 of 4 (Content & Payment)
-Plan: 1 of 5 in current phase (02-03 complete)
+Plan: 2 of 5 in current phase (02-02, 02-03 complete)
 Status: In progress
-Last activity: 2026-01-28 - Completed 02-03-PLAN.md (Stripe Checkout with Wallet Support)
+Last activity: 2026-01-28 - Completed 02-02-PLAN.md (Video Watch Verification)
 
-Progress: [███░░░░░░░] 32% (7/22 plans)
+Progress: [████░░░░░░] 36% (8/22 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: ~15 minutes
-- Total execution time: 1.72 hours
+- Total plans completed: 8
+- Average duration: ~13 minutes
+- Total execution time: ~2 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01 | 6 | 1.72h | 17min |
+| 02 | 2 | 24min | 12min |
 
 **Recent Trend:**
-- Last 7 plans: 01-02 (15min), 01-03 (6.5min), 01-04 (7min), 01-05 (6.6min), 01-06 (8min), 02-03 (12min)
+- Last 8 plans: 01-03 (6.5min), 01-04 (7min), 01-05 (6.6min), 01-06 (8min), 02-03 (12min), 02-02 (12min)
 - Trend: Excellent velocity - maintaining ~10min average
 
 *Updated after each plan completion*
@@ -44,6 +45,9 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-28 | Video verification thresholds (02-02) | Gap detection 15s, pause threshold 30s | Balance between strict tracking and user-friendly tolerance |
+| 2026-01-28 | Non-video lesson verification (02-02) | Auto-verify text/PDF/document lessons on course completion | Only video content requires continuous watch tracking |
+| 2026-01-28 | Document-only courses (02-02) | Award credits immediately without video verification | Courses without video don't need watch verification |
 | 2026-01-28 | Stripe wallet payments (02-03) | Use payment_method_types ['card', 'link'] for automatic wallet support | Google Pay/Apple Pay enabled on supported devices without extra config |
 | 2026-01-28 | Stripe key management (02-03) | Config fallback: check config/services.php first, fall back to database | Supports .env based setup while maintaining backward compatibility |
 | 2026-01-27 | In-person training capacity (01-06) | Calculate available spots dynamically via accessor | Always accurate, no stale data, simple implementation |
@@ -78,7 +82,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 02-03-PLAN.md (Stripe Checkout with Wallet Support). Phase 2 progress: 1/5 plans.
+Stopped at: Completed 02-02-PLAN.md (Video Watch Verification). Phase 2 progress: 2/5 plans.
 Resume file: None
 
 ---
