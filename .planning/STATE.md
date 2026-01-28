@@ -46,6 +46,8 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-28 | Solution display (03-06) | Show solutions based on exam.show_solutions enum | immediately/after_close/never options |
+| 2026-01-28 | Comment workflow (03-06) | Status flow: pending -> reviewed -> resolved | Admin can track feedback processing |
 | 2026-01-28 | Exam credit award (03-07) | Award to ALL active licenses when exam passed | Matches course completion pattern from Phase 1 |
 | 2026-01-28 | Practice tracking (03-07) | Query exam_attempts table - no separate tracking | Simple approach using existing data |
 | 2026-01-28 | Answer randomization (03-05) | Use attempt_id * 1000 + question_id as seed | Consistent shuffling per attempt |
@@ -108,7 +110,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 03-07-PLAN.md (Exam Results Export & Credit Integration) - ExamExportService, ExamAttemptObserver, Admin ExamResultController
+Stopped at: Completed 03-06-PLAN.md (Exam Results & Feedback) - Result display, solutions view, comment system
 Resume file: None
 
 ---
