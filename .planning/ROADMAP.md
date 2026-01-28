@@ -68,12 +68,16 @@ Plans:
   3. Excel-bol importalhatok a kerdesek kategorizalassal es nehezsegi fokkal
   4. Veletlenszeru kerdes kivalasztas mukodik szurokkel (kategoria, nehezseg)
   5. Vizsgazo latja az idokorlatot, haladast, es azonnali eredmenyt kap befejezekor
-**Plans**: TBD
+**Plans**: 7 plans in 4 waves
 
 Plans:
-- [ ] 03-01: TBD during planning
-- [ ] 03-02: TBD during planning
-- [ ] 03-03: TBD during planning
+- [ ] 03-01-PLAN.md - Database foundation (exam categories, questions, exams, attempts, comments)
+- [ ] 03-02-PLAN.md - Question bank admin (categories CRUD, question CRUD with difficulty/video)
+- [ ] 03-03-PLAN.md - Excel question import with validation and preview
+- [ ] 03-04-PLAN.md - Exam scheduling and configuration (types, status, pass criteria)
+- [ ] 03-05-PLAN.md - Student exam taking (timer, progress, randomization, navigation)
+- [ ] 03-06-PLAN.md - Results and feedback (immediate result, solutions, explanations, comments)
+- [ ] 03-07-PLAN.md - Export and tracking (Excel export, practice tracking, credit integration)
 
 ### Phase 4: Completion & Polish
 **Goal**: Users receive certificates, notifications, and comprehensive documentation
@@ -98,7 +102,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. License & Credit Foundation | 6/6 | Complete | 2026-01-28 |
 | 2. Content & Payment | 5/5 | Complete | 2026-01-28 |
-| 3. Advanced Exam System | 0/TBD | Not started | - |
+| 3. Advanced Exam System | 0/7 | Ready for execution | - |
 | 4. Completion & Polish | 0/TBD | Not started | - |
 
 ---
