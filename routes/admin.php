@@ -552,4 +552,15 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::put('course-requirements/update/{id}', 'update')->name('course-requirements.update');
         Route::get('course-requirements/destroy/{id}', 'destroy')->name('course-requirements.destroy');
     });
+
+    // Exam Categories (Advanced Exam System - VIZ)
+    Route::controller(\App\Http\Controllers\Admin\ExamCategoryController::class)->group(function () {
+        Route::get('exam-categories', 'index')->name('exam_category.index');
+        Route::get('exam-categories/create', 'create')->name('exam_category.create');
+        Route::post('exam-categories', 'store')->name('exam_category.store');
+        Route::get('exam-categories/{id}/edit', 'edit')->name('exam_category.edit');
+        Route::put('exam-categories/{id}', 'update')->name('exam_category.update');
+        Route::delete('exam-categories/{id}', 'delete')->name('exam_category.delete');
+        Route::post('exam-categories/{id}/toggle', 'toggle_status')->name('exam_category.toggle');
+    });
 });
