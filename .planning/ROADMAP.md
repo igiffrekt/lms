@@ -82,12 +82,12 @@ Plans:
 ### Phase 4: Completion & Polish
 **Goal**: Users receive certificates, notifications, and comprehensive documentation
 **Depends on**: Phase 3 (certificates awarded after exams/courses)
-**Requirements**: OKL-01, OKL-02, ERT-01, ALA-01, ALA-04, ALA-05
+**Requirements**: OKL-01, OKL-02, ALA-01, ALA-04, ALA-05
+**Note**: ERT-01 (push notifications) deferred - requires Level 2+ discovery (service workers, VAPID keys, user permission flows) and doesn't fit "completion & polish" scope
 **Success Criteria** (what must be TRUE):
   1. Kurzus teljesitesekor oklevel generalodik PDF formatumban
-  2. Felhasznalo kap push ertesitest bongeszouben
-  3. Rendszer mukodik reszponzivan mobilon es tableten
-  4. Online felhasznaloi utmutato elerheto
+  2. Rendszer mukodik reszponzivan mobilon es tableten
+  3. Online felhasznaloi utmutato elerheto
 **Plans**: 4 plans in 2 waves
 
 Plans:
@@ -110,4 +110,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 ---
 *Roadmap created: 2026-01-27*
-*Last updated: 2026-01-28 (Phase 4 planned)*
+*Last updated: 2026-01-28 (Phase 4 revised - ERT-01 deferred)*
