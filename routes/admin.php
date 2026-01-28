@@ -32,6 +32,8 @@ use App\Http\Controllers\UsersController;
 use App\Http\Controllers\Admin\TutorBookingController;
 use App\Http\Controllers\Admin\KnowledgeBaseController;
 use App\Http\Controllers\Admin\ArticleController;
+use App\Http\Controllers\Admin\ExamController;
+use App\Http\Controllers\Admin\ExamQuestionImportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -562,5 +564,25 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::put('exam-categories/{id}', 'update')->name('exam_category.update');
         Route::delete('exam-categories/{id}', 'delete')->name('exam_category.delete');
         Route::post('exam-categories/{id}/toggle', 'toggle_status')->name('exam_category.toggle');
+    });
+
+    // Exam Question Import (Advanced Exam System - VIZ-05)
+    // Note: Import routes must come BEFORE any {id} routes to avoid conflicts
+    Route::controller(ExamQuestionImportController::class)->group(function () {
+        Route::get('exam-questions/import', 'show')->name('exam_question.import');
+        Route::post('exam-questions/import/preview', 'preview')->name('exam_question.import.preview');
+        Route::post('exam-questions/import/execute', 'import')->name('exam_question.import.execute');
+        Route::get('exam-questions/import/template', 'downloadTemplate')->name('exam_question.import.template');
+    });
+
+    // Exam Questions (Advanced Exam System - VIZ)
+    Route::controller(\App\Http\Controllers\Admin\ExamQuestionController::class)->group(function () {
+        Route::get('exam-questions', 'index')->name('exam_questions.index');
+        Route::get('exam-questions/create', 'create')->name('exam_question.create');
+        Route::post('exam-questions', 'store')->name('exam_question.store');
+        Route::get('exam-questions/{id}/edit', 'edit')->name('exam_question.edit');
+        Route::put('exam-questions/{id}', 'update')->name('exam_question.update');
+        Route::delete('exam-questions/{id}', 'delete')->name('exam_question.delete');
+        Route::post('exam-questions/{id}/toggle', 'toggle_status')->name('exam_question.toggle');
     });
 });
