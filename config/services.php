@@ -47,4 +47,40 @@ return [
         'secret' => env('STRIPE_SECRET_KEY'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Google OAuth (Social Login)
+    |--------------------------------------------------------------------------
+    |
+    | Google OAuth configuration for social login.
+    | Set up credentials in Google Cloud Console:
+    | 1. Go to https://console.cloud.google.com/apis/credentials
+    | 2. Create OAuth 2.0 Client ID (Web application)
+    | 3. Add authorized redirect URI: {APP_URL}/auth/google/callback
+    |
+    */
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URL', '/auth/google/callback'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Facebook OAuth (Social Login)
+    |--------------------------------------------------------------------------
+    |
+    | Facebook OAuth configuration for social login.
+    | Set up credentials in Facebook Developer Portal:
+    | 1. Go to https://developers.facebook.com/apps
+    | 2. Create an app and add Facebook Login product
+    | 3. Add valid OAuth redirect URI: {APP_URL}/auth/facebook/callback
+    |
+    */
+    'facebook' => [
+        'client_id' => env('FACEBOOK_CLIENT_ID'),
+        'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
+        'redirect' => env('FACEBOOK_REDIRECT_URL', '/auth/facebook/callback'),
+    ],
+
 ];
