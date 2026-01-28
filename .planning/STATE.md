@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-01-27)
 ## Current Position
 
 Phase: 4 of 4 (Completion & Polish)
-Plan: 2 of TBD in current phase
+Plan: 3 of TBD in current phase
 Status: In progress
-Last activity: 2026-01-28 - Completed 04-02-PLAN.md (SSO Preparation)
+Last activity: 2026-01-28 - Completed 04-03-PLAN.md (Online Help/User Guide)
 
-Progress: [███████████] 86% (20 plans complete, SSO infrastructure ready)
+Progress: [███████████] 88% (21 plans complete, help system ready)
 
 ## Performance Metrics
 
@@ -30,11 +30,11 @@ Progress: [███████████] 86% (20 plans complete, SSO infras
 | 01 | 6 | 1.72h | 17min |
 | 02 | 5 | 1.42h | 17min |
 | 03 | 7 | 34min | 5min |
-| 04 | 2 | 16min | 8min |
+| 04 | 3 | 22min | 7min |
 
 **Recent Trend:**
-- Last 6 plans: 04-02 (8min), 04-01 (8min), 03-07 (4min), 03-05 (6min), 03-02 (8min), 03-04 (6min)
-- Trend: Phase 4 in progress - SSO and help center complete
+- Last 6 plans: 04-03 (6min), 04-02 (8min), 04-01 (8min), 03-07 (4min), 03-05 (6min), 03-02 (8min)
+- Trend: Phase 4 in progress - certificates, SSO, and help center complete
 
 *Updated after each plan completion*
 
@@ -47,6 +47,8 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-28 | Help content structure (04-03) | Static array in controller, not database | Simple to maintain, can migrate to database later |
+| 2026-01-28 | Article storage (04-03) | Blade partials in articles/ subdirectory | Easy to edit, supports Blade directives in content |
 | 2026-01-28 | SSO user creation (04-02) | Create users with role=student and verified email | Social providers verify email, simplifies onboarding |
 | 2026-01-28 | SSO matching (04-02) | Match existing users by email only | Simple approach, prevents duplicate accounts |
 | 2026-01-28 | SSO button visibility (04-02) | Show buttons only when provider is configured | Clean UX when OAuth not yet set up |
@@ -114,7 +116,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 04-02-PLAN.md (SSO Preparation - Google/Facebook login)
+Stopped at: Completed 04-03-PLAN.md (Online Help/User Guide)
 Resume file: None
 
 ---
