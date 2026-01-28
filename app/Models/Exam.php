@@ -64,8 +64,11 @@ class Exam extends Model
         'max_attempts',
         'target_user_group_id',
         'target_tier_id',
+        'course_id',
+        'quiz_id',
         'credit_points',
         'is_practice_required',
+        'notify_participants',
         'question_criteria',
         'created_by',
     ];
@@ -81,6 +84,7 @@ class Exam extends Model
         'randomize_questions' => 'boolean',
         'randomize_answers' => 'boolean',
         'is_practice_required' => 'boolean',
+        'notify_participants' => 'boolean',
     ];
 
     /**
@@ -128,6 +132,40 @@ class Exam extends Model
     public function creator()
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /**
+     * Get the course associated with this exam.
+     */
+    public function course()
+    {
+        return $this->belongsTo(Course::class);
+    }
+
+    /**
+     * Get the quiz used as question source.
+     */
+    public function quiz()
+    {
+        return $this->belongsTo(Quiz::class);
+    }
+
+    /**
+     * Get the participants invited to this exam.
+     */
+    public function participants()
+    {
+        return $this->belongsToMany(User::class, 'exam_participants')
+            ->withPivot(['status', 'notified_at'])
+            ->withTimestamps();
+    }
+
+    /**
+     * Get the exam participant records.
+     */
+    public function examParticipants()
+    {
+        return $this->hasMany(ExamParticipant::class);
     }
 
     /**

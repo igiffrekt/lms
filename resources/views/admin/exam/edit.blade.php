@@ -355,17 +355,58 @@
                             </div>
                         </div>
 
+                        <!-- Section 7: Résztvevők -->
+                        <div class="form-section">
+                            <h5 class="form-section-title">{{ get_phrase('Résztvevők') }}</h5>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label ol-form-label">{{ get_phrase('Meghívott résztvevők') }}</label>
+                                    <select class="form-control ol-form-control select2-multiple" name="participant_ids[]"
+                                        id="participant_ids" multiple data-placeholder="{{ get_phrase('Válassz résztvevőket...') }}">
+                                        @foreach($users as $user)
+                                            <option value="{{ $user->id }}" {{ in_array($user->id, old('participant_ids', $selectedParticipantIds ?? [])) ? 'selected' : '' }}>
+                                                {{ $user->name }} ({{ $user->email }})
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <small class="text-muted">{{ get_phrase('Ha nem választasz résztvevőt, a vizsga a célcsoport minden tagjának elérhető lesz.') }}</small>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="notify_participants" value="1"
+                                            id="notify_participants" {{ old('notify_participants', $exam->notify_participants ?? true) ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="notify_participants">
+                                            {{ get_phrase('Email értesítés küldése új résztvevőknek') }}
+                                        </label>
+                                        <small class="text-muted d-block">{{ get_phrase('Az újonnan hozzáadott résztvevők email értesítést kapnak.') }}</small>
+                                    </div>
+                                </div>
+                            </div>
+                            @if($exam->participants->count() > 0)
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="alert alert-info mb-0">
+                                        <strong>{{ get_phrase('Jelenlegi résztvevők') }}:</strong> {{ $exam->participants->count() }} fő
+                                        <br><small>{{ get_phrase('Értesített') }}: {{ $exam->examParticipants()->whereNotNull('notified_at')->count() }} fő</small>
+                                    </div>
+                                </div>
+                            </div>
+                            @endif
+                        </div>
+
                         <!-- Submit -->
                         <div class="d-flex justify-content-between">
                             <div>
                                 <a href="javascript:void(0);" class="btn btn-outline-danger"
                                     onclick="confirmModal('{{ route('admin.exam.delete', $exam->id) }}')">
-                                    {{ get_phrase('Vizsga torlese') }}
+                                    {{ get_phrase('Vizsga törlése') }}
                                 </a>
                             </div>
                             <div class="d-flex gap-3">
-                                <a href="{{ route('admin.exam.index') }}" class="btn ol-btn-outline-secondary">{{ get_phrase('Megse') }}</a>
-                                <button type="submit" class="btn ol-btn-primary">{{ get_phrase('Valtozasok mentese') }}</button>
+                                <a href="{{ route('admin.exam.index') }}" class="btn ol-btn-outline-secondary">{{ get_phrase('Mégse') }}</a>
+                                <button type="submit" class="btn ol-btn-primary">{{ get_phrase('Változások mentése') }}</button>
                             </div>
                         </div>
                     </form>
@@ -377,6 +418,17 @@
 
 @push('js')
 <script>
+    // Initialize Select2 for participant selector
+    $(document).ready(function() {
+        if ($.fn.select2) {
+            $('#participant_ids').select2({
+                placeholder: '{{ get_phrase("Válassz résztvevőket...") }}',
+                allowClear: true,
+                width: '100%'
+            });
+        }
+    });
+
     // Update available question count when filters change
     function updateQuestionPreview() {
         const categoryIds = [];

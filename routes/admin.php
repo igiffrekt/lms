@@ -597,6 +597,9 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::post('exam/update/{id}', 'update')->name('exam.update');
         Route::get('exam/delete/{id}', 'delete')->name('exam.delete');
         Route::post('exam/question-preview', 'questionPreview')->name('exam.question_preview');
+        // AJAX endpoints for course-based quizzes
+        Route::get('exam/quizzes/{courseId}', 'getQuizzesForCourse')->name('exam.quizzes');
+        Route::get('exam/questions-preview/{quizId}', 'getQuestionsPreview')->name('exam.questions_preview');
     });
 
     // Exam Results (VIZ-18 - Export, Results View)

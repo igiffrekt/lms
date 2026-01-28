@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Student;
 use App\Http\Controllers\Controller;
 use App\Models\Exam;
 use App\Models\ExamAttempt;
+use App\Models\ExamParticipant;
 use App\Models\ExamQuestion;
 use App\Models\ExamQuestionComment;
 use App\Services\ExamAttemptService;
@@ -56,6 +57,13 @@ class ExamController extends Controller
                 $q->whereNull('target_user_group_id')
                     ->orWhere('target_user_group_id', $user->user_group_id);
             })
+            // Filter by participants: show exam if no participants specified OR user is a participant
+            ->where(function ($q) use ($user) {
+                $q->whereDoesntHave('examParticipants')
+                    ->orWhereHas('examParticipants', function ($subQ) use ($user) {
+                        $subQ->where('user_id', $user->id);
+                    });
+            })
             ->orderBy('starts_at')
             ->get();
 
@@ -65,6 +73,13 @@ class ExamController extends Controller
             ->where(function ($q) use ($user) {
                 $q->whereNull('target_user_group_id')
                     ->orWhere('target_user_group_id', $user->user_group_id);
+            })
+            // Filter by participants: show exam if no participants specified OR user is a participant
+            ->where(function ($q) use ($user) {
+                $q->whereDoesntHave('examParticipants')
+                    ->orWhereHas('examParticipants', function ($subQ) use ($user) {
+                        $subQ->where('user_id', $user->id);
+                    });
             })
             ->orderBy('title')
             ->get();
@@ -91,6 +106,12 @@ class ExamController extends Controller
         $exam = Exam::findOrFail($id);
         $user = auth()->user();
 
+        // Check if user can access this exam based on participants
+        if (!$this->canAccessExam($exam, $user)) {
+            Session::flash('error', get_phrase('Nincs jogosultságod ehhez a vizsgához.'));
+            return redirect()->route('student.exam.index');
+        }
+
         $canStart = $this->attemptService->canUserStartExam($user, $exam);
 
         // Check for existing in-progress attempt
@@ -115,6 +136,12 @@ class ExamController extends Controller
     {
         $exam = Exam::findOrFail($id);
         $user = auth()->user();
+
+        // Check if user can access this exam based on participants
+        if (!$this->canAccessExam($exam, $user)) {
+            Session::flash('error', get_phrase('Nincs jogosultságod ehhez a vizsgához.'));
+            return redirect()->route('student.exam.index');
+        }
 
         $canStart = $this->attemptService->canUserStartExam($user, $exam);
 
@@ -382,5 +409,26 @@ class ExamController extends Controller
             default:
                 return false;
         }
+    }
+
+    /**
+     * Check if user can access an exam based on participants list.
+     *
+     * If the exam has specific participants defined, the user must be in the list.
+     * If no participants are defined, the exam is open to all (user group still applies).
+     *
+     * @param Exam $exam
+     * @param \App\Models\User $user
+     * @return bool
+     */
+    protected function canAccessExam(Exam $exam, $user): bool
+    {
+        // If no participants are specified, exam is open to all matching user groups
+        if ($exam->examParticipants()->count() === 0) {
+            return true;
+        }
+
+        // Check if user is in the participants list
+        return $exam->examParticipants()->where('user_id', $user->id)->exists();
     }
 }

@@ -146,38 +146,94 @@
                             </div>
                         </div>
 
-                        <!-- Section 3: Kerdesek (VIZ-09, VIZ-10) -->
+                        <!-- Section 3: Kérdésforrás -->
                         <div class="form-section">
-                            <h5 class="form-section-title">{{ get_phrase('Kerdesek') }}</h5>
-                            <div class="row">
-                                <div class="col-md-4 mb-3">
-                                    <label class="form-label ol-form-label" for="num_questions">{{ get_phrase('Kerdesek szama') }} <span class="text-danger">*</span></label>
-                                    <input type="number" class="form-control ol-form-control @error('num_questions') is-invalid @enderror"
-                                        name="num_questions" id="num_questions" value="{{ old('num_questions', 20) }}"
-                                        min="1" max="200" required>
-                                    @error('num_questions')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                <div class="col-md-4 mb-3">
-                                    <label class="form-label ol-form-label" for="difficulty_min">{{ get_phrase('Nehezseg minimum') }}</label>
-                                    <select class="form-control ol-form-control" name="difficulty_min" id="difficulty_min">
-                                        <option value="">{{ get_phrase('Mind') }}</option>
-                                        @for($i = 1; $i <= 5; $i++)
-                                            <option value="{{ $i }}" {{ old('difficulty_min') == $i ? 'selected' : '' }}>{{ $i }}</option>
-                                        @endfor
-                                    </select>
-                                </div>
-                                <div class="col-md-4 mb-3">
-                                    <label class="form-label ol-form-label" for="difficulty_max">{{ get_phrase('Nehezseg maximum') }}</label>
-                                    <select class="form-control ol-form-control" name="difficulty_max" id="difficulty_max">
-                                        <option value="">{{ get_phrase('Mind') }}</option>
-                                        @for($i = 1; $i <= 5; $i++)
-                                            <option value="{{ $i }}" {{ old('difficulty_max') == $i ? 'selected' : '' }}>{{ $i }}</option>
-                                        @endfor
-                                    </select>
+                            <h5 class="form-section-title">{{ get_phrase('Kérdésforrás') }}</h5>
+
+                            <!-- Question source toggle -->
+                            <div class="row mb-3">
+                                <div class="col-md-12">
+                                    <div class="d-flex gap-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="question_source" id="source_category" value="category" checked>
+                                            <label class="form-check-label" for="source_category">
+                                                <strong>{{ get_phrase('Vizsga kategóriákból') }}</strong>
+                                                <small class="text-muted d-block">{{ get_phrase('Válassz kategóriákat a vizsga kérdésbankból') }}</small>
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="question_source" id="source_course" value="course">
+                                            <label class="form-check-label" for="source_course">
+                                                <strong>{{ get_phrase('Kurzus kvízből') }}</strong>
+                                                <small class="text-muted d-block">{{ get_phrase('Használj kérdéseket egy kurzus kvízéből') }}</small>
+                                            </label>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
+
+                            <!-- Course/Quiz selection (hidden by default) -->
+                            <div id="courseQuizSection" style="display: none;">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label ol-form-label" for="course_id">{{ get_phrase('Kurzus') }}</label>
+                                        <select class="form-control ol-form-control" name="course_id" id="course_id">
+                                            <option value="">{{ get_phrase('Válassz kurzust...') }}</option>
+                                            @foreach($courses as $course)
+                                                <option value="{{ $course->id }}" {{ old('course_id') == $course->id ? 'selected' : '' }}>
+                                                    {{ $course->title }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label ol-form-label" for="quiz_id">{{ get_phrase('Kvíz') }}</label>
+                                        <select class="form-control ol-form-control" name="quiz_id" id="quiz_id" disabled>
+                                            <option value="">{{ get_phrase('Előbb válassz kurzust...') }}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <div id="quizQuestionsPreview" class="alert alert-info" style="display: none;">
+                                            <strong>{{ get_phrase('Kérdések száma') }}:</strong> <span id="quizQuestionCount">-</span> |
+                                            <strong>{{ get_phrase('Összpontszám') }}:</strong> <span id="quizTotalPoints">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category-based selection -->
+                            <div id="categorySection">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label ol-form-label" for="num_questions">{{ get_phrase('Kérdések száma') }} <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control ol-form-control @error('num_questions') is-invalid @enderror"
+                                            name="num_questions" id="num_questions" value="{{ old('num_questions', 20) }}"
+                                            min="1" max="200" required>
+                                        @error('num_questions')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label ol-form-label" for="difficulty_min">{{ get_phrase('Nehézség minimum') }}</label>
+                                        <select class="form-control ol-form-control" name="difficulty_min" id="difficulty_min">
+                                            <option value="">{{ get_phrase('Mind') }}</option>
+                                            @for($i = 1; $i <= 5; $i++)
+                                                <option value="{{ $i }}" {{ old('difficulty_min') == $i ? 'selected' : '' }}>{{ $i }}</option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label ol-form-label" for="difficulty_max">{{ get_phrase('Nehézség maximum') }}</label>
+                                        <select class="form-control ol-form-control" name="difficulty_max" id="difficulty_max">
+                                            <option value="">{{ get_phrase('Mind') }}</option>
+                                            @for($i = 1; $i <= 5; $i++)
+                                                <option value="{{ $i }}" {{ old('difficulty_max') == $i ? 'selected' : '' }}>{{ $i }}</option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                </div>
                             <div class="row">
                                 <div class="col-md-8 mb-3">
                                     <label class="form-label ol-form-label">{{ get_phrase('Kategoriak') }}</label>
@@ -341,10 +397,41 @@
                             </div>
                         </div>
 
+                        <!-- Section 7: Résztvevők -->
+                        <div class="form-section">
+                            <h5 class="form-section-title">{{ get_phrase('Résztvevők') }}</h5>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label ol-form-label">{{ get_phrase('Meghívott résztvevők') }}</label>
+                                    <select class="form-control ol-form-control select2-multiple" name="participant_ids[]"
+                                        id="participant_ids" multiple data-placeholder="{{ get_phrase('Válassz résztvevőket...') }}">
+                                        @foreach($users as $user)
+                                            <option value="{{ $user->id }}" {{ in_array($user->id, old('participant_ids', [])) ? 'selected' : '' }}>
+                                                {{ $user->name }} ({{ $user->email }})
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <small class="text-muted">{{ get_phrase('Ha nem választasz résztvevőt, a vizsga a célcsoport minden tagjának elérhető lesz.') }}</small>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="notify_participants" value="1"
+                                            id="notify_participants" {{ old('notify_participants', true) ? 'checked' : '' }}>
+                                        <label class="form-check-label" for="notify_participants">
+                                            {{ get_phrase('Email értesítés küldése a résztvevőknek') }}
+                                        </label>
+                                        <small class="text-muted d-block">{{ get_phrase('A kiválasztott résztvevők email értesítést kapnak a vizsgáról.') }}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- Submit -->
                         <div class="d-flex justify-content-end gap-3">
-                            <a href="{{ route('admin.exam.index') }}" class="btn ol-btn-outline-secondary">{{ get_phrase('Megse') }}</a>
-                            <button type="submit" class="btn ol-btn-primary">{{ get_phrase('Vizsga letrehozasa') }}</button>
+                            <a href="{{ route('admin.exam.index') }}" class="btn ol-btn-outline-secondary">{{ get_phrase('Mégse') }}</a>
+                            <button type="submit" class="btn ol-btn-primary">{{ get_phrase('Vizsga létrehozása') }}</button>
                         </div>
                     </form>
                 </div>
@@ -355,8 +442,96 @@
 
 @push('js')
 <script>
-    // Update available question count when filters change
+    // Initialize Select2 for participant selector
+    $(document).ready(function() {
+        if ($.fn.select2) {
+            $('#participant_ids').select2({
+                placeholder: '{{ get_phrase("Válassz résztvevőket...") }}',
+                allowClear: true,
+                width: '100%'
+            });
+        }
+    });
+
+    // Toggle question source sections
+    function toggleQuestionSource() {
+        const isCategory = document.getElementById('source_category').checked;
+        document.getElementById('categorySection').style.display = isCategory ? 'block' : 'none';
+        document.getElementById('courseQuizSection').style.display = isCategory ? 'none' : 'block';
+
+        // Clear course/quiz selection when switching to categories
+        if (isCategory) {
+            document.getElementById('course_id').value = '';
+            document.getElementById('quiz_id').value = '';
+            document.getElementById('quiz_id').disabled = true;
+            document.getElementById('quizQuestionsPreview').style.display = 'none';
+        }
+    }
+
+    document.getElementById('source_category').addEventListener('change', toggleQuestionSource);
+    document.getElementById('source_course').addEventListener('change', toggleQuestionSource);
+
+    // Load quizzes when course changes
+    document.getElementById('course_id').addEventListener('change', function() {
+        const courseId = this.value;
+        const quizSelect = document.getElementById('quiz_id');
+
+        if (!courseId) {
+            quizSelect.innerHTML = '<option value="">{{ get_phrase("Előbb válassz kurzust...") }}</option>';
+            quizSelect.disabled = true;
+            document.getElementById('quizQuestionsPreview').style.display = 'none';
+            return;
+        }
+
+        quizSelect.innerHTML = '<option value="">{{ get_phrase("Betöltés...") }}</option>';
+        quizSelect.disabled = true;
+
+        fetch(`{{ url('admin/exam/quizzes') }}/${courseId}`)
+            .then(response => response.json())
+            .then(data => {
+                quizSelect.innerHTML = data.options;
+                quizSelect.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                quizSelect.innerHTML = '<option value="">{{ get_phrase("Hiba történt") }}</option>';
+            });
+    });
+
+    // Load questions preview when quiz changes
+    document.getElementById('quiz_id').addEventListener('change', function() {
+        const quizId = this.value;
+        const previewBox = document.getElementById('quizQuestionsPreview');
+
+        if (!quizId) {
+            previewBox.style.display = 'none';
+            return;
+        }
+
+        fetch(`{{ url('admin/exam/questions-preview') }}/${quizId}`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('quizQuestionCount').textContent = data.count;
+                document.getElementById('quizTotalPoints').textContent = data.total_points;
+                previewBox.style.display = 'block';
+
+                // Update num_questions max value
+                document.getElementById('num_questions').max = data.count;
+                if (parseInt(document.getElementById('num_questions').value) > data.count) {
+                    document.getElementById('num_questions').value = data.count;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                previewBox.style.display = 'none';
+            });
+    });
+
+    // Update available question count when filters change (category-based)
     function updateQuestionPreview() {
+        // Only run for category-based selection
+        if (document.getElementById('source_course').checked) return;
+
         const categoryIds = [];
         document.querySelectorAll('.category-checkbox:checked').forEach(cb => {
             categoryIds.push(cb.value);

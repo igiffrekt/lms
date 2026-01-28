@@ -3,10 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Course;
 use App\Models\Exam;
 use App\Models\ExamCategory;
+use App\Models\ExamParticipant;
+use App\Models\Question;
+use App\Models\Quiz;
+use App\Models\User;
 use App\Models\UserGroup;
 use App\Models\Tier;
+use App\Services\ExamNotificationService;
 use App\Services\ExamService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
@@ -97,6 +103,8 @@ class ExamController extends Controller
             'tiers' => Tier::orderBy('name')->get(),
             'types' => $this->types,
             'solutionOptions' => $this->solutionOptions,
+            'courses' => Course::where('status', 'active')->orderBy('title')->get(),
+            'users' => User::whereIn('role', ['student', 'user'])->orderBy('name')->get(),
         ]);
     }
 
@@ -124,6 +132,12 @@ class ExamController extends Controller
             'target_tier_id' => 'nullable|exists:tiers,id',
             'credit_points' => 'nullable|integer|min:0|max:100',
             'is_practice_required' => 'boolean',
+            // Course-based question source
+            'course_id' => 'nullable|exists:courses,id',
+            'quiz_id' => 'nullable|exists:quizzes,id',
+            'notify_participants' => 'boolean',
+            'participant_ids' => 'nullable|array',
+            'participant_ids.*' => 'exists:users,id',
             // Question selection filters
             'question_category_ids' => 'nullable|array',
             'question_category_ids.*' => 'exists:exam_categories,id',
@@ -137,30 +151,66 @@ class ExamController extends Controller
         $validated['randomize_questions'] = $request->boolean('randomize_questions', true);
         $validated['randomize_answers'] = $request->boolean('randomize_answers', true);
         $validated['is_practice_required'] = $request->boolean('is_practice_required', false);
+        $validated['notify_participants'] = $request->boolean('notify_participants', true);
 
-        // Store question selection criteria in JSON (for dynamic selection at exam time)
-        $validated['question_criteria'] = json_encode([
-            'category_ids' => $request->question_category_ids,
-            'difficulty_min' => $request->difficulty_min,
-            'difficulty_max' => $request->difficulty_max,
-        ]);
+        // Handle course-based quiz questions vs category-based questions
+        if ($request->filled('quiz_id')) {
+            // Use quiz questions - verify question count
+            $quizQuestionCount = Question::where('quiz_id', $request->quiz_id)->count();
+            if ($quizQuestionCount < $validated['num_questions']) {
+                return redirect()->back()
+                    ->withInput()
+                    ->withErrors(['num_questions' => "Nincs elég kérdés a kvízben. Elérhető: {$quizQuestionCount}"]);
+            }
+            $validated['course_id'] = $request->course_id;
+            $validated['quiz_id'] = $request->quiz_id;
+            $validated['question_criteria'] = null;
+        } else {
+            // Store question selection criteria in JSON (for dynamic selection at exam time)
+            $validated['question_criteria'] = json_encode([
+                'category_ids' => $request->question_category_ids,
+                'difficulty_min' => $request->difficulty_min,
+                'difficulty_max' => $request->difficulty_max,
+            ]);
 
-        // Verify enough questions available
-        $available = $this->examService->getAvailableQuestionCount([
-            'category_ids' => $request->question_category_ids,
-            'difficulty_min' => $request->difficulty_min,
-            'difficulty_max' => $request->difficulty_max,
-        ]);
+            // Verify enough questions available
+            $available = $this->examService->getAvailableQuestionCount([
+                'category_ids' => $request->question_category_ids,
+                'difficulty_min' => $request->difficulty_min,
+                'difficulty_max' => $request->difficulty_max,
+            ]);
 
-        if ($available < $validated['num_questions']) {
-            return redirect()->back()
-                ->withInput()
-                ->withErrors(['num_questions' => "Nincs eleg kerdes. Elerheto: {$available}"]);
+            if ($available < $validated['num_questions']) {
+                return redirect()->back()
+                    ->withInput()
+                    ->withErrors(['num_questions' => "Nincs elég kérdés. Elérhető: {$available}"]);
+            }
         }
 
-        Exam::create($validated);
+        // Remove participant_ids from validated data (not a column)
+        $participantIds = $request->input('participant_ids', []);
+        unset($validated['participant_ids']);
 
-        Session::flash('success', get_phrase('Vizsga sikeresen letrehozva.'));
+        $exam = Exam::create($validated);
+
+        // Add participants
+        if (!empty($participantIds)) {
+            foreach ($participantIds as $userId) {
+                ExamParticipant::create([
+                    'exam_id' => $exam->id,
+                    'user_id' => $userId,
+                    'status' => 'invited',
+                ]);
+            }
+
+            // Send notifications if enabled
+            if ($validated['notify_participants']) {
+                $notificationService = app(ExamNotificationService::class);
+                $notificationService->notifyParticipants($exam);
+            }
+        }
+
+        Session::flash('success', get_phrase('Vizsga sikeresen létrehozva.'));
         return redirect()->route('admin.exam.index');
     }
 
@@ -169,11 +219,19 @@ class ExamController extends Controller
      */
     public function edit($id)
     {
-        $exam = Exam::findOrFail($id);
+        $exam = Exam::with(['participants', 'course', 'quiz'])->findOrFail($id);
         $criteria = json_decode($exam->question_criteria, true) ?? [];
 
         // Count existing attempts for warning
         $attemptCount = $exam->attempts()->count();
+
+        // Get quizzes for selected course
+        $quizzes = collect();
+        if ($exam->course_id) {
+            $quizzes = Quiz::whereHas('section', function ($q) use ($exam) {
+                $q->where('course_id', $exam->course_id);
+            })->orderBy('title')->get();
+        }
 
         return view('admin.exam.edit', [
             'exam' => $exam,
@@ -187,6 +245,10 @@ class ExamController extends Controller
             'difficultyMin' => $criteria['difficulty_min'] ?? null,
             'difficultyMax' => $criteria['difficulty_max'] ?? null,
             'attemptCount' => $attemptCount,
+            'courses' => Course::where('status', 'active')->orderBy('title')->get(),
+            'quizzes' => $quizzes,
+            'users' => User::whereIn('role', ['student', 'user'])->orderBy('name')->get(),
+            'selectedParticipantIds' => $exam->participants->pluck('id')->toArray(),
         ]);
     }
 
@@ -216,6 +278,12 @@ class ExamController extends Controller
             'target_tier_id' => 'nullable|exists:tiers,id',
             'credit_points' => 'nullable|integer|min:0|max:100',
             'is_practice_required' => 'boolean',
+            // Course-based question source
+            'course_id' => 'nullable|exists:courses,id',
+            'quiz_id' => 'nullable|exists:quizzes,id',
+            'notify_participants' => 'boolean',
+            'participant_ids' => 'nullable|array',
+            'participant_ids.*' => 'exists:users,id',
             'question_category_ids' => 'nullable|array',
             'question_category_ids.*' => 'exists:exam_categories,id',
             'difficulty_min' => 'nullable|integer|min:1|max:5',
@@ -225,29 +293,74 @@ class ExamController extends Controller
         $validated['randomize_questions'] = $request->boolean('randomize_questions', true);
         $validated['randomize_answers'] = $request->boolean('randomize_answers', true);
         $validated['is_practice_required'] = $request->boolean('is_practice_required', false);
+        $validated['notify_participants'] = $request->boolean('notify_participants', true);
 
-        $validated['question_criteria'] = json_encode([
-            'category_ids' => $request->question_category_ids,
-            'difficulty_min' => $request->difficulty_min,
-            'difficulty_max' => $request->difficulty_max,
-        ]);
+        // Handle course-based quiz questions vs category-based questions
+        if ($request->filled('quiz_id')) {
+            // Use quiz questions - verify question count
+            $quizQuestionCount = Question::where('quiz_id', $request->quiz_id)->count();
+            if ($quizQuestionCount < $validated['num_questions']) {
+                return redirect()->back()
+                    ->withInput()
+                    ->withErrors(['num_questions' => "Nincs elég kérdés a kvízben. Elérhető: {$quizQuestionCount}"]);
+            }
+            $validated['course_id'] = $request->course_id;
+            $validated['quiz_id'] = $request->quiz_id;
+            $validated['question_criteria'] = null;
+        } else {
+            $validated['course_id'] = null;
+            $validated['quiz_id'] = null;
+            $validated['question_criteria'] = json_encode([
+                'category_ids' => $request->question_category_ids,
+                'difficulty_min' => $request->difficulty_min,
+                'difficulty_max' => $request->difficulty_max,
+            ]);
 
-        // Verify enough questions available
-        $available = $this->examService->getAvailableQuestionCount([
-            'category_ids' => $request->question_category_ids,
-            'difficulty_min' => $request->difficulty_min,
-            'difficulty_max' => $request->difficulty_max,
-        ]);
+            // Verify enough questions available
+            $available = $this->examService->getAvailableQuestionCount([
+                'category_ids' => $request->question_category_ids,
+                'difficulty_min' => $request->difficulty_min,
+                'difficulty_max' => $request->difficulty_max,
+            ]);
 
-        if ($available < $validated['num_questions']) {
-            return redirect()->back()
-                ->withInput()
-                ->withErrors(['num_questions' => "Nincs eleg kerdes. Elerheto: {$available}"]);
+            if ($available < $validated['num_questions']) {
+                return redirect()->back()
+                    ->withInput()
+                    ->withErrors(['num_questions' => "Nincs elég kérdés. Elérhető: {$available}"]);
+            }
         }
+
+        // Remove participant_ids from validated data (not a column)
+        $participantIds = $request->input('participant_ids', []);
+        unset($validated['participant_ids']);
 
         $exam->update($validated);
 
-        Session::flash('success', get_phrase('Vizsga sikeresen frissitve.'));
+        // Sync participants
+        $currentParticipantIds = $exam->participants()->pluck('users.id')->toArray();
+        $newParticipantIds = array_diff($participantIds, $currentParticipantIds);
+
+        // Remove participants no longer in list
+        ExamParticipant::where('exam_id', $exam->id)
+            ->whereNotIn('user_id', $participantIds)
+            ->delete();
+
+        // Add new participants
+        foreach ($newParticipantIds as $userId) {
+            ExamParticipant::create([
+                'exam_id' => $exam->id,
+                'user_id' => $userId,
+                'status' => 'invited',
+            ]);
+        }
+
+        // Notify new participants if enabled
+        if (!empty($newParticipantIds) && $validated['notify_participants']) {
+            $notificationService = app(ExamNotificationService::class);
+            $notificationService->notifyNewParticipants($exam, $newParticipantIds);
+        }
+
+        Session::flash('success', get_phrase('Vizsga sikeresen frissítve.'));
         return redirect()->route('admin.exam.index');
     }
 
@@ -282,6 +395,53 @@ class ExamController extends Controller
         return response()->json([
             'available_count' => $count,
             'stats' => $stats,
+        ]);
+    }
+
+    /**
+     * AJAX endpoint to get quizzes for a specific course.
+     */
+    public function getQuizzesForCourse($courseId)
+    {
+        $quizzes = Quiz::whereHas('section', function ($query) use ($courseId) {
+            $query->where('course_id', $courseId);
+        })->orderBy('title')->get();
+
+        $options = '<option value="">' . get_phrase('Válassz kvízt...') . '</option>';
+        foreach ($quizzes as $quiz) {
+            $questionCount = $quiz->questions()->count();
+            $options .= '<option value="' . $quiz->id . '">' . htmlspecialchars($quiz->title) . ' (' . $questionCount . ' kérdés)</option>';
+        }
+
+        return response()->json([
+            'options' => $options,
+            'quizzes' => $quizzes,
+        ]);
+    }
+
+    /**
+     * AJAX endpoint to preview questions for a specific quiz.
+     */
+    public function getQuestionsPreview($quizId)
+    {
+        $quiz = Quiz::with('questions')->findOrFail($quizId);
+        $questions = $quiz->questions;
+
+        $totalPoints = $questions->sum(function ($q) {
+            return $q->points ?? 1;
+        });
+
+        return response()->json([
+            'count' => $questions->count(),
+            'total_points' => $totalPoints,
+            'questions' => $questions->map(function ($q) {
+                return [
+                    'id' => $q->id,
+                    'title' => strip_tags($q->title),
+                    'type' => $q->type,
+                    'points' => $q->points ?? 1,
+                ];
+            }),
         ]);
     }
 }
