@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-01-27)
 ## Current Position
 
 Phase: 3 of 4 (Advanced Exam System)
-Plan: 4 of 7 in current phase
+Plan: 4 of 7 in current phase (03-02 now complete)
 Status: In progress
-Last activity: 2026-01-28 - Completed 03-04-PLAN.md (Admin Exam Management)
+Last activity: 2026-01-28 - Completed 03-02-PLAN.md (Admin Question Bank Interface)
 
-Progress: [████████░░] 65% (15 plans complete)
+Progress: [████████░░] 65% (15 plans complete, 03-02 views added)
 
 ## Performance Metrics
 
@@ -32,8 +32,8 @@ Progress: [████████░░] 65% (15 plans complete)
 | 03 | 4 | 20min | 5min |
 
 **Recent Trend:**
-- Last 6 plans: 03-04 (6min), 03-03 (6min), 03-01 (8min), 02-03 (12min), 02-02 (12min), 02-01 (45min)
-- Trend: Phase 3 progressing fast - admin CRUD complete
+- Last 6 plans: 03-02 (8min), 03-04 (6min), 03-03 (6min), 03-01 (8min), 02-03 (12min), 02-02 (12min)
+- Trend: Phase 3 progressing fast - category and question admin views complete
 
 *Updated after each plan completion*
 
@@ -46,6 +46,8 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-28 | Question form sections (03-02) | Dynamic show/hide based on question type (MCQ/TF/fill) | Clean UX with type-specific inputs only |
+| 2026-01-28 | MCQ correct answer UI (03-02) | Checkboxes for multiple correct answers | Supports questions with 2+ correct answers |
 | 2026-01-28 | Question criteria storage (03-04) | Store as JSON for flexible dynamic selection at exam time | Supports runtime question selection |
 | 2026-01-28 | Question count validation (03-04) | Validate available questions before allowing exam save | Prevents invalid exam configuration |
 | 2026-01-28 | Question import columns (03-03) | Hungarian column names with English type aliases | User-friendly for Hungarian admins |
@@ -101,7 +103,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 03-04-PLAN.md (Admin Exam Management) - ExamService, ExamController, views, routes
+Stopped at: Completed 03-02-PLAN.md (Admin Question Bank Interface) - ExamQuestionController, category/question views
 Resume file: None
 
 ---
