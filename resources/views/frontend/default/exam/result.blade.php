@@ -162,6 +162,13 @@
                                     {{ get_phrase('Vissza a vizsgakhoz') }}
                                 </a>
 
+                                @if($showSolutions ?? false)
+                                    <a href="{{ route('student.exam.solutions', ['id' => $exam->id, 'attempt' => $attempt->id]) }}" class="btn btn-info">
+                                        <i class="fi-rr-eye me-1"></i>
+                                        {{ get_phrase('Megoldasok megtekintese') }}
+                                    </a>
+                                @endif
+
                                 @if(!$attempt->passed)
                                     @php
                                         $attemptCount = \App\Models\ExamAttempt::where('exam_id', $exam->id)
@@ -223,10 +230,12 @@
                                 <hr>
                                 <p class="text-muted small mb-0">
                                     <i class="fi-rr-info me-1"></i>
-                                    @if($exam->show_solutions === 'always')
+                                    @if($showSolutions ?? false)
                                         {{ get_phrase('A helyes megoldasok megtekinthetok.') }}
-                                    @elseif($exam->show_solutions === 'after_deadline' && $exam->ends_at && $exam->ends_at < now())
-                                        {{ get_phrase('A helyes megoldasok megtekinthetok a vizsga lezarasa utan.') }}
+                                    @elseif($exam->show_solutions === 'immediately')
+                                        {{ get_phrase('A helyes megoldasok megtekinthetok.') }}
+                                    @elseif($exam->show_solutions === 'after_close')
+                                        {{ get_phrase('A helyes megoldasok a vizsga lezarasa utan lesznek megtekinthetok.') }}
                                     @endif
                                 </p>
                             @endif
