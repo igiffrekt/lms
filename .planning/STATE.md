@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-01-27)
 ## Current Position
 
 Phase: 3 of 4 (Advanced Exam System)
-Plan: 3 of 7 in current phase
+Plan: 4 of 7 in current phase
 Status: In progress
-Last activity: 2026-01-28 - Completed 03-03-PLAN.md (Excel Question Import)
+Last activity: 2026-01-28 - Completed 03-04-PLAN.md (Admin Exam Management)
 
-Progress: [███████░░░] 61% (14 plans complete)
+Progress: [████████░░] 65% (15 plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
+- Total plans completed: 15
 - Average duration: ~12 minutes
-- Total execution time: ~3.1 hours
+- Total execution time: ~3.2 hours
 
 **By Phase:**
 
@@ -29,11 +29,11 @@ Progress: [███████░░░] 61% (14 plans complete)
 |-------|-------|-------|----------|
 | 01 | 6 | 1.72h | 17min |
 | 02 | 5 | 1.42h | 17min |
-| 03 | 3 | 14min | 5min |
+| 03 | 4 | 20min | 5min |
 
 **Recent Trend:**
-- Last 6 plans: 03-03 (6min), 03-01 (8min), 02-03 (12min), 02-02 (12min), 02-01 (45min), 02-05 (4min)
-- Trend: Phase 3 progressing fast - import and CRUD features
+- Last 6 plans: 03-04 (6min), 03-03 (6min), 03-01 (8min), 02-03 (12min), 02-02 (12min), 02-01 (45min)
+- Trend: Phase 3 progressing fast - admin CRUD complete
 
 *Updated after each plan completion*
 
@@ -46,6 +46,8 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-28 | Question criteria storage (03-04) | Store as JSON for flexible dynamic selection at exam time | Supports runtime question selection |
+| 2026-01-28 | Question count validation (03-04) | Validate available questions before allowing exam save | Prevents invalid exam configuration |
 | 2026-01-28 | Question import columns (03-03) | Hungarian column names with English type aliases | User-friendly for Hungarian admins |
 | 2026-01-28 | Import workflow (03-03) | Session-based: upload -> preview -> execute | Safe import with validation before commit |
 | 2026-01-28 | Template fallback (03-03) | CSV template until PhpSpreadsheet installed | Usable workflow without dependency |
@@ -99,7 +101,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 03-03-PLAN.md (Excel Question Import) - Import service, controller, views, template
+Stopped at: Completed 03-04-PLAN.md (Admin Exam Management) - ExamService, ExamController, views, routes
 Resume file: None
 
 ---
