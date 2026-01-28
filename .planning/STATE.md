@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-01-27)
 
 **Core value:** A licenc-kreditpont rendszer mukodjon hibatlanul
-**Current focus:** Phase 3 - Advanced Exam System
+**Current focus:** Phase 4 - Completion & Polish (in progress)
 
 ## Current Position
 
-Phase: 3 of 4 (Advanced Exam System)
-Plan: 7 of 7 in current phase (03-07 now complete)
+Phase: 4 of 4 (Completion & Polish)
+Plan: 2 of TBD in current phase
 Status: In progress
-Last activity: 2026-01-28 - Completed 03-07-PLAN.md (Exam Results Export & Credit Integration)
+Last activity: 2026-01-28 - Completed 04-02-PLAN.md (SSO Preparation)
 
-Progress: [█████████░] 78% (18 plans complete, exam reporting and credit integration ready)
+Progress: [███████████] 86% (20 plans complete, SSO infrastructure ready)
 
 ## Performance Metrics
 
@@ -30,10 +30,11 @@ Progress: [█████████░] 78% (18 plans complete, exam reportin
 | 01 | 6 | 1.72h | 17min |
 | 02 | 5 | 1.42h | 17min |
 | 03 | 7 | 34min | 5min |
+| 04 | 2 | 16min | 8min |
 
 **Recent Trend:**
-- Last 6 plans: 03-07 (4min), 03-05 (6min), 03-02 (8min), 03-04 (6min), 03-03 (6min), 03-01 (8min)
-- Trend: Phase 3 complete - exam system ready with reporting and credit integration
+- Last 6 plans: 04-02 (8min), 04-01 (8min), 03-07 (4min), 03-05 (6min), 03-02 (8min), 03-04 (6min)
+- Trend: Phase 4 in progress - SSO and help center complete
 
 *Updated after each plan completion*
 
@@ -46,6 +47,9 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-28 | SSO user creation (04-02) | Create users with role=student and verified email | Social providers verify email, simplifies onboarding |
+| 2026-01-28 | SSO matching (04-02) | Match existing users by email only | Simple approach, prevents duplicate accounts |
+| 2026-01-28 | SSO button visibility (04-02) | Show buttons only when provider is configured | Clean UX when OAuth not yet set up |
 | 2026-01-28 | Solution display (03-06) | Show solutions based on exam.show_solutions enum | immediately/after_close/never options |
 | 2026-01-28 | Comment workflow (03-06) | Status flow: pending -> reviewed -> resolved | Admin can track feedback processing |
 | 2026-01-28 | Exam credit award (03-07) | Award to ALL active licenses when exam passed | Matches course completion pattern from Phase 1 |
@@ -110,7 +114,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 03-06-PLAN.md (Exam Results & Feedback) - Result display, solutions view, comment system
+Stopped at: Completed 04-02-PLAN.md (SSO Preparation - Google/Facebook login)
 Resume file: None
 
 ---
