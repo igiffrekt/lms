@@ -7458,3 +7458,437 @@ span[class*="fi-rr-"]:before {
     background: #17a2b8;
     color: white;
 }
+
+/* ============================================
+   Phase 4 Responsive Improvements (ALA-01)
+   Responsive audit for Phase 1-3 components
+   ============================================ */
+
+/* === License Dashboard Responsive - Phase 1 === */
+@media (max-width: 768px) {
+    /* License cards stack vertically on mobile */
+    .license-card .card-body {
+        padding: 16px;
+    }
+
+    /* License status badges wrap properly */
+    .license-card .d-flex.justify-content-between {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* Credit progress bar full width */
+    .license-card .progress {
+        width: 100%;
+    }
+
+    /* Dashboard stats cards better spacing */
+    .course-content .card .card-body {
+        padding: 16px;
+    }
+
+    /* License detail modal full screen on mobile */
+    .license-detail-modal .modal-dialog {
+        margin: 0;
+        max-width: 100%;
+        height: 100%;
+    }
+
+    .license-detail-modal .modal-content {
+        border-radius: 0;
+        height: 100%;
+    }
+
+    /* Dashboard section titles */
+    .course-content .g-title {
+        font-size: 1.5rem;
+    }
+
+    /* Quick links cards better touch targets */
+    .hover-shadow .card-body {
+        padding: 20px;
+    }
+
+    .hover-shadow .card-body .d-flex {
+        min-height: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Extra small screen adjustments */
+    .license-card .card-body {
+        padding: 12px;
+    }
+
+    .license-card .card-title {
+        font-size: 16px;
+    }
+
+    .license-card .fw-bold {
+        font-size: 14px;
+    }
+
+    /* Stats card numbers smaller on tiny screens */
+    .course-content .card h3 {
+        font-size: 1.5rem;
+    }
+
+    .course-content .card .small {
+        font-size: 12px;
+    }
+
+    /* Progress bar text */
+    .progress-bar {
+        font-size: 11px;
+    }
+}
+
+/* === Exam Interface Responsive - Phase 3 === */
+@media (max-width: 768px) {
+    /* Timer bar layout for mobile */
+    .exam-timer-bar .container {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 15px;
+    }
+
+    .exam-timer-bar .container > div:first-child {
+        flex: 1 1 100%;
+        justify-content: center;
+        margin-bottom: 5px;
+    }
+
+    .exam-timer-bar .container > div:first-child h5 {
+        font-size: 14px;
+    }
+
+    /* Progress indicator centered */
+    .exam-timer-bar .progress-indicator {
+        flex: 0 1 auto;
+    }
+
+    /* Timer countdown visible */
+    .exam-timer-bar .timer-countdown {
+        font-size: 1.25rem;
+    }
+
+    /* Submit button compact */
+    .exam-timer-bar .btn {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+
+    /* Question text larger for readability */
+    .question-text {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    /* Answer options full width with better touch targets */
+    .answer-option {
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 14px 16px;
+        min-height: 48px;
+    }
+
+    /* Answer option text size */
+    .answer-option span {
+        font-size: 16px;
+    }
+
+    /* Navigation buttons sticky at bottom */
+    .nav-buttons {
+        position: sticky;
+        bottom: 0;
+        background: white;
+        padding: 15px;
+        margin: 0 -24px -24px;
+        border-top: 1px solid #eee;
+        z-index: 50;
+    }
+
+    /* Video questions responsive */
+    .question-video {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+    }
+
+    /* Progress dots scroll horizontally */
+    .progress-dots {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Progress sidebar sticky adjustments */
+    .col-lg-4 .sticky-top {
+        position: relative !important;
+        top: 0 !important;
+        margin-bottom: 20px;
+    }
+
+    /* Question card padding */
+    .question-card .card-body {
+        padding: 20px;
+    }
+
+    /* Main content offset adjustment */
+    .exam-content {
+        padding-top: 140px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Extra small exam interface */
+    .exam-timer-bar .timer-countdown {
+        font-size: 20px;
+    }
+
+    .question-number {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .question-text {
+        font-size: 16px;
+    }
+
+    /* Progress dots smaller */
+    .progress-dot {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+    }
+
+    /* Exam content padding */
+    .exam-content {
+        padding-top: 160px;
+    }
+
+    .question-card .card-body {
+        padding: 15px;
+    }
+}
+
+/* === Exam Result Page Responsive === */
+@media (max-width: 576px) {
+    /* Result icon smaller */
+    .result-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .result-icon i {
+        font-size: 36px;
+    }
+
+    /* Score circle smaller */
+    .score-circle {
+        width: 120px;
+        height: 120px;
+        border-width: 6px;
+    }
+
+    .score-circle .percentage {
+        font-size: 2rem;
+    }
+
+    /* Result message text */
+    .result-card h2 {
+        font-size: 1.25rem;
+    }
+
+    /* Stats cards 2 columns */
+    .result-card .stat-card {
+        padding: 12px;
+    }
+
+    .result-card .stat-card .value {
+        font-size: 1.25rem;
+    }
+
+    /* Action buttons stack */
+    .result-card .d-flex.gap-3 {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .result-card .d-flex.gap-3 .btn {
+        width: 100%;
+    }
+}
+
+/* === Admin Tables Responsive - Phase 3 === */
+@media (max-width: 992px) {
+    /* Wrap tables in scrollable container */
+    .table-responsive-custom,
+    .card .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Minimum width for admin tables to prevent squishing */
+    .table-responsive-custom table,
+    .card .table-responsive table {
+        min-width: 800px;
+    }
+
+    /* Admin filter forms stack on tablet */
+    .card .row.g-3.align-items-end {
+        flex-direction: column;
+    }
+
+    .card .row.g-3.align-items-end > [class*="col-md"] {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    /* Statistics cards 2 columns on tablet */
+    .stats-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Admin panel stat cards */
+    .row.mb-4 > [class*="col-md-2"] {
+        flex: 0 0 33.333%;
+        max-width: 33.333%;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Statistics cards single column on mobile */
+    .stats-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Admin stat cards 2 per row on small screens */
+    .row.mb-4 > [class*="col-md-2"] {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    /* Action buttons in table */
+    .table-actions,
+    .table td .btn {
+        white-space: nowrap;
+    }
+
+    /* Admin table text size */
+    .table td,
+    .table th {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+}
+
+/* === Help Section Responsive - Phase 4 === */
+@media (max-width: 768px) {
+    /* Help category cards full width on mobile */
+    .help-category-card {
+        padding: 20px;
+    }
+
+    .help-category-icon {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 12px;
+    }
+
+    .help-category-icon i {
+        font-size: 20px;
+    }
+
+    .help-category-title {
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    /* Help article list better touch targets */
+    .help-article-list li {
+        margin-bottom: 10px;
+    }
+
+    .help-article-list a {
+        padding: 8px 0;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Help intro text */
+    .help-intro {
+        margin-bottom: 32px;
+    }
+
+    .help-intro p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Extra small help adjustments */
+    .help-category-card {
+        padding: 16px;
+    }
+
+    .help-category-title {
+        font-size: 16px;
+    }
+
+    .help-article-list a {
+        font-size: 14px;
+    }
+}
+
+/* === Global Touch Target Improvements === */
+@media (max-width: 768px) {
+    /* Ensure all buttons have minimum touch target */
+    .btn {
+        min-height: 44px;
+        padding: 10px 16px;
+    }
+
+    .btn-sm {
+        min-height: 36px;
+        padding: 6px 12px;
+    }
+
+    /* Links in lists should be tappable */
+    .list-unstyled a,
+    .breadcrumb-item a {
+        padding: 4px 0;
+        display: inline-block;
+    }
+
+    /* Badge readability */
+    .badge {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+}
+
+/* === Prevent Horizontal Overflow === */
+@media (max-width: 768px) {
+    /* Container overflow protection */
+    .container,
+    .container-fluid {
+        overflow-x: hidden;
+    }
+
+    /* Long text truncation */
+    .text-truncate-mobile {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+
+    /* Table cells overflow */
+    .table td {
+        word-break: break-word;
+    }
+}
