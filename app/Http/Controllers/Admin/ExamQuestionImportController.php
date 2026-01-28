@@ -94,18 +94,27 @@ class ExamQuestionImportController extends Controller
 
     /**
      * Download the Excel template file.
+     * Falls back to CSV if XLSX not available.
      *
      * @return \Symfony\Component\HttpFoundation\BinaryFileResponse|\Illuminate\Http\RedirectResponse
      */
     public function downloadTemplate()
     {
-        $templatePath = public_path('templates/question_import_template.xlsx');
-
-        if (!file_exists($templatePath)) {
-            Session::flash('error', get_phrase('Sablon fajl nem talalhato.'));
-            return redirect()->back();
+        // Prefer XLSX if available
+        $xlsxPath = public_path('templates/question_import_template.xlsx');
+        if (file_exists($xlsxPath)) {
+            return response()->download($xlsxPath, 'kerdes_import_sablon.xlsx');
         }
 
-        return response()->download($templatePath, 'kerdes_import_sablon.xlsx');
+        // Fall back to CSV
+        $csvPath = public_path('templates/question_import_template.csv');
+        if (file_exists($csvPath)) {
+            return response()->download($csvPath, 'kerdes_import_sablon.csv', [
+                'Content-Type' => 'text/csv',
+            ]);
+        }
+
+        Session::flash('error', get_phrase('Sablon fajl nem talalhato. Futtasd: php artisan exam:generate-import-template'));
+        return redirect()->back();
     }
 }
