@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-01-27)
 ## Current Position
 
 Phase: 2 of 4 (Content & Payment)
-Plan: 4 of 5 in current phase (02-01, 02-02, 02-03, 02-05 complete)
-Status: In progress
-Last activity: 2026-01-28 - Completed 02-05-PLAN.md (Vimeo Integration)
+Plan: 5 of 5 in current phase (02-01, 02-02, 02-03, 02-04, 02-05 complete)
+Status: Phase complete
+Last activity: 2026-01-28 - Completed 02-04-PLAN.md (Content Access Control)
 
-Progress: [█████░░░░░] 45% (10/22 plans)
+Progress: [██████░░░░] 50% (11/22 plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
+- Total plans completed: 11
 - Average duration: ~14 minutes
-- Total execution time: ~2.6 hours
+- Total execution time: ~2.8 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01 | 6 | 1.72h | 17min |
-| 02 | 4 | 1.22h | 18min |
+| 02 | 5 | 1.42h | 17min |
 
 **Recent Trend:**
-- Last 6 plans: 01-06 (8min), 02-03 (12min), 02-02 (12min), 02-01 (45min), 02-05 (4min)
-- Trend: Steady progress - 02-05 quick completion for settings/validation work
+- Last 6 plans: 02-03 (12min), 02-02 (12min), 02-01 (45min), 02-05 (4min), 02-04 (12min)
+- Trend: Phase 2 complete - consistent execution times
 
 *Updated after each plan completion*
 
@@ -45,6 +45,9 @@ Recent decisions affecting current work:
 
 | Date | Context | Decision | Impact |
 |------|---------|----------|--------|
+| 2026-01-28 | Access status values (02-04) | Seven statuses: enrolled, free, admin, instructor, external_paid, locked, expired | Comprehensive coverage for all access scenarios including future FIZ-05 |
+| 2026-01-28 | Middleware placement (02-04) | Apply course.access to play-course route only | Access check on player entry; history update allowed for enrolled users |
+| 2026-01-28 | FIZ-05 per-lecture payment (02-04) | Placeholder 'external_paid' status, returns locked for now | Designed for future extensibility without current implementation |
 | 2026-01-28 | Vimeo settings storage (02-05) | Store in settings table with 'vimeo_allowed_domains' key | Follows existing admin settings pattern |
 | 2026-01-28 | Vimeo URL normalization (02-05) | Normalize all URLs to https://vimeo.com/VIDEO_ID format | Consistent player URL generation |
 | 2026-01-28 | Private video support (02-05) | Extract and preserve video hash for private videos | Private Vimeo videos require hash parameter |
@@ -87,7 +90,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-01-28
-Stopped at: Completed 02-05-PLAN.md (Vimeo Integration). Phase 2 progress: 4/5 plans.
+Stopped at: Completed 02-04-PLAN.md (Content Access Control). Phase 2 complete: 5/5 plans. Ready for Phase 3.
 Resume file: None
 
 ---
