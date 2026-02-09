@@ -3,29 +3,49 @@
 /public/build
 /public/hot
 /public/storage
-/public/uploads/*.jpg
-/public/uploads/*.png
-/public/uploads/*.mp4
-/public/uploads/*.jpg
-/public/uploads/*.png
-/public/uploads/*.mp4
 /public/uploads
 /resources/views/components/home_made_by_builder
 /storage/*.key
 /vendor
+
+# Environment files
 .env
 .env.backup
 .env.production
+
+# IDE / editor
+/.fleet
+/.idea
+/.vscode
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml
 auth.json
 npm-debug.log
 yarn-error.log
-/.fleet
-/.idea
-/.vscode
 
-# Ignore macOS .DS_Store files
+# macOS
 .DS_Store
+
+# Config with credentials
 /config/database.php
+
+# Planning / dev notes (keep locally, not in repo)
+/.planning/
+/docs/
+*.xls
+*.xlsx
+
+# Claude Code local settings
+/.claude/settings.local.json
+
+# Junk / temp files
+nul
+fix_admin_permissions.php
+public/delete_quiz_submission.php
+EXAMPLES.html
+requirements_list.csv
+
+# Uploaded content
+/upload/
+/storage/
