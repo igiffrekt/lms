@@ -1,59 +1,59 @@
 <p>
-    A videok alkotjak a kurzusok fo tananyagat. A videok megtekintese szukseges a kurzus elvegzesehez es a kreditpontok megszezesehez.
+    A videók alkotják a kurzusok fő tananyagát. A videók megtekintése szükséges a kurzus elvégzéséhez és a kreditpontok megszerzéséhez.
 </p>
 
-<h2>{{ get_phrase('Video lejatszas') }}</h2>
+<h2>{{ get_phrase('Videó lejátszás') }}</h2>
 <p>
-    A videok lejatszasa egyszeru:
+    A videók lejátszása egyszerű:
 </p>
 
 <div class="help-step">
-    <span class="help-step-number">1. lepes:</span>
+    <span class="help-step-number">1. lépés:</span>
     Nyissa meg a kurzust.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">2. lepes:</span>
-    Valassza ki a megtekinteni kivant videot a tartalomjegyzekbol.
+    <span class="help-step-number">2. lépés:</span>
+    Válassza ki a megtekinteni kívánt videót a tartalomjegyzékből.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">3. lepes:</span>
-    Kattintson a lejatszas gombra.
+    <span class="help-step-number">3. lépés:</span>
+    Kattintson a lejátszás gombra.
 </div>
 
-<h2>{{ get_phrase('Lejatszo funkcioi') }}</h2>
+<h2>{{ get_phrase('Lejátszó funkciói') }}</h2>
 <p>
-    A video lejtszas a kovetkezo funkciokat kinalja:
+    A videó lejátszó a következő funkciókat kínálja:
 </p>
 <ul>
-    <li><strong>Lejatzas/Szunet:</strong> Video inditasa es megallitasa</li>
-    <li><strong>Hangero:</strong> Hangero szabalyozasa</li>
-    <li><strong>Teljes kepernyo:</strong> Nagyitott nezet</li>
-    <li><strong>Sebesseg:</strong> Lejatszasi sebesseg modositasa (0.5x - 2x)</li>
-    <li><strong>Minoseg:</strong> Video felbontas valasztasa</li>
+    <li><strong>Lejátszás/Szünet:</strong> Videó indítása és megállítása</li>
+    <li><strong>Hangerő:</strong> Hangerő szabályozása</li>
+    <li><strong>Teljes képernyő:</strong> Nagyított nézet</li>
+    <li><strong>Sebesség:</strong> Lejátszási sebesség módosítása (0.5x - 2x)</li>
+    <li><strong>Minőség:</strong> Videó felbontás választása</li>
 </ul>
 
-<h2>{{ get_phrase('Haladasi jelento') }}</h2>
+<h2>{{ get_phrase('Haladási jelentő') }}</h2>
 <p>
-    A rendszer automatikusan nyomon koveti a video megtekinteset:
+    A rendszer automatikusan nyomon követi a videó megtekintését:
 </p>
 <ul>
-    <li>A megtekintett resz zaroldel jelenik meg</li>
-    <li>A folyamatjelzo mutatja a haladast</li>
+    <li>A megtekintett rész zölddel jelenik meg</li>
+    <li>A folyamatjelző mutatja a haladást</li>
     <li>A rendszer megjegyzi, hol hagyta abba</li>
 </ul>
 
-<h2>{{ get_phrase('Teljes megtekintes') }}</h2>
+<h2>{{ get_phrase('Teljes megtekintés') }}</h2>
 <p>
-    A kreditpontok jovairasakoz a videot vegig kell nszni. A rendszer ellenorzi:
+    A kreditpontok jóváírásához a videót végig kell nézni. A rendszer ellenőrzi:
 </p>
 <ul>
-    <li>A video teljes hosszanak megtekinteset</li>
-    <li>Hogy nem lett atugirva jelentos resz</li>
+    <li>A videó teljes hosszának megtekintését</li>
+    <li>Hogy nem lett átugorva jelentős rész</li>
 </ul>
 
 <div class="help-tip">
     <div class="help-tip-title">{{ get_phrase('Fontos') }}</div>
-    Ne ugirja at a videot, mert a rendszer eszleli es nem szamitja el a megtekintst. A kreditpontok csak a teljes megtekintes utan jarnak.
+    Ne ugorja át a videót, mert a rendszer észleli és nem számítja el a megtekintést. A kreditpontok csak a teljes megtekintés után járnak.
 </div>

@@ -37,7 +37,7 @@ return new class extends Migration
             $table->unique(['user_id', 'user_group_id']);
 
             // Index for fast permission lookups
-            $table->index(['user_id', 'user_group_id', 'permission_level']);
+            $table->index(['user_id', 'user_group_id', 'permission_level'], 'admin_perms_lookup_idx');
         });
     }
 

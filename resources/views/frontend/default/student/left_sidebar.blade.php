@@ -57,32 +57,6 @@
                     </a>
                 </li>
 
-                <li class="@if ($current_route == 'my.bootcamps' || $current_route == 'my.bootcamp.details' || $current_route == 'my.bootcamp.invoice') active @endif">
-                    <a href="{{ route('my.bootcamps') }}">
-                        <i class="fi-rr-video-camera text-23px me-3 ms-1"></i>
-                        {{ get_phrase('My Bootcamps') }}
-                    </a>
-                </li>
-
-                <li class="@if ($current_route == 'my_bookings' || $current_route == 'booking_invoice') active @endif">
-                    <a href="{{ route('my_bookings', ['tab' => 'live-upcoming']) }}" class="bootcamp-sidebar-icon text-capitalize">
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="m-0">
-                            <path d="M1.67188 7.5V6.66667C1.67188 4.16667 3.33854 2.5 5.83854 2.5H14.1719C16.6719 2.5 18.3385 4.16667 18.3385 6.66667V13.3333C18.3385 15.8333 16.6719 17.5 14.1719 17.5H13.3385" stroke="#6B7385" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-                            <path d="M3.07812 9.7583C6.92813 10.25 9.75313 13.0833 10.2531 16.9333" stroke="#6B7385" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-                            <path d="M2.1875 12.5586C5.0125 12.9169 7.08751 15.0003 7.45417 17.8253" stroke="#6B7385" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-                            <path d="M1.65234 15.7168C3.06068 15.9001 4.10235 16.9335 4.28568 18.3501" stroke="#6B7385" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        {{ get_phrase('My Bookings') }}
-                    </a>
-                </li>
-
-                <li class="@if ($current_route == 'my.team.packages' || $current_route == 'my.team.packages.details' || $current_route == 'team.package.invoice') active @endif">
-                    <a href="{{ route('my.team.packages') }}">
-                        <i class="fi-rr-users-alt text-23px me-3 ms-1"></i>
-                        {{ get_phrase('My Teams') }}
-                    </a>
-                </li>
-
                 <li class="@if ($current_route == 'my.profile') active @endif">
                     <a href="{{ route('my.profile') }}">
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none"xmlns="http://www.w3.org/2000/svg">
@@ -140,11 +114,6 @@
                     </a>
                 </li>
             </ul>
-            @if (auth()->user()->role == 'student' && get_settings('allow_instructor'))
-                <div class="my-course-btn justify-content-center mt-5">
-                    <a href="{{ route('become.instructor') }}" class="eBtn gradient px-4">{{ get_phrase('Become an instructor') }}</a>
-                </div>
-            @endif
         </div>
     </div>
 </div>

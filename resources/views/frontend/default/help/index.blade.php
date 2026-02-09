@@ -1,5 +1,5 @@
 @extends('layouts.default')
-@push('title', get_phrase('Segitseg'))
+@push('title', get_phrase('Segítség'))
 @push('meta')@endpush
 @push('css')
 <style>
@@ -85,10 +85,10 @@
                     <div class="d-flex">
                         <img src="{{ asset('assets/frontend/images/icon/arrow-right-white.svg') }}" alt="" />
                     </div>
-                    <p class="fz-16 fw-500 lh-30 text-white">{{ get_phrase('Segitseg') }}</p>
+                    <p class="fz-16 fw-500 lh-30 text-white">{{ get_phrase('Segítség') }}</p>
                 </li>
             </ul>
-            <h4 class="fz-56 fw-600 lh-64 text-white">{{ get_phrase('Felhasznaloi utmutato') }}</h4>
+            <h4 class="fz-56 fw-600 lh-64 text-white">{{ get_phrase('Felhasználói útmutató') }}</h4>
         </div>
     </section>
     <!-- End Breadcrumb -->
@@ -97,9 +97,9 @@
     <section class="py-5">
         <div class="container">
             <div class="help-intro">
-                <h2 class="mb-3">{{ get_phrase('Miben segithetunk?') }}</h2>
+                <h2 class="mb-3">{{ get_phrase('Miben segíthetünk?') }}</h2>
                 <p>
-                    {{ get_phrase('Valasszon az alabbi kategoriak kozul, hogy megtalalhassa a keresett informaciokat. Ha tovabbra is kerdesei vannak, keressen minket bizalommal.') }}
+                    {{ get_phrase('Válasszon az alábbi kategóriák közül, hogy megtalálhassa a keresett információkat. Ha továbbra is kérdései vannak, keressen minket bizalommal.') }}
                 </p>
             </div>
 
@@ -134,12 +134,12 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-6 mx-auto text-center">
-                    <h3 class="mb-4">{{ get_phrase('Nem talalta amit keresett?') }}</h3>
+                    <h3 class="mb-4">{{ get_phrase('Nem találta amit keresett?') }}</h3>
                     <p class="text-muted mb-4">
-                        {{ get_phrase('Ha nem talalta meg a valaszt a kerdesere, lepjen kapcsolatba velunk es szivesen segitunk.') }}
+                        {{ get_phrase('Ha nem találta meg a választ a kérdésére, lépjen kapcsolatba velünk és szívesen segítünk.') }}
                     </p>
                     <a href="{{ route('contact.us') }}" class="eBtn btn gradient">
-                        {{ get_phrase('Kapcsolatfelvetel') }}
+                        {{ get_phrase('Kapcsolatfelvétel') }}
                         <i class="fa-solid fa-arrow-right-long ms-2"></i>
                     </a>
                 </div>

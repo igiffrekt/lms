@@ -28,5 +28,8 @@ class DatabaseSeeder extends Seeder
         if (\App\Models\LicenseType::count() === 0) {
             $this->call(LicenseTypeSeeder::class);
         }
+
+        // Note: Demo courses can be seeded separately with:
+        // php artisan db:seed --class=DemoCourseSeeder
     }
 }

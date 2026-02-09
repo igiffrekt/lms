@@ -15,7 +15,7 @@ return new class extends Migration
         // Add verification columns to watch_durations table
         Schema::table('watch_durations', function (Blueprint $table) {
             // Highest percentage watched without interruption (0-100)
-            $table->unsignedTinyInteger('max_continuous_percentage')->default(0)->after('watched_counter');
+            $table->unsignedTinyInteger('max_continuous_percentage')->default(0);
 
             // Timestamp in video seconds where current continuous segment started
             $table->unsignedInteger('last_continuous_start')->nullable()->after('max_continuous_percentage');

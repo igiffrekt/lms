@@ -2,30 +2,15 @@
 
 use App\Http\Controllers\frontend\AboutController;
 use App\Http\Controllers\frontend\BlogController;
-use App\Http\Controllers\frontend\BootcampController;
 use App\Http\Controllers\frontend\ContactController;
 use App\Http\Controllers\frontend\CourseController;
 use App\Http\Controllers\frontend\HomeController;
 use App\Http\Controllers\frontend\InstructorController;
-use App\Http\Controllers\frontend\NewsletterController;
-use App\Http\Controllers\frontend\TeamTrainingController;
-use App\Http\Controllers\frontend\TutorBookingController;
 use App\Http\Controllers\frontend\LanguageController;
 use App\Http\Controllers\frontend\KnowledgeBaseTopicController;
 use App\Http\Controllers\HelpController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
-// Debug route - REMOVE after fixing CSS issue
-Route::get('/debug-asset', function () {
-    return response()->json([
-        'env_ASSET_URL' => env('ASSET_URL'),
-        'config_asset_url' => config('app.asset_url'),
-        'config_app_url' => config('app.url'),
-        'asset_test' => asset('test.css'),
-        'request_host' => request()->getHost(),
-    ]);
-});
 
 Route::controller(HomeController::class)->group(function () {
     Route::get('/', 'index')->name('home');
@@ -45,11 +30,6 @@ Route::controller(BlogController::class)->middleware('blog.visibility')->group(f
     Route::get('blogs/{category?}', 'index')->name('blogs');
     Route::get('blog/{slug?}', 'blog_details')->name('blog.details');
     Route::get('blogs-list/{id}', 'blog_by_category')->name('blog.by.category');
-});
-
-// newsletter
-Route::controller(NewsletterController::class)->group(function () {
-    Route::post('newsletter/store', 'store')->name('newsletter.store');
 });
 
 // contact us
@@ -97,26 +77,6 @@ Route::get('/cookie-policy', function () {
     $view_path = 'frontend.' . get_frontend_settings('theme') . '.cookie_policy.index';
     return view($view_path);
 })->name('cookie.policy');
-
-//Bootcamp
-Route::controller(BootcampController::class)->group(function () {
-    Route::get('bootcamp', 'index')->name('bootcamps');
-    Route::get('bootcamp/{slug}', 'show')->name('bootcamp.details');
-});
-
-// team training
-Route::controller(TeamTrainingController::class)->group(function () {
-    Route::get('team-packages/{course_category?}', 'index')->name('team.packages');
-    Route::get('team-package/{slug}', 'show')->name('team.package.details');
-});
-
-// tutor booking
-Route::controller(TutorBookingController::class)->group(function () {
-    Route::get('tutors', 'index')->name('tutor_list');
-    Route::get('tutor-schedule/{id}/{user}', 'tutor_schedule')->name('tutor_schedule');
-    Route::get('tutor-schedule-by-date/{date}/{tutorId}', 'getSchedulesForDate')->name('tutor.getSchedulesForDate');
-    Route::get('tutor-schedule-by-calender-date/{date}/{tutorId}', 'getSchedulesByCalenderDate')->name('tutor.getSchedulesByCalenderDate');
-});
 
 //knowledge base
 Route::controller(KnowledgeBaseTopicController::class)->group(function () {

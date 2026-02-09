@@ -1,50 +1,50 @@
 <p>
-    A kreditpontok a szakmai tovabbkepzes meresere szolgalnak. Kurzusok elvegzesevel es vizsgak teljesitesevel gyujtheto.
+    A kreditpontok a szakmai továbbképzés mérésére szolgálnak. Kurzusok elvégzésével és vizsgák teljesítésével gyűjthető.
 </p>
 
-<h2>{{ get_phrase('Hogyan gyujtheto kreditpont?') }}</h2>
+<h2>{{ get_phrase('Hogyan gyűjthető kreditpont?') }}</h2>
 <p>
-    Kreditpontokat tobbfelekeppen szerezhet:
+    Kreditpontokat többféleképpen szerezhet:
 </p>
 <ul>
-    <li><strong>Online kurzusok:</strong> Videok megtekintese es tananyagok feldolgozasa</li>
-    <li><strong>Vizsgak teljesitese:</strong> Sikeres vizsgaval plusz kreditpont jarhato</li>
-    <li><strong>Jeleneleti kepzesek:</strong> Szemelyes reszvetel akkreditalt programokon</li>
+    <li><strong>Online kurzusok:</strong> Videók megtekintése és tananyagok feldolgozása</li>
+    <li><strong>Vizsgák teljesítése:</strong> Sikeres vizsgával plusz kreditpont járható</li>
+    <li><strong>Jelenléti képzések:</strong> Személyes részvétel akkreditált programokon</li>
 </ul>
 
-<h2>{{ get_phrase('Kreditpont jovalras menete') }}</h2>
+<h2>{{ get_phrase('Kreditpont jóváírás menete') }}</h2>
 
 <div class="help-step">
-    <span class="help-step-number">1. lepes:</span>
-    Valasszon ki egy kurzust a "Kurzusok" menubol.
+    <span class="help-step-number">1. lépés:</span>
+    Válasszon ki egy kurzust a "Kurzusok" menüből.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">2. lepes:</span>
-    Tekintse meg az osszes videot es tananyagot.
+    <span class="help-step-number">2. lépés:</span>
+    Tekintse meg az összes videót és tananyagot.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">3. lepes:</span>
-    A kurzus befejezese utan a kreditpontok automatikusan jovairadasra kerulnek.
+    <span class="help-step-number">3. lépés:</span>
+    A kurzus befejezése után a kreditpontok automatikusan jóváírásra kerülnek.
 </div>
 
-<h2>{{ get_phrase('Kreditpont egyenleg megtekintese') }}</h2>
+<h2>{{ get_phrase('Kreditpont egyenleg megtekintése') }}</h2>
 <p>
-    Kreditpont egyenleget a profiloldalon vagy a dashboard-on tekintheti meg. Itt lathatja:
+    Kreditpont egyenlegét a profiloldalon vagy a dashboard-on tekintheti meg. Itt láthatja:
 </p>
 <ul>
     <li>Jelenlegi kreditpont egyenleg</li>
-    <li>Szukseges pontok a licenc megujitashoz</li>
-    <li>Legutobbi jovalrasok listaja</li>
+    <li>Szükséges pontok a licenc megújításhoz</li>
+    <li>Legutóbbi jóváírások listája</li>
 </ul>
 
-<h2>{{ get_phrase('Kreditpont ervenysseg') }}</h2>
+<h2>{{ get_phrase('Kreditpont érvényesség') }}</h2>
 <p>
-    A kreditpontoknak is lehet ervenyssegi ideje. Figyeljen arra, hogy az osszegyujtott pontokat a licenc megujitasi idoszakon belul hasznalja fel.
+    A kreditpontoknak is lehet érvényességi ideje. Figyeljen arra, hogy az összegyűjtött pontokat a licenc megújítási időszakon belül használja fel.
 </p>
 
 <div class="help-tip">
     <div class="help-tip-title">{{ get_phrase('Tipp') }}</div>
-    Tervezze elore a kreditpont gyujtest! Ne hagyja az utolso pillanatra, mert a licenc lejarata elott nem biztos, hogy lesz eleg ido az osszes szukseges pont osszegyujtesere.
+    Tervezze előre a kreditpont gyűjtést! Ne hagyja az utolsó pillanatra, mert a licenc lejárata előtt nem biztos, hogy lesz elég idő az összes szükséges pont összegyűjtésére.
 </div>

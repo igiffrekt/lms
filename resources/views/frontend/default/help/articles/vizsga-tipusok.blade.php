@@ -1,63 +1,63 @@
 <p>
-    A platformon kulonbozo tipusu vizsgak erhetok el, amelyek mas-mas celot szolgalnak es kulonbozo feltetelekkel rendelkeznek.
+    A platformon különböző típusú vizsgák érhetők el, amelyek más-más célt szolgálnak és különböző feltételekkel rendelkeznek.
 </p>
 
-<h2>{{ get_phrase('Vizsga kategoriak') }}</h2>
+<h2>{{ get_phrase('Vizsga kategóriák') }}</h2>
 
-<h3>{{ get_phrase('Gyakorlo vizsgak') }}</h3>
+<h3>{{ get_phrase('Gyakorló vizsgák') }}</h3>
 <p>
-    A gyakorlo vizsgak lehetoseget adnak a felkeszulesre:
+    A gyakorló vizsgák lehetőséget adnak a felkészülésre:
 </p>
 <ul>
-    <li>Korlatan probalkozasi lehtoseg</li>
-    <li>Nincs idokorlat (vagy bovebb idokeret)</li>
-    <li>Azonnali visszajelzst az eredmenyrol</li>
-    <li>A helyes valaszok megtekinthetok</li>
-    <li>Nem jar kreditpont</li>
+    <li>Korlátlan próbálkozási lehetőség</li>
+    <li>Nincs időkorlát (vagy bővebb időkeret)</li>
+    <li>Azonnali visszajelzés az eredményről</li>
+    <li>A helyes válaszok megtekinthetők</li>
+    <li>Nem jár kreditpont</li>
 </ul>
 
-<h3>{{ get_phrase('Eles vizsgak') }}</h3>
+<h3>{{ get_phrase('Éles vizsgák') }}</h3>
 <p>
-    Az eles vizsgak hivatalos ertekelest jelentenek:
+    Az éles vizsgák hivatalos értékelést jelentenek:
 </p>
 <ul>
-    <li>Korlattozott probalkozasi lehetoseg</li>
-    <li>Idokorlatoss megolda</li>
-    <li>Kreditpont jar sikeres teljesitesnel</li>
-    <li>A megoldasok csak a vizsga lezarasa utan lathatoak (ha engedelyezve van)</li>
+    <li>Korlátozott próbálkozási lehetőség</li>
+    <li>Időkorlátos megoldás</li>
+    <li>Kreditpont jár sikeres teljesítésnél</li>
+    <li>A megoldások csak a vizsga lezárása után láthatóak (ha engedélyezve van)</li>
 </ul>
 
-<h2>{{ get_phrase('Kerdes tipusok') }}</h2>
+<h2>{{ get_phrase('Kérdés típusok') }}</h2>
 <p>
-    A vizsgakban kulonbozo kerdes tipusok szerepelhetnek:
+    A vizsgákban különböző kérdés típusok szerepelhetnek:
 </p>
 
-<h3>{{ get_phrase('Feleletvalasztos kerdesek') }}</h3>
+<h3>{{ get_phrase('Feleletválasztós kérdések') }}</h3>
 <p>
-    Tobb valasz lehetoseg kozul kell kivalasztani a helyest. Lehet egy vagy tobb helyes valasz.
+    Több válasz lehetőség közül kell kiválasztani a helyeset. Lehet egy vagy több helyes válasz.
 </p>
 
-<h3>{{ get_phrase('Igaz/Hamis kerdesek') }}</h3>
+<h3>{{ get_phrase('Igaz/Hamis kérdések') }}</h3>
 <p>
-    Egy allitas igazsagtartalmat kell megallapitani.
+    Egy állítás igazságtartalmát kell megállapítani.
 </p>
 
-<h3>{{ get_phrase('Kitoltos kerdesek') }}</h3>
+<h3>{{ get_phrase('Kitöltős kérdések') }}</h3>
 <p>
-    A hianyzo szot vagy kifejezest kell beiarni.
+    A hiányzó szót vagy kifejezést kell beírni.
 </p>
 
-<h2>{{ get_phrase('Nehezsegi szintek') }}</h2>
+<h2>{{ get_phrase('Nehézségi szintek') }}</h2>
 <p>
-    A kerdesek kulonbozo nehezsegi szintuek lehetnek:
+    A kérdések különböző nehézségi szintűek lehetnek:
 </p>
 <ul>
-    <li><strong>Konnyu:</strong> Alapveto ismeretekre kerdenek ra</li>
-    <li><strong>Kozepes:</strong> Melyebb megertest igenyel</li>
-    <li><strong>Nehez:</strong> Osszetett problemamegoldas vagy alkalmazas</li>
+    <li><strong>Könnyű:</strong> Alapvető ismeretekre kérdeznek rá</li>
+    <li><strong>Közepes:</strong> Mélyebb megértést igényel</li>
+    <li><strong>Nehéz:</strong> Összetett problémamegoldás vagy alkalmazás</li>
 </ul>
 
 <div class="help-tip">
     <div class="help-tip-title">{{ get_phrase('Tipp') }}</div>
-    Eloszor vegezze el a gyakorlo vizsgakat, mielott az eles vizsgara jelentkezik. Igy felkeszultebben ulhet neki a tenyleges ertekelsenek.
+    Először végezze el a gyakorló vizsgákat, mielőtt az éles vizsgára jelentkezik. Így felkészültebben ülhet neki a tényleges értékelésnek.
 </div>

@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Application;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\FileUploader;
-use App\Models\Payout;
 use App\Models\Permission;
 use App\Models\Setting;
 use App\Models\Message;
@@ -276,84 +274,6 @@ class UsersController extends Controller
         $course = Course::where('user_id', $request->id)->get();
     }
 
-    public function instructor_payout(Request $request)
-    {
-        $start_date                              = strtotime('first day of this month');
-        $end_date                                = strtotime('last day of this month');
-        $page_data['start_date']                 = $start_date;
-        $page_data['end_date']                   = $end_date;
-        $page_data['instructor_payout_complete'] = Payout::where('status', 1)->where('created_at', '>=', date('Y-m-d H:i:s', $start_date))
-            ->where('created_at', '<=', date('Y-m-d H:i:s', $end_date))->paginate(10);
-        $page_data['instructor_payout_incomplete'] = Payout::where('status', 0)->where('created_at', '>=', date('Y-m-d H:i:s', $start_date))
-            ->where('created_at', '<=', date('Y-m-d H:i:s', $end_date))->paginate(10);
-        return view('admin.instructor.payout', $page_data);
-    }
-    public function instructor_payout_filter(Request $request)
-    {
-
-        $date                    = explode('-', $request->eDateRange);
-        $start_date              = strtotime($date[0] . ' 00:00:00');
-        $end_date                = strtotime($date[1] . ' 23:59:59');
-        $page_data['start_date'] = $start_date;
-        $page_data['end_date']   = $end_date;
-
-        $page_data['instructor_payout_complete'] = Payout::where('status', 1)->where('created_at', '>=', date('Y-m-d H:i:s', $start_date))
-            ->where('created_at', '<=', date('Y-m-d H:i:s', $end_date))->paginate(10);
-        $page_data['instructor_payout_incomplete'] = Payout::where('status', 0)->paginate(10);
-
-        return view('admin.instructor.payout', $page_data);
-    }
-
-    public function instructor_payout_invoice($id = '')
-    {
-        if ($id != '') {
-            $page_data['invoice_info'] = Payout::where('status', 1)->first();
-            $page_data['invoice_data'] = Payout::where('status', 1)->get();
-            $page_data['invoice_id']   = $id;
-
-            return view('admin.instructor.instructor_invoice', $page_data);
-        }
-    }
-
-    public function instructor_payment(Request $request)
-    {
-        $id              = $request->user_id;
-        $payable_amount  = $request->amount;
-        $start_timestamp = time();
-        $end_timestamp   = time();
-
-        $payment_details = [
-            'items'          => [
-                [
-                    'id'                  => $id,
-                    'title'               => get_phrase('Pay for instructor payout'),
-                    'subtitle'            => get_phrase(''),
-                    'price'               => $payable_amount,
-                    'discount_price'      => $payable_amount,
-                    'discount_percentage' => 0,
-                ],
-            ],
-            'custom_field'   => [
-                'start_date' => date('Y-m-d H:i:s', $start_timestamp),
-                'end_date'   => date('Y-m-d H:i:s', $end_timestamp),
-                'user_id'    => auth()->user()->id,
-                'payout_id'  => $request->payout_id,
-
-            ],
-            'success_method' => [
-                'model_name'    => 'InstructorPayment',
-                'function_name' => 'instructor_payment',
-            ],
-            'tax'            => 0,
-            'coupon'         => null,
-            'payable_amount' => $payable_amount,
-            'cancel_url'     => route('admin.instructor.payout'),
-            'success_url'    => route('payment.success'),
-        ];
-        session(['payment_details' => $payment_details]);
-        return redirect()->route('payment');
-    }
-
     public function instructor_setting()
     {
         $page_data['allow_instructor']   = Setting::where('type', 'allow_instructor')->first();
@@ -409,39 +329,6 @@ class UsersController extends Controller
 
         Session::flash('success', get_phrase('Instructor setting updated'));
         return redirect()->back();
-    }
-
-    public function instructor_application()
-    {
-        return view('admin.instructor.application');
-    }
-    public function instructor_application_approve($id)
-    {
-        $query         = Application::where('id', $id);
-        $update_status = $query->update(['status' => 1]);
-        if ($update_status) {
-            $user_id = $query->first();
-            User::where('id', $user_id->user_id)->update(['role' => 'instructor']);
-            Session::flash('success', get_phrase('Application approve successfully'));
-        }
-        return redirect()->back();
-    }
-    public function instructor_application_delete($id)
-    {
-        Application::where('id', $id)->delete();
-        Session::flash('success', get_phrase('Application delete successfully'));
-        return redirect()->back();
-    }
-    public function instructor_application_download($id)
-    {
-        $path = Application::where('id', $id)->first();
-
-        if (file_exists(public_path($path->document))) {
-            return response()->download(public_path($path->document));
-        } else {
-            Session::flash('error', get_phrase('File does not exists'));
-            return redirect()->back();
-        }
     }
 
     public function revokeAccess($id)

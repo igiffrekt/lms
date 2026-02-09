@@ -1,55 +1,55 @@
 <p>
-    A licenc rendszer biztositja, hogy a felhasznalok naprakesz kepesitessel rendelkezzenek. Minden licenc meghatarozott ideig ervenyes es kreditpontok gyujtesevel ujithato meg.
+    A licenc rendszer biztosítja, hogy a felhasználók naprakész képesítéssel rendelkezzenek. Minden licenc meghatározott ideig érvényes és kreditpontok gyűjtésével újítható meg.
 </p>
 
 <h2>{{ get_phrase('Mi az a licenc?') }}</h2>
 <p>
-    A licenc egy hivatalos igazolas arrol, hogy On rendelkezik az adott terulethez szukseges kepesitessel. A licenceket a szakmai szervezetek kovetelmenyeinek megfeleloen kezeljuk.
+    A licenc egy hivatalos igazolás arról, hogy Ön rendelkezik az adott területhez szükséges képesítéssel. A licenceket a szakmai szervezetek követelményeinek megfelelően kezeljük.
 </p>
 
-<h2>{{ get_phrase('Licenc tipusok') }}</h2>
+<h2>{{ get_phrase('Licenc típusok') }}</h2>
 <p>
-    A rendszerben kulonbozo licenc tipusok letezhetnek, peldaul:
+    A rendszerben különböző licenc típusok létezhetnek, például:
 </p>
 <ul>
-    <li><strong>Alap licenc:</strong> Belopo szintu kepesites</li>
-    <li><strong>Halado licenc:</strong> Magasabb szintu szakmai igazolas</li>
+    <li><strong>Alap licenc:</strong> Belépő szintű képesítés</li>
+    <li><strong>Haladó licenc:</strong> Magasabb szintű szakmai igazolás</li>
     <li><strong>Mester licenc:</strong> Legmagasabb szakmai szint</li>
 </ul>
 
-<h2>{{ get_phrase('Licenc allapot megtekintese') }}</h2>
+<h2>{{ get_phrase('Licenc állapot megtekintése') }}</h2>
 <p>
-    Licenceinek allapotat a kovetkezokeppen tekintheti meg:
+    Licenceinek állapotát a következőképpen tekintheti meg:
 </p>
 
 <div class="help-step">
-    <span class="help-step-number">1. lepes:</span>
-    Jelentkezzen be fiokjaba.
+    <span class="help-step-number">1. lépés:</span>
+    Jelentkezzen be fiókjába.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">2. lepes:</span>
-    Kattintson a profilkepere a jobb felso sarokban.
+    <span class="help-step-number">2. lépés:</span>
+    Kattintson a profilképére a jobb felső sarokban.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">3. lepes:</span>
-    Valassza a "Licenceim" vagy "Dashboard" menupont.
+    <span class="help-step-number">3. lépés:</span>
+    Válassza a "Licenceim" vagy "Dashboard" menüpontot.
 </div>
 
 <h2>{{ get_phrase('Licenc adatok') }}</h2>
 <p>
-    Minden licencnel a kovetkezo informaciok lathatoak:
+    Minden licencnél a következő információk láthatóak:
 </p>
 <ul>
-    <li><strong>Licenc tipusa:</strong> A kepesites megnevezese</li>
-    <li><strong>Ervenyssegi ido:</strong> Meddig ervenyes a licenc</li>
-    <li><strong>Kreditpont egyenleg:</strong> Az eddig gyujtott kreditpontok szama</li>
-    <li><strong>Szukseges kreditpontok:</strong> Hany pont kell a megujitashoz</li>
-    <li><strong>Allapot:</strong> Aktiv, lejaroban, vagy lejart</li>
+    <li><strong>Licenc típusa:</strong> A képesítés megnevezése</li>
+    <li><strong>Érvényességi idő:</strong> Meddig érvényes a licenc</li>
+    <li><strong>Kreditpont egyenleg:</strong> Az eddig gyűjtött kreditpontok száma</li>
+    <li><strong>Szükséges kreditpontok:</strong> Hány pont kell a megújításhoz</li>
+    <li><strong>Állapot:</strong> Aktív, lejáróban, vagy lejárt</li>
 </ul>
 
 <div class="help-tip">
     <div class="help-tip-title">{{ get_phrase('Fontos') }}</div>
-    Figyelje licence ervenysseget! A rendszer automatikusan ertesiti, ha a licenc hamarosan lejar, de erdemes elozetesen gyujteni a szukseges kreditpontokat.
+    Figyelje licence érvényességét! A rendszer automatikusan értesíti, ha a licenc hamarosan lejár, de érdemes előzetesen gyűjteni a szükséges kreditpontokat.
 </div>

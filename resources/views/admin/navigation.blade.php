@@ -56,16 +56,16 @@
                     </a>
                     <ul class="first-sub-menu">
                         <li class="first-sub-menu-title fs-14px mb-18px">{{ get_phrase('Course') }}</li>
-                        <li class="sidebar-second-li @if ($current_route == 'admin.courses' || $current_route == 'admin.course.edit') active @endif">
+                        <li class="sidebar-second-li {{ $current_route == 'admin.courses' || $current_route == 'admin.course.edit' ? 'active' : '' }}">
                             <a href="{{ route('admin.courses') }}">{{ get_phrase('Manage Courses') }}</a>
                         </li>
-                        <li class="sidebar-second-li @if ($current_route == 'admin.course.create') active @endif">
+                        <li class="sidebar-second-li {{ $current_route == 'admin.course.create' ? 'active' : '' }}">
                             <a href="{{ route('admin.course.create') }}">{{ get_phrase('Add New Course') }}</a>
                         </li>
-                        <li class="sidebar-second-li @if ($current_route == 'admin.coupons') active @endif">
+                        <li class="sidebar-second-li {{ $current_route == 'admin.coupons' ? 'active' : '' }}">
                             <a href="{{ route('admin.coupons') }}">{{ get_phrase('Coupons') }}</a>
                         </li>
-                        <li class="sidebar-second-li @if ($current_route == 'admin.course-requirements.index' || $current_route == 'admin.course-requirements.create' || $current_route == 'admin.course-requirements.edit') active @endif">
+                        <li class="sidebar-second-li {{ $current_route == 'admin.course-requirements.index' || $current_route == 'admin.course-requirements.create' || $current_route == 'admin.course-requirements.edit' ? 'active' : '' }}">
                             <a href="{{ route('admin.course-requirements.index') }}">{{ get_phrase('Kötelező tananyagok') }}</a>
                         </li>
                     </ul>
@@ -84,20 +84,12 @@
                     <ul class="first-sub-menu">
                         <li class="first-sub-menu-title fs-14px mb-18px">{{ get_phrase('Course enrollment') }}</li>
 
-                        @if (has_permission('admin.enroll.history'))
-                            <li
-                                class="sidebar-second-li {{ $current_route == 'admin.enroll.history' ? 'active' : '' }}">
-                                <a
-                                    href="{{ route('admin.enroll.history') }}">{{ get_phrase('Enrollment History') }}</a>
-                            </li>
-                        @endif
-
-                        @if (has_permission('admin.student.enroll'))
-                            <li
-                                class="sidebar-second-li {{ $current_route == 'admin.student.enroll' ? 'active' : '' }}">
-                                <a href="{{ route('admin.student.enroll') }}">{{ get_phrase('Enroll student') }}</a>
-                            </li>
-                        @endif
+                        <li class="sidebar-second-li disabled-menu-item">
+                            <span class="disabled-link">{{ get_phrase('Enrollment History') }}</span>
+                        </li>
+                        <li class="sidebar-second-li disabled-menu-item">
+                            <span class="disabled-link">{{ get_phrase('Enroll student') }}</span>
+                        </li>
                     </ul>
                 </li>
             @endif
@@ -118,32 +110,18 @@
                     <ul class="first-sub-menu">
                         <li class="first-sub-menu-title fs-14px mb-18px">{{ get_phrase('Payment Report') }}</li>
 
-                        @if (has_permission('admin.offline.payments'))
-                            <li
-                                class="sidebar-second-li {{ $current_route == 'admin.offline.payments' ? 'active' : '' }}">
-                                <a
-                                    href="{{ route('admin.offline.payments') }}">{{ get_phrase('Offline payments') }}</a>
-                            </li>
-                        @endif
-
-                        @if (has_permission('admin.revenue'))
-                            <li class="sidebar-second-li {{ $current_route == 'admin.revenue' ? 'active' : '' }}"><a
-                                    href="{{ route('admin.revenue') }}">{{ get_phrase('Admin Revenue') }}</a></li>
-                        @endif
-                        @if (has_permission('admin.instructor.revenue'))
-                            <li
-                                class="sidebar-second-li {{ $current_route == 'admin.instructor.revenue' ? 'active' : '' }}">
-                                <a
-                                    href="{{ route('admin.instructor.revenue') }}">{{ get_phrase('Instructor Revenue') }}</a>
-                            </li>
-                        @endif
-                        @if (has_permission('admin.purchase.history'))
-                            <li
-                                class="sidebar-second-li {{ $current_route == 'admin.purchase.history' || $current_route == 'admin.purchase.history.invoice' ? 'active' : '' }}">
-                                <a
-                                    href="{{ route('admin.purchase.history') }}">{{ get_phrase('Payment History') }}</a>
-                            </li>
-                        @endif
+                        <li class="sidebar-second-li disabled-menu-item">
+                            <span class="disabled-link">{{ get_phrase('Offline payments') }}</span>
+                        </li>
+                        <li class="sidebar-second-li disabled-menu-item">
+                            <span class="disabled-link">{{ get_phrase('Admin Revenue') }}</span>
+                        </li>
+                        <li class="sidebar-second-li disabled-menu-item">
+                            <span class="disabled-link">{{ get_phrase('Instructor Revenue') }}</span>
+                        </li>
+                        <li class="sidebar-second-li disabled-menu-item">
+                            <span class="disabled-link">{{ get_phrase('Payment History') }}</span>
+                        </li>
                     </ul>
                 </li>
             @endif
@@ -251,196 +229,118 @@
                 </li>
             @endif
 
-            @if (has_permission('admin.message'))
-                <li class="sidebar-first-li {{ $current_route == 'admin.message' ? 'active' : '' }}">
-                    <a href="{{ route('admin.message') }}">
-                        <span class="icon fi-rr-messages"></span>
-                        <div class="text">
-                            <span>{{ get_phrase('Message') }}</span>
-                        </div>
-                        @if (
-                            $unread_msg =
-                                App\Models\Message::where('receiver_id', auth()->user()->id)->where('read', '')->count() > 0)
-                            <span class="d-inline-block mt-2px badge bg-danger ms-auto">{{ $unread_msg }}</span>
-                        @endif
-                    </a>
-                </li>
-            @endif
+            <li class="sidebar-first-li disabled-menu-item">
+                <span class="disabled-link-parent">
+                    <span class="icon fi-rr-messages"></span>
+                    <div class="text">
+                        <span>{{ get_phrase('Message') }}</span>
+                    </div>
+                </span>
+            </li>
 
-            @if (has_permission('admin.contacts'))
-                <li class="sidebar-first-li {{ $current_route == 'admin.contacts' ? 'active' : '' }}">
-                    <a href="{{ route('admin.contacts') }}">
-                        <span class="icon fi fi-br-portrait"></span>
-                        <div class="text">
-                            <span>{{ get_phrase('Contacts') }}</span>
-                        </div>
-                    </a>
-                </li>
-            @endif
+            <li class="sidebar-first-li disabled-menu-item">
+                <span class="disabled-link-parent">
+                    <span class="icon fi fi-br-portrait"></span>
+                    <div class="text">
+                        <span>{{ get_phrase('Contacts') }}</span>
+                    </div>
+                </span>
+            </li>
 
-            @if (has_permission('admin.blogs') ||
-                    has_permission('admin.blog.pending') ||
-                    has_permission('admin.blog.category') ||
-                    has_permission('admin.blog.category'))
-                <li
-                    class="sidebar-first-li first-li-have-sub {{ $current_route == 'admin.blogs' || $current_route == 'admin.blog.create' || $current_route == 'admin.blog.edit' || $current_route == 'admin.blog.pending' || $current_route == 'admin.blog.category' || $current_route == 'admin.blog.settings' ? 'active' : '' }}">
-                    <a href="javascript:void(0);">
-                        <span class="icon fi fi-rr-blog-text"></span>
-                        <div class="text">
-                            <span>{{ get_phrase('Blogs') }}</span>
-                        </div>
-                    </a>
-                    <ul class="first-sub-menu">
-                        <li class="first-sub-menu-title fs-14px mb-18px">{{ get_phrase('Blogs') }}</li>
-                        @if (has_permission('admin.blogs'))
-                            <li class="sidebar-second-li {{ $current_route == 'admin.blogs' ? 'active' : '' }}"><a
-                                    href="{{ route('admin.blogs') }}">{{ get_phrase('Manage Blogs') }}</a>
-                            </li>
-                        @endif
-                        @if (has_permission('admin.blog.pending'))
-                            <li
-                                class="sidebar-second-li {{ $current_route == 'admin.blog.pending' ? 'active' : '' }}">
-                                <a href="{{ route('admin.blog.pending') }}">{{ get_phrase('Pending Blogs') }}</a>
-                            </li>
-                        @endif
-                        @if (has_permission('admin.blog.category'))
-                            <li
-                                class="sidebar-second-li {{ $current_route == 'admin.blog.category' ? 'active' : '' }}">
-                                <a href="{{ route('admin.blog.category') }}">{{ get_phrase('Category') }}</a>
-                            </li>
-                        @endif
-                        @if (has_permission('admin.blog.settings'))
-                            <li
-                                class="sidebar-second-li {{ $current_route == 'admin.blog.settings' ? 'active' : '' }}">
-                                <a href="{{ route('admin.blog.settings') }}">{{ get_phrase('Settings') }}</a>
-                            </li>
-                        @endif
-                    </ul>
-                </li>
-            @endif
+            <li class="sidebar-first-li first-li-have-sub disabled-menu-item">
+                <a href="javascript:void(0);">
+                    <span class="icon fi fi-rr-blog-text"></span>
+                    <div class="text">
+                        <span>{{ get_phrase('Blogs') }}</span>
+                    </div>
+                </a>
+                <ul class="first-sub-menu">
+                    <li class="first-sub-menu-title fs-14px mb-18px">{{ get_phrase('Blogs') }}</li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Manage Blogs') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Pending Blogs') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Category') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Settings') }}</span>
+                    </li>
+                </ul>
+            </li>
 
-            @if (has_permission('admin.knowledge.base'))
-                <li class="sidebar-first-li {{ $current_route == 'admin.knowledge.base' || $current_route == 'admin.articles' || $current_route == 'admin.articles.create' ? 'active' : '' }}">
-                    <a href="{{ route('admin.knowledge.base') }}">
-                        <span class="icon fi-rr-brain"></span>
-                        <div class="text">
-                            <span>{{ get_phrase('Knowledge Base') }}</span>
-                        </div>
-                        @if (
-                            $unread_msg =
-                                App\Models\Message::where('receiver_id', auth()->user()->id)->where('read', '')->count() > 0)
-                            <span class="d-inline-block mt-2px badge bg-danger ms-auto">{{ $unread_msg }}</span>
-                        @endif
-                    </a>
-                </li>
-            @endif
+            <li class="sidebar-first-li disabled-menu-item">
+                <span class="disabled-link-parent">
+                    <span class="icon fi-rr-brain"></span>
+                    <div class="text">
+                        <span>{{ get_phrase('Knowledge Base') }}</span>
+                    </div>
+                </span>
+            </li>
 
             {{-- Vizsgák (Advanced Exam System) --}}
-            @if (has_permission('admin.exam.index'))
-                <li class="sidebar-first-li first-li-have-sub @if (
-                    $current_route == 'admin.exam.index' ||
-                        $current_route == 'admin.exam.create' ||
-                        $current_route == 'admin.exam.edit' ||
-                        $current_route == 'admin.exam_category.index' ||
-                        $current_route == 'admin.exam_questions.index' ||
-                        $current_route == 'admin.exam_question.create' ||
-                        $current_route == 'admin.exam_question.edit' ||
-                        $current_route == 'admin.exam_question.import' ||
-                        $current_route == 'admin.exam_comment.index' ||
-                        $current_route == 'admin.exam_result.index' ||
-                        $current_route == 'admin.exam_result.detail' ||
-                        $current_route == 'admin.exam_reports') active showMenu @endif">
-                    <a href="javascript:void(0);">
-                        <span class="icon fi-rr-clipboard-list-check"></span>
-                        <div class="text">
-                            <span>{{ get_phrase('Vizsgák') }}</span>
-                        </div>
-                    </a>
-                    <ul class="first-sub-menu">
-                        <li class="first-sub-menu-title fs-14px mb-18px">{{ get_phrase('Vizsgák') }}</li>
-                        <li class="sidebar-second-li @if ($current_route == 'admin.exam.index' || $current_route == 'admin.exam.edit') active @endif">
-                            <a href="{{ route('admin.exam.index') }}">{{ get_phrase('Vizsgák kezelése') }}</a>
-                        </li>
-                        <li class="sidebar-second-li @if ($current_route == 'admin.exam.create') active @endif">
-                            <a href="{{ route('admin.exam.create') }}">{{ get_phrase('Új vizsga') }}</a>
-                        </li>
-                        <li class="sidebar-second-li @if ($current_route == 'admin.exam_category.index') active @endif">
-                            <a href="{{ route('admin.exam_category.index') }}">{{ get_phrase('Kategóriák') }}</a>
-                        </li>
-                        <li class="sidebar-second-li @if ($current_route == 'admin.exam_questions.index' || $current_route == 'admin.exam_question.create' || $current_route == 'admin.exam_question.edit') active @endif">
-                            <a href="{{ route('admin.exam_questions.index') }}">{{ get_phrase('Kérdések') }}</a>
-                        </li>
-                        <li class="sidebar-second-li @if ($current_route == 'admin.exam_question.import') active @endif">
-                            <a href="{{ route('admin.exam_question.import') }}">{{ get_phrase('Kérdés importálás') }}</a>
-                        </li>
-                        <li class="sidebar-second-li @if ($current_route == 'admin.exam_comment.index') active @endif">
-                            <a href="{{ route('admin.exam_comment.index') }}">{{ get_phrase('Visszajelzések') }}</a>
-                        </li>
-                        <li class="sidebar-second-li @if ($current_route == 'admin.exam_reports') active @endif">
-                            <a href="{{ route('admin.exam_reports') }}">{{ get_phrase('Riportok') }}</a>
-                        </li>
-                    </ul>
-                </li>
-            @endif
+            <li class="sidebar-first-li first-li-have-sub disabled-menu-item">
+                <a href="javascript:void(0);">
+                    <span class="icon fi-rr-clipboard-list-check"></span>
+                    <div class="text">
+                        <span>{{ get_phrase('Vizsgák') }}</span>
+                    </div>
+                </a>
+                <ul class="first-sub-menu">
+                    <li class="first-sub-menu-title fs-14px mb-18px">{{ get_phrase('Vizsgák') }}</li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Vizsgák kezelése') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Új vizsga') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Kategóriák') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Kérdések') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Kérdés importálás') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Visszajelzések') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Riportok') }}</span>
+                    </li>
+                </ul>
+            </li>
 
             {{-- Licencek (License & Credit System) --}}
-            @if (has_permission('admin.license-types.index') ||
-                    has_permission('admin.user-licenses.index') ||
-                    has_permission('admin.tiers') ||
-                    has_permission('admin.tier.assignments') ||
-                    has_permission('admin.in.person.trainings'))
-                <li class="sidebar-first-li first-li-have-sub @if (
-                    $current_route == 'admin.license-types.index' ||
-                        $current_route == 'admin.license-type.create' ||
-                        $current_route == 'admin.license-type.edit' ||
-                        $current_route == 'admin.user-licenses.index' ||
-                        $current_route == 'admin.user-license.create' ||
-                        $current_route == 'admin.user-license.edit' ||
-                        $current_route == 'admin.user-license.show' ||
-                        $current_route == 'admin.user-license.manual-credit' ||
-                        $current_route == 'admin.tiers' ||
-                        $current_route == 'admin.tier.assignments' ||
-                        $current_route == 'admin.tier.assignment.history' ||
-                        $current_route == 'admin.in.person.trainings' ||
-                        $current_route == 'admin.in.person.training.create' ||
-                        $current_route == 'admin.in.person.training.edit' ||
-                        $current_route == 'admin.in.person.training.registrations') active showMenu @endif">
-                    <a href="javascript:void(0);">
-                        <span class="icon fi-rr-id-badge"></span>
-                        <div class="text">
-                            <span>{{ get_phrase('Licencek') }}</span>
-                        </div>
-                    </a>
-                    <ul class="first-sub-menu">
-                        <li class="first-sub-menu-title fs-14px mb-18px">{{ get_phrase('Licencek') }}</li>
-                        @if (has_permission('admin.license-types.index'))
-                            <li class="sidebar-second-li @if ($current_route == 'admin.license-types.index' || $current_route == 'admin.license-type.create' || $current_route == 'admin.license-type.edit') active @endif">
-                                <a href="{{ route('admin.license-types.index') }}">{{ get_phrase('Licenc típusok') }}</a>
-                            </li>
-                        @endif
-                        @if (has_permission('admin.user-licenses.index'))
-                            <li class="sidebar-second-li @if ($current_route == 'admin.user-licenses.index' || $current_route == 'admin.user-license.create' || $current_route == 'admin.user-license.edit' || $current_route == 'admin.user-license.show' || $current_route == 'admin.user-license.manual-credit') active @endif">
-                                <a href="{{ route('admin.user-licenses.index') }}">{{ get_phrase('Felhasználói licencek') }}</a>
-                            </li>
-                        @endif
-                        @if (has_permission('admin.tiers'))
-                            <li class="sidebar-second-li @if ($current_route == 'admin.tiers') active @endif">
-                                <a href="{{ route('admin.tiers') }}">{{ get_phrase('Keretek') }}</a>
-                            </li>
-                        @endif
-                        @if (has_permission('admin.tier.assignments'))
-                            <li class="sidebar-second-li @if ($current_route == 'admin.tier.assignments' || $current_route == 'admin.tier.assignment.history') active @endif">
-                                <a href="{{ route('admin.tier.assignments') }}">{{ get_phrase('Keretbesorolások') }}</a>
-                            </li>
-                        @endif
-                        @if (has_permission('admin.in.person.trainings'))
-                            <li class="sidebar-second-li @if ($current_route == 'admin.in.person.trainings' || $current_route == 'admin.in.person.training.create' || $current_route == 'admin.in.person.training.edit' || $current_route == 'admin.in.person.training.registrations') active @endif">
-                                <a href="{{ route('admin.in.person.trainings') }}">{{ get_phrase('Személyes képzések') }}</a>
-                            </li>
-                        @endif
-                    </ul>
-                </li>
-            @endif
+            <li class="sidebar-first-li first-li-have-sub disabled-menu-item">
+                <a href="javascript:void(0);">
+                    <span class="icon fi-rr-id-badge"></span>
+                    <div class="text">
+                        <span>{{ get_phrase('Licencek') }}</span>
+                    </div>
+                </a>
+                <ul class="first-sub-menu">
+                    <li class="first-sub-menu-title fs-14px mb-18px">{{ get_phrase('Licencek') }}</li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Licenc típusok') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Felhasználói licencek') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Keretek') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Keretbesorolások') }}</span>
+                    </li>
+                    <li class="sidebar-second-li disabled-menu-item">
+                        <span class="disabled-link">{{ get_phrase('Személyes képzések') }}</span>
+                    </li>
+                </ul>
+            </li>
 
         </ul>
     </nav>

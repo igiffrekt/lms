@@ -1,0 +1,759 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style>
+    body { font-family: Calibri, Arial, sans-serif; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #000; padding: 8px; text-align: left; vertical-align: top; }
+    th { background-color: #4472C4; color: white; font-weight: bold; }
+    .category-header { background-color: #2F5496; color: white; font-weight: bold; font-size: 14pt; }
+    .done { background-color: #C6EFCE; color: #006100; }
+    .partial { background-color: #FFEB9C; color: #9C5700; }
+    .notdone { background-color: #FFC7CE; color: #9C0006; }
+    .summary-header { background-color: #203864; color: white; font-weight: bold; font-size: 16pt; }
+    .summary-total { background-color: #4472C4; color: white; font-weight: bold; }
+    .percent-100 { background-color: #00B050; color: white; font-weight: bold; }
+    .percent-high { background-color: #92D050; }
+    .percent-medium { background-color: #FFEB9C; }
+    .percent-low { background-color: #FFC7CE; }
+    h1 { color: #2F5496; }
+    h2 { color: #4472C4; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<h1>MKSZ Sportszakmai LMS - Követelménylista</h1>
+<p><strong>Generálva:</strong> 2026-01-30</p>
+<p><strong>Projekt:</strong> Magyar Kézilabda Szövetség - Licenc és Kreditpont Rendszer</p>
+
+<h2>📊 ÖSSZEFOGLALÓ</h2>
+<table>
+    <tr>
+        <th>Kategória</th>
+        <th>Összes</th>
+        <th>✅ Kész</th>
+        <th>⚠️ Részleges</th>
+        <th>❌ Nincs</th>
+        <th>Készültség</th>
+    </tr>
+    <tr>
+        <td>Licenc & Kreditpont</td>
+        <td style="text-align:center">8</td>
+        <td style="text-align:center" class="done">8</td>
+        <td style="text-align:center">0</td>
+        <td style="text-align:center">0</td>
+        <td style="text-align:center" class="percent-100">100%</td>
+    </tr>
+    <tr>
+        <td>Edzői Felület</td>
+        <td style="text-align:center">13</td>
+        <td style="text-align:center" class="done">13</td>
+        <td style="text-align:center">0</td>
+        <td style="text-align:center">0</td>
+        <td style="text-align:center" class="percent-100">100%</td>
+    </tr>
+    <tr>
+        <td>Vizsgarendszer</td>
+        <td style="text-align:center">22</td>
+        <td style="text-align:center" class="done">22</td>
+        <td style="text-align:center">0</td>
+        <td style="text-align:center">0</td>
+        <td style="text-align:center" class="percent-100">100%</td>
+    </tr>
+    <tr>
+        <td>Tananyag Kezelés</td>
+        <td style="text-align:center">10</td>
+        <td style="text-align:center" class="done">9</td>
+        <td style="text-align:center" class="partial">1</td>
+        <td style="text-align:center">0</td>
+        <td style="text-align:center" class="percent-high">90%</td>
+    </tr>
+    <tr>
+        <td>Fizetés</td>
+        <td style="text-align:center">6</td>
+        <td style="text-align:center" class="done">5</td>
+        <td style="text-align:center" class="partial">1</td>
+        <td style="text-align:center">0</td>
+        <td style="text-align:center" class="percent-high">83%</td>
+    </tr>
+    <tr>
+        <td>Oklevél/Igazolás</td>
+        <td style="text-align:center">3</td>
+        <td style="text-align:center" class="done">2</td>
+        <td style="text-align:center" class="partial">1</td>
+        <td style="text-align:center">0</td>
+        <td style="text-align:center" class="percent-medium">67%</td>
+    </tr>
+    <tr>
+        <td>Értesítések</td>
+        <td style="text-align:center">3</td>
+        <td style="text-align:center">0</td>
+        <td style="text-align:center" class="partial">1</td>
+        <td style="text-align:center" class="notdone">2</td>
+        <td style="text-align:center" class="percent-low">0%</td>
+    </tr>
+    <tr>
+        <td>Alaprendszer</td>
+        <td style="text-align:center">6</td>
+        <td style="text-align:center" class="done">4</td>
+        <td style="text-align:center" class="partial">1</td>
+        <td style="text-align:center" class="notdone">1</td>
+        <td style="text-align:center" class="percent-medium">67%</td>
+    </tr>
+    <tr class="summary-total">
+        <td><strong>ÖSSZESEN</strong></td>
+        <td style="text-align:center"><strong>71</strong></td>
+        <td style="text-align:center"><strong>63</strong></td>
+        <td style="text-align:center"><strong>5</strong></td>
+        <td style="text-align:center"><strong>3</strong></td>
+        <td style="text-align:center"><strong>89%</strong></td>
+    </tr>
+</table>
+
+<h2>🪪 LICENC ÉS KREDITPONT RENDSZER</h2>
+<table>
+    <tr>
+        <th style="width:80px">Kód</th>
+        <th style="width:280px">Leírás</th>
+        <th style="width:100px">Státusz</th>
+        <th style="width:280px">Kód Helye</th>
+        <th style="width:280px">Admin Menü</th>
+    </tr>
+    <tr>
+        <td>LIC-01</td>
+        <td>Felhasználónként több licenc kezelése</td>
+        <td class="done">✅ Kész</td>
+        <td>app/Models/UserLicense.php</td>
+        <td><strong>Licencek</strong> → Felhasználói licencek</td>
+    </tr>
+    <tr>
+        <td>LIC-02</td>
+        <td>Licenc kategóriák admin által bővíthetők</td>
+        <td class="done">✅ Kész</td>
+        <td>Admin/LicenseTypeController.php</td>
+        <td><strong>Licencek</strong> → Licenc típusok</td>
+    </tr>
+    <tr>
+        <td>LIC-03</td>
+        <td>Licenc érvényesség nyilvántartás</td>
+        <td class="done">✅ Kész</td>
+        <td>UserLicense.valid_from/until</td>
+        <td>(LIC-01 része)</td>
+    </tr>
+    <tr>
+        <td>LIC-04</td>
+        <td>Kreditpont követelmény licencenként</td>
+        <td class="done">✅ Kész</td>
+        <td>LicenseType.credit_points_required</td>
+        <td>(LIC-02 része)</td>
+    </tr>
+    <tr>
+        <td>LIC-05</td>
+        <td>Kreditpont gyűjtés nyomon követése</td>
+        <td class="done">✅ Kész</td>
+        <td>CreditPointTransaction model</td>
+        <td>(user license részletekben)</td>
+    </tr>
+    <tr>
+        <td>LIC-06</td>
+        <td>Automatikus licenc megújítás</td>
+        <td class="done">✅ Kész</td>
+        <td>CreditPointService::checkAndRenewLicense()</td>
+        <td>(automatikus - nincs UI)</td>
+    </tr>
+    <tr>
+        <td>LIC-07</td>
+        <td>Manuális kreditpont jóváírás</td>
+        <td class="done">✅ Kész</td>
+        <td>UserLicenseController::awardCredits()</td>
+        <td><strong>Licencek</strong> → Felhasználói licencek → Manual Credit</td>
+    </tr>
+    <tr>
+        <td>LIC-08</td>
+        <td>Keretbesorolás history-val</td>
+        <td class="done">✅ Kész</td>
+        <td>TierAssignment model</td>
+        <td><strong>Licencek</strong> → Keretbesorolások</td>
+    </tr>
+</table>
+
+<h2>👤 EDZŐI FELÜLET</h2>
+<table>
+    <tr>
+        <th style="width:80px">Kód</th>
+        <th style="width:280px">Leírás</th>
+        <th style="width:100px">Státusz</th>
+        <th style="width:280px">Kód Helye</th>
+        <th style="width:280px">Admin Menü / URL</th>
+    </tr>
+    <tr>
+        <td>FEL-01</td>
+        <td>Dashboard: licenc állapot</td>
+        <td class="done">✅ Kész</td>
+        <td>student/dashboard/index.blade.php</td>
+        <td>Student: /student/dashboard</td>
+    </tr>
+    <tr>
+        <td>FEL-02</td>
+        <td>Szükséges/megszerzett pontok megjelenítése</td>
+        <td class="done">✅ Kész</td>
+        <td>Dashboard credit progress bar</td>
+        <td>Student: /student/dashboard</td>
+    </tr>
+    <tr>
+        <td>FEL-03</td>
+        <td>Kötelező tananyagok megjelölése</td>
+        <td class="done">✅ Kész</td>
+        <td>CourseRequirement model</td>
+        <td><strong>Course</strong> → Kötelező tananyagok</td>
+    </tr>
+    <tr>
+        <td>FEL-04</td>
+        <td>Összes tananyag elérhetősége</td>
+        <td class="done">✅ Kész</td>
+        <td>Existing course list</td>
+        <td><strong>Course</strong> → Manage Courses</td>
+    </tr>
+    <tr>
+        <td>FEL-05</td>
+        <td>Fizetés (Stripe/GPay/APay)</td>
+        <td class="done">✅ Kész</td>
+        <td>PaymentController</td>
+        <td><strong>Settings</strong> → Payment Settings</td>
+    </tr>
+    <tr>
+        <td>FEL-06</td>
+        <td>Auto kreditpont tananyag megtekintése után</td>
+        <td class="done">✅ Kész</td>
+        <td>WatchHistoryObserver</td>
+        <td>(automatikus - nincs UI)</td>
+    </tr>
+    <tr>
+        <td>FEL-07</td>
+        <td>Újranézés pont nélkül</td>
+        <td class="done">✅ Kész</td>
+        <td>CreditPointService logic</td>
+        <td>(automatikus - nincs UI)</td>
+    </tr>
+    <tr>
+        <td>FEL-08</td>
+        <td>Személyes oktatásra jelentkezés</td>
+        <td class="done">✅ Kész</td>
+        <td>student/InPersonTrainingController</td>
+        <td>Student: /student/in-person-trainings</td>
+    </tr>
+    <tr>
+        <td>FEL-09</td>
+        <td>Teljesítés rögzítése (admin)</td>
+        <td class="done">✅ Kész</td>
+        <td>Admin/InPersonTrainingController</td>
+        <td><strong>Licencek</strong> → Személyes képzések</td>
+    </tr>
+    <tr>
+        <td>FEL-10</td>
+        <td>Felhasználói csoportok (7 típus)</td>
+        <td class="done">✅ Kész</td>
+        <td>UserGroup seeder</td>
+        <td><strong>Users</strong> → Felhasználói csoportok</td>
+    </tr>
+    <tr>
+        <td>FEL-11</td>
+        <td>Csoportok bővíthetősége</td>
+        <td class="done">✅ Kész</td>
+        <td>Admin/UserGroupController</td>
+        <td><strong>Users</strong> → Felhasználói csoportok</td>
+    </tr>
+    <tr>
+        <td>FEL-12</td>
+        <td>User group assignment UI</td>
+        <td class="done">✅ Kész</td>
+        <td>Student edit form dropdown</td>
+        <td><strong>Users</strong> → Student → Edit</td>
+    </tr>
+    <tr>
+        <td>FEL-13</td>
+        <td>Dashboard csoportonként</td>
+        <td class="done">✅ Kész</td>
+        <td>DashboardController</td>
+        <td>Student: /student/dashboard</td>
+    </tr>
+</table>
+
+<h2>📋 VIZSGARENDSZER</h2>
+<table>
+    <tr>
+        <th style="width:80px">Kód</th>
+        <th style="width:280px">Leírás</th>
+        <th style="width:100px">Státusz</th>
+        <th style="width:280px">Kód Helye</th>
+        <th style="width:280px">Admin Menü</th>
+    </tr>
+    <tr>
+        <td>VIZ-01</td>
+        <td>Vizsgák időzítése (kezdés-vége)</td>
+        <td class="done">✅ Kész</td>
+        <td>Exam.starts_at/ends_at</td>
+        <td><strong>Vizsgák</strong> → Vizsgák kezelése</td>
+    </tr>
+    <tr>
+        <td>VIZ-02</td>
+        <td>Vizsga típusok (rendes/pót/gyakorló)</td>
+        <td class="done">✅ Kész</td>
+        <td>Exam.type enum</td>
+        <td><strong>Vizsgák</strong> → Új vizsga</td>
+    </tr>
+    <tr>
+        <td>VIZ-03</td>
+        <td>Vizsga státuszok</td>
+        <td class="done">✅ Kész</td>
+        <td>Exam.status</td>
+        <td><strong>Vizsgák</strong> → Vizsgák kezelése</td>
+    </tr>
+    <tr>
+        <td>VIZ-04</td>
+        <td>Kérdésbank kezelése (szöveges + videós)</td>
+        <td class="done">✅ Kész</td>
+        <td>ExamQuestion model</td>
+        <td><strong>Vizsgák</strong> → Kérdések</td>
+    </tr>
+    <tr>
+        <td>VIZ-05</td>
+        <td>Kérdések importálása Excel-ből</td>
+        <td class="done">✅ Kész</td>
+        <td>ExamQuestionImportService</td>
+        <td><strong>Vizsgák</strong> → Kérdés importálás</td>
+    </tr>
+    <tr>
+        <td>VIZ-06</td>
+        <td>Kérdések nehézségi foka</td>
+        <td class="done">✅ Kész</td>
+        <td>ExamQuestion.difficulty</td>
+        <td><strong>Vizsgák</strong> → Kérdések → Add/Edit</td>
+    </tr>
+    <tr>
+        <td>VIZ-07</td>
+        <td>Kérdések kategorizálása</td>
+        <td class="done">✅ Kész</td>
+        <td>ExamCategory model</td>
+        <td><strong>Vizsgák</strong> → Kategóriák</td>
+    </tr>
+    <tr>
+        <td>VIZ-08</td>
+        <td>Kérdések publikus/nem publikus jelölése</td>
+        <td class="done">✅ Kész</td>
+        <td>ExamQuestion.is_public</td>
+        <td><strong>Vizsgák</strong> → Kérdések</td>
+    </tr>
+    <tr>
+        <td>VIZ-09</td>
+        <td>Véletlenszerű kérdés kiválasztás szűrőkkel</td>
+        <td class="done">✅ Kész</td>
+        <td>ExamService::selectQuestionsForAttempt()</td>
+        <td>(automatikus vizsga közben)</td>
+    </tr>
+    <tr>
+        <td>VIZ-10</td>
+        <td>Válaszok véletlenszerű sorrendje</td>
+        <td class="done">✅ Kész</td>
+        <td>ExamAttemptService::shuffleAnswers()</td>
+        <td>(automatikus vizsga közben)</td>
+    </tr>
+    <tr>
+        <td>VIZ-11</td>
+        <td>Vizsga időkorlát és visszaszámláló</td>
+        <td class="done">✅ Kész</td>
+        <td>exam/take.blade.php JS timer</td>
+        <td>Student: /student/exam/{id}/take</td>
+    </tr>
+    <tr>
+        <td>VIZ-12</td>
+        <td>Haladás jelző (pl. 15/30 kérdés)</td>
+        <td class="done">✅ Kész</td>
+        <td>exam/take.blade.php progress</td>
+        <td>Student: /student/exam/{id}/take</td>
+    </tr>
+    <tr>
+        <td>VIZ-13</td>
+        <td>Azonnali eredmény vizsga végén</td>
+        <td class="done">✅ Kész</td>
+        <td>exam/result.blade.php</td>
+        <td>Student: /student/exam/{id}/result</td>
+    </tr>
+    <tr>
+        <td>VIZ-14</td>
+        <td>Megoldások megjelenítése (paraméterezhető)</td>
+        <td class="done">✅ Kész</td>
+        <td>Exam.show_solutions setting</td>
+        <td><strong>Vizsgák</strong> → Új vizsga / Edit</td>
+    </tr>
+    <tr>
+        <td>VIZ-15</td>
+        <td>Magyarázó videó csatolása válaszokhoz</td>
+        <td class="done">✅ Kész</td>
+        <td>ExamQuestion.explanation_video_url</td>
+        <td><strong>Vizsgák</strong> → Kérdések → Edit</td>
+    </tr>
+    <tr>
+        <td>VIZ-16</td>
+        <td>Vizsgázói comment kérdésekhez</td>
+        <td class="done">✅ Kész</td>
+        <td>ExamQuestionComment model</td>
+        <td><strong>Vizsgák</strong> → Visszajelzések</td>
+    </tr>
+    <tr>
+        <td>VIZ-17</td>
+        <td>Befejezés megerősítése</td>
+        <td class="done">✅ Kész</td>
+        <td>exam/confirm.blade.php</td>
+        <td>Student: megerősítő képernyő</td>
+    </tr>
+    <tr>
+        <td>VIZ-18</td>
+        <td>Vizsga eredmények exportálása Excel-be</td>
+        <td class="done">✅ Kész</td>
+        <td>ExamExportService</td>
+        <td><strong>Vizsgák</strong> → Riportok (export gomb)</td>
+    </tr>
+    <tr>
+        <td>VIZ-19</td>
+        <td>Eltérő megfelelőségi kritériumok</td>
+        <td class="done">✅ Kész</td>
+        <td>Exam.pass_percentage_beginner</td>
+        <td><strong>Vizsgák</strong> → Új vizsga / Edit</td>
+    </tr>
+    <tr>
+        <td>VIZ-20</td>
+        <td>Kreditpont jóváírás vizsga után</td>
+        <td class="done">✅ Kész</td>
+        <td>ExamAttemptService → CreditPointService</td>
+        <td>(automatikus sikeres vizsga után)</td>
+    </tr>
+    <tr>
+        <td>VIZ-21</td>
+        <td>Gyakorló vizsga követelmények</td>
+        <td class="done">✅ Kész</td>
+        <td>PracticeExamTrackingService</td>
+        <td><strong>Vizsgák</strong> → Riportok</td>
+    </tr>
+    <tr>
+        <td>VIZ-22</td>
+        <td>Vizsgák szűrése és statisztikák</td>
+        <td class="done">✅ Kész</td>
+        <td>Admin/ExamResultController</td>
+        <td><strong>Vizsgák</strong> → Riportok</td>
+    </tr>
+</table>
+
+<h2>📚 TANANYAG KEZELÉS</h2>
+<table>
+    <tr>
+        <th style="width:80px">Kód</th>
+        <th style="width:280px">Leírás</th>
+        <th style="width:100px">Státusz</th>
+        <th style="width:280px">Kód Helye</th>
+        <th style="width:280px">Admin Menü</th>
+    </tr>
+    <tr>
+        <td>TAN-01</td>
+        <td>Videók Vimeo-ról domain-korlátozással</td>
+        <td class="done">✅ Kész</td>
+        <td>Admin settings + guidance</td>
+        <td><strong>Settings</strong> → Vimeo Beállítások</td>
+    </tr>
+    <tr>
+        <td>TAN-02</td>
+        <td>Dokumentumtár</td>
+        <td class="done">✅ Kész</td>
+        <td>Existing feature</td>
+        <td><strong>Course</strong> → Manage Courses → Curriculum</td>
+    </tr>
+    <tr>
+        <td>TAN-03</td>
+        <td>Címkézés és keresés</td>
+        <td class="done">✅ Kész</td>
+        <td>Existing feature</td>
+        <td><strong>Category</strong></td>
+    </tr>
+    <tr>
+        <td>TAN-04</td>
+        <td>Tananyag attribútumok rugalmas bővítése</td>
+        <td class="partial">⚠️ Részleges</td>
+        <td>Category system</td>
+        <td><strong>Category</strong></td>
+    </tr>
+    <tr>
+        <td>TAN-05</td>
+        <td>Kötelező/opcionális tananyag hozzárendelés</td>
+        <td class="done">✅ Kész</td>
+        <td>CourseRequirement model</td>
+        <td><strong>Course</strong> → Kötelező tananyagok</td>
+    </tr>
+    <tr>
+        <td>TAN-06</td>
+        <td>Időszakhoz kötött kötelezőség</td>
+        <td class="done">✅ Kész</td>
+        <td>CourseRequirement.required_from/until</td>
+        <td><strong>Course</strong> → Kötelező tananyagok</td>
+    </tr>
+    <tr>
+        <td>TAN-07</td>
+        <td>Megnézés ellenőrzése (80% megszakítás nélkül)</td>
+        <td class="done">✅ Kész</td>
+        <td>VideoWatchVerificationService</td>
+        <td>(automatikus - nincs config UI)</td>
+    </tr>
+    <tr>
+        <td>TAN-08</td>
+        <td>Tananyag admin jogosultságok csoportonként</td>
+        <td class="done">✅ Kész</td>
+        <td>AdminGroupPermission model</td>
+        <td>(user group jogosultságokon keresztül)</td>
+    </tr>
+    <tr>
+        <td>TAN-09</td>
+        <td>Tananyagonként kreditpont érték beállítása</td>
+        <td class="done">✅ Kész</td>
+        <td>Course.credit_points</td>
+        <td><strong>Course</strong> → Edit Course → Info tab</td>
+    </tr>
+    <tr>
+        <td>TAN-10</td>
+        <td>Tartalom elérés kontroll (visual indicators)</td>
+        <td class="done">✅ Kész</td>
+        <td>ContentAccessService</td>
+        <td>(automatikus - vizuális jelzők)</td>
+    </tr>
+</table>
+
+<h2>💳 FIZETÉS</h2>
+<table>
+    <tr>
+        <th style="width:80px">Kód</th>
+        <th style="width:280px">Leírás</th>
+        <th style="width:100px">Státusz</th>
+        <th style="width:280px">Kód Helye</th>
+        <th style="width:280px">Admin Menü</th>
+    </tr>
+    <tr>
+        <td>FIZ-01</td>
+        <td>Stripe integráció</td>
+        <td class="done">✅ Kész</td>
+        <td>PaymentController</td>
+        <td><strong>Settings</strong> → Payment Settings</td>
+    </tr>
+    <tr>
+        <td>FIZ-02</td>
+        <td>Google Pay támogatás</td>
+        <td class="done">✅ Kész</td>
+        <td>Stripe Checkout auto</td>
+        <td><strong>Settings</strong> → Payment Settings</td>
+    </tr>
+    <tr>
+        <td>FIZ-03</td>
+        <td>Apple Pay támogatás</td>
+        <td class="done">✅ Kész</td>
+        <td>Stripe Checkout auto</td>
+        <td><strong>Settings</strong> → Payment Settings</td>
+    </tr>
+    <tr>
+        <td>FIZ-04</td>
+        <td>Sikeres fizetés után tananyag elérhető</td>
+        <td class="done">✅ Kész</td>
+        <td>Webhook → Enrollment</td>
+        <td>(automatikus)</td>
+    </tr>
+    <tr>
+        <td>FIZ-05</td>
+        <td>Előadásonkénti fizetés (külső felhasználók)</td>
+        <td class="partial">⚠️ Részleges</td>
+        <td>Placeholder in ContentAccessService</td>
+        <td>(nincs implementálva)</td>
+    </tr>
+    <tr>
+        <td>FIZ-06</td>
+        <td>Belső sportszakemberek (fizetés nélkül)</td>
+        <td class="done">✅ Kész</td>
+        <td>Admin can enroll directly</td>
+        <td><strong>Student enrollment</strong> → Enroll student</td>
+    </tr>
+</table>
+
+<h2>🎓 OKLEVÉL/IGAZOLÁS</h2>
+<table>
+    <tr>
+        <th style="width:80px">Kód</th>
+        <th style="width:280px">Leírás</th>
+        <th style="width:100px">Státusz</th>
+        <th style="width:280px">Kód Helye</th>
+        <th style="width:280px">Admin Menü</th>
+    </tr>
+    <tr>
+        <td>OKL-01</td>
+        <td>Oklevél generálás kurzus teljesítésekor</td>
+        <td class="done">✅ Kész</td>
+        <td>CertificatePdfService</td>
+        <td><strong>Settings</strong> → Certificate Settings</td>
+    </tr>
+    <tr>
+        <td>OKL-02</td>
+        <td>PDF generálás</td>
+        <td class="done">✅ Kész</td>
+        <td>dompdf library</td>
+        <td>Student: letöltés gomb teljesítéskor</td>
+    </tr>
+    <tr>
+        <td>OKL-03</td>
+        <td>Igazolás generálás előadás teljesítésekor</td>
+        <td class="partial">⚠️ Részleges</td>
+        <td>Same service</td>
+        <td>(sablon variáció szükséges)</td>
+    </tr>
+</table>
+
+<h2>🔔 ÉRTESÍTÉSEK</h2>
+<table>
+    <tr>
+        <th style="width:80px">Kód</th>
+        <th style="width:280px">Leírás</th>
+        <th style="width:100px">Státusz</th>
+        <th style="width:280px">Kód Helye</th>
+        <th style="width:280px">Admin Menü</th>
+    </tr>
+    <tr>
+        <td>ERT-01</td>
+        <td>Email értesítés kiírt vizsgáról</td>
+        <td class="partial">⚠️ Részleges</td>
+        <td>ExamNotificationService exists</td>
+        <td>(nincs bekötve admin triggerhez)</td>
+    </tr>
+    <tr>
+        <td>ERT-02</td>
+        <td>Személyre szabott értesítések</td>
+        <td class="notdone">❌ Nincs</td>
+        <td>Nem implementált</td>
+        <td>—</td>
+    </tr>
+    <tr>
+        <td>ERT-03</td>
+        <td>Licenc lejárat figyelmeztetés</td>
+        <td class="notdone">❌ Nincs</td>
+        <td>Nem implementált</td>
+        <td>—</td>
+    </tr>
+</table>
+
+<h2>⚙️ ALAPRENDSZER</h2>
+<table>
+    <tr>
+        <th style="width:80px">Kód</th>
+        <th style="width:280px">Leírás</th>
+        <th style="width:100px">Státusz</th>
+        <th style="width:280px">Kód Helye</th>
+        <th style="width:280px">Admin Menü</th>
+    </tr>
+    <tr>
+        <td>ALA-01</td>
+        <td>Reszponzív felület</td>
+        <td class="partial">⚠️ Részleges</td>
+        <td>custom_style.css</td>
+        <td>(ellenőrzési checkpointnál)</td>
+    </tr>
+    <tr>
+        <td>ALA-02</td>
+        <td>Admin CRUD</td>
+        <td class="done">✅ Kész</td>
+        <td>All admin controllers</td>
+        <td>(az egész admin panelen)</td>
+    </tr>
+    <tr>
+        <td>ALA-03</td>
+        <td>Admin navigation</td>
+        <td class="done">✅ Kész</td>
+        <td>navigation.blade.php</td>
+        <td>Sidebar menü</td>
+    </tr>
+    <tr>
+        <td>ALA-04</td>
+        <td>Online felhasználói útmutató</td>
+        <td class="done">✅ Kész</td>
+        <td>HelpController</td>
+        <td>Frontend: /help</td>
+    </tr>
+    <tr>
+        <td>ALA-05</td>
+        <td>SSO (Google, Facebook)</td>
+        <td class="done">✅ Kész</td>
+        <td>SocialLoginController</td>
+        <td>Bejelentkezés oldal gombok</td>
+    </tr>
+    <tr>
+        <td>ALA-06</td>
+        <td>MKSZ stáb oktatása</td>
+        <td class="notdone">❌ Nincs</td>
+        <td>Dokumentációs feladat</td>
+        <td>—</td>
+    </tr>
+</table>
+
+<h2>🗂️ ADMIN MENÜ STRUKTÚRA</h2>
+<table>
+    <tr>
+        <th>Menüpont</th>
+        <th>Almenük</th>
+    </tr>
+    <tr>
+        <td>📊 Dashboard</td>
+        <td>—</td>
+    </tr>
+    <tr>
+        <td>📂 Category</td>
+        <td>—</td>
+    </tr>
+    <tr>
+        <td>📚 Course</td>
+        <td>Manage Courses, Add New Course, Coupons, <strong>Kötelező tananyagok</strong></td>
+    </tr>
+    <tr>
+        <td>📝 Student enrollment</td>
+        <td>Enrollment History, Enroll student</td>
+    </tr>
+    <tr>
+        <td>💰 Payment Report</td>
+        <td>Offline payments, Admin Revenue, Instructor Revenue, Payment History</td>
+    </tr>
+    <tr>
+        <td>👥 Users</td>
+        <td>Admin, Instructor, Student, <strong>Felhasználói csoportok</strong></td>
+    </tr>
+    <tr>
+        <td>💬 Message</td>
+        <td>—</td>
+    </tr>
+    <tr>
+        <td>📇 Contacts</td>
+        <td>—</td>
+    </tr>
+    <tr>
+        <td>📰 Blogs</td>
+        <td>Manage Blogs, Pending Blogs, Category, Settings</td>
+    </tr>
+    <tr>
+        <td>🧠 Knowledge Base</td>
+        <td>—</td>
+    </tr>
+    <tr>
+        <td>📋 Vizsgák</td>
+        <td>Vizsgák kezelése, Új vizsga, Kategóriák, Kérdések, Kérdés importálás, Visszajelzések, Riportok</td>
+    </tr>
+    <tr style="background-color: #E2EFDA;">
+        <td><strong>🪪 Licencek (ÚJ)</strong></td>
+        <td><strong>Licenc típusok, Felhasználói licencek, Keretek, Keretbesorolások, Személyes képzések</strong></td>
+    </tr>
+    <tr>
+        <td>⚙️ Settings</td>
+        <td>System, Website, Payment, Language, SMTP, Certificate, Player, Vimeo, SEO, stb.</td>
+    </tr>
+</table>
+
+</body>
+</html>

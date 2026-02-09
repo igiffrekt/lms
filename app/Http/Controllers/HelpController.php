@@ -16,29 +16,29 @@ class HelpController extends Controller
             'icon' => 'fi-rr-book-open-cover',
             'articles' => [
                 'elso-lepesek' => [
-                    'title' => 'Elso lepesek',
+                    'title' => 'Első lépések',
                     'content' => 'help.articles.elso-lepesek'
                 ],
                 'profil-beallitasok' => [
-                    'title' => 'Profil beallitasok',
+                    'title' => 'Profil beállítások',
                     'content' => 'help.articles.profil-beallitasok'
                 ],
             ]
         ],
         'licenc' => [
-            'title' => 'Licenc es kreditpontok',
+            'title' => 'Licenc és kreditpontok',
             'icon' => 'fi-rr-id-badge',
             'articles' => [
                 'licenc-attekintes' => [
-                    'title' => 'Licenc attekintes',
+                    'title' => 'Licenc áttekintés',
                     'content' => 'help.articles.licenc-attekintes'
                 ],
                 'kreditpont-gyujtes' => [
-                    'title' => 'Kreditpont gyujtes',
+                    'title' => 'Kreditpont gyűjtés',
                     'content' => 'help.articles.kreditpont-gyujtes'
                 ],
                 'licenc-megujitas' => [
-                    'title' => 'Licenc megujitas',
+                    'title' => 'Licenc megújítás',
                     'content' => 'help.articles.licenc-megujitas'
                 ],
             ]
@@ -48,25 +48,25 @@ class HelpController extends Controller
             'icon' => 'fi-rr-play-circle',
             'articles' => [
                 'kurzus-inditas' => [
-                    'title' => 'Kurzus inditas',
+                    'title' => 'Kurzus indítás',
                     'content' => 'help.articles.kurzus-inditas'
                 ],
                 'video-megtekintes' => [
-                    'title' => 'Video megtekintes',
+                    'title' => 'Videó megtekintés',
                     'content' => 'help.articles.video-megtekintes'
                 ],
             ]
         ],
         'vizsgak' => [
-            'title' => 'Vizsgak',
+            'title' => 'Vizsgák',
             'icon' => 'fi-rr-document-signed',
             'articles' => [
                 'vizsga-tipusok' => [
-                    'title' => 'Vizsga tipusok',
+                    'title' => 'Vizsga típusok',
                     'content' => 'help.articles.vizsga-tipusok'
                 ],
                 'vizsgazas-menete' => [
-                    'title' => 'Vizsgazas menete',
+                    'title' => 'Vizsgázás menete',
                     'content' => 'help.articles.vizsgazas-menete'
                 ],
             ]

@@ -1,0 +1,45 @@
+# Version control
+.git
+.gitattributes
+
+# Dependencies (installed during build)
+vendor
+node_modules
+
+# Environment (mounted or set via platform)
+.env
+
+# Logs and cache (regenerated at runtime)
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+
+# Project planning and documentation
+.planning/
+docs/
+tests/
+
+# IDE and tooling
+.claude/
+.editorconfig
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Docker files (no need to copy into image)
+docker-compose.yml
+docker-compose.*.yml
+railway.toml
+
+# Misc
+*.md
+MKSZ_LMS_Kovetelmenylista.xls
+EXAMPLES.html
+requirements_list.csv
+phpunit.xml

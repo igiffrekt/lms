@@ -1,10 +1,5 @@
 <?php
 
-use App\Http\Controllers\Admin\BootcampCategoryController;
-use App\Http\Controllers\Admin\BootcampController;
-use App\Http\Controllers\Admin\BootcampLiveClassController;
-use App\Http\Controllers\Admin\BootcampModuleController;
-use App\Http\Controllers\Admin\BootcampResourceController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\OfflinePaymentController;
@@ -12,7 +7,6 @@ use App\Http\Controllers\Admin\OpenAiController;
 use App\Http\Controllers\Admin\PageBuilderController;
 use App\Http\Controllers\Admin\QuestionController;
 use App\Http\Controllers\Admin\QuizController;
-use App\Http\Controllers\Admin\TeamTrainingController;
 use App\Http\Controllers\BlogCategoryController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
@@ -23,13 +17,11 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\frontend\LanguageController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LiveClassController;
-use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\Updater;
 use App\Http\Controllers\UsersController;
-use App\Http\Controllers\Admin\TutorBookingController;
 use App\Http\Controllers\Admin\KnowledgeBaseController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\ExamController;
@@ -50,6 +42,11 @@ use Illuminate\Support\Facades\Route;
  */
 
 Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
+
+    // DEBUG: Test route - REMOVE AFTER TESTING
+    Route::get('test-admin', function(){
+        return 'Admin middleware passed! You are: ' . auth()->user()->email;
+    });
 
     //dashboard
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -78,7 +75,7 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
     Route::post('course/approval/{id}', [CourseController::class, 'approval'])->name('course.approval');
 
     //invoice
-    Route::get('invoice/{id?}', [InvoiceController::class, 'invoice'])->name('invoice');
+    Route::get('invoice/{id?}', [InvoiceController::class, 'invoice'])->name('admin.invoice');
 
     Route::controller(Updater::class)->middleware('auth', 'verified')->group(function () {
 
@@ -128,16 +125,8 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::post('instructor/update/{id}', 'instructor_update')->name('instructor.update');
         Route::get('instructor/delete/{id}', 'instructor_delete')->name('instructor.delete');
         Route::get('instructor/view_course', 'instructor_view_course')->name('instructor.course');
-        Route::get('instructor_payout', 'instructor_payout')->name('instructor.payout');
-        Route::get('instructor_payout/filter', 'instructor_payout_filter')->name('instructor.payout.filter');
-        Route::get('instructor_payout/invoice/{id?}', 'instructor_payout_invoice')->name('instructor.payout.invoice');
-        Route::post('instructor_payment', 'instructor_payment')->name('instructor.payment');
         Route::get('instructor_setting', 'instructor_setting')->name('instructor.setting');
         Route::post('instructor/setting/store', 'instructor_setting_store')->name('instructor.setting.store');
-        Route::get('instructor_application', 'instructor_application')->name('instructor.application');
-        Route::get('instructor_application/approve/{id}', 'instructor_application_approve')->name('instructor.application.approve');
-        Route::get('instructor_application/delete/{id}', 'instructor_application_delete')->name('instructor.application.delete');
-        Route::get('instructor_application/document/download/{id}', 'instructor_application_download')->name('instructor.application.download');
         Route::get('instructor/{id}/revoke-access', 'revokeAccess')->name('instructor.revoke_access');
 
         // Student route
@@ -172,22 +161,6 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         // purchase history
         Route::get('purchase_history', 'purchase_history')->name('purchase.history');
         Route::get('purchase_history/invoice/{id?}', 'purchase_history_invoice')->name('purchase.history.invoice');
-    });
-
-    // newsletter
-    Route::controller(NewsletterController::class)->group(function () {
-        Route::get('newsletters', 'index')->name('newsletter');
-        Route::post('newsletter-statistics', 'newsletter_statistics')->name('newsletter_statistics');
-        Route::post('newsletter/store', 'store')->name('newsletter.store');
-        Route::get('newsletters/delete/{id}', 'delete')->name('newsletter.delete');
-        Route::post('newsletter/update/{id}', 'update')->name('newsletter.update');
-
-        Route::get('newsletter/subscribers', 'subscribers')->name('subscribed_user');
-        Route::get('subscribed_user/delete/{id}', 'subscribed_user_delete')->name('subscribed_user.delete');
-        Route::get('newsletters_form', 'newsletters_form')->name('newsletters.form');
-        Route::get('get_user', 'get_user')->name('get.user');
-
-        Route::post('send/newsletters', 'send_newsletters')->name('send.newsletters');
     });
 
     // blogs route
@@ -321,7 +294,7 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
     Route::controller(MessageController::class)->group(function () {
         Route::post('message/store', 'store')->name('message.store');
         Route::post('message/thread/store', 'thread_store')->name('message.thread.store');
-        Route::get('message/{message_thread?}', 'message')->name('message');
+        Route::get('message/{message_thread?}', 'message')->name('admin.message');
     });
 
     Route::controller(SeoController::class)->group(function () {
@@ -371,98 +344,6 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
         Route::get('course/question/sort/', 'sort')->name('course.question.sort');
 
         Route::get('load/question/type/', 'load_type')->name('load.question.type');
-    });
-
-    // bootcamp category
-    Route::controller(BootcampCategoryController::class)->group(function () {
-        Route::get('bootcamp/categories', 'index')->name('bootcamp.categories');
-        Route::post('bootcamp/category/store', 'store')->name('bootcamp.category.store');
-        Route::get('bootcamp/category/delete/{id}', 'delete')->name('bootcamp.category.delete');
-        Route::post('bootcamp/category/update/{id}', 'update')->name('bootcamp.category.update');
-    });
-
-    // bootcamp
-    Route::controller(BootcampController::class)->group(function () {
-        Route::get('bootcamps/{type?}', 'index')->name('bootcamps');
-        Route::get('bootcamp/create', 'create')->name('bootcamp.create');
-        Route::get('bootcamp/edit/{id}', 'edit')->name('bootcamp.edit');
-        Route::post('bootcamp/store', 'store')->name('bootcamp.store');
-        Route::get('bootcamp/delete/{id}', 'delete')->name('bootcamp.delete');
-        Route::post('bootcamp/update/{id}', 'update')->name('bootcamp.update');
-        Route::get('bootcamp/status/{id}', 'status')->name('bootcamp.status');
-        Route::get('bootcamp/duplicate/{id}', 'duplicate')->name('bootcamp.duplicate');
-        Route::get('bootcamp/purchase/history', 'purchase_history')->name('bootcamp.purchase.history');
-        Route::get('bootcamp/purchase/invoice/{id}', 'invoice')->name('bootcamp.purchase.invoice');
-    });
-
-    // bootcamp module
-    Route::controller(BootcampModuleController::class)->group(function () {
-        Route::post('bootcamp/module/store', 'store')->name('bootcamp.module.store');
-        Route::get('bootcamp/module/delete/{id}', 'delete')->name('bootcamp.module.delete');
-        Route::post('bootcamp/module/update/{id}', 'update')->name('bootcamp.module.update');
-        Route::get('bootcamp/module/sort', 'sort')->name('bootcamp.module.sort');
-    });
-
-    // bootcamp live class
-    Route::controller(BootcampLiveClassController::class)->group(function () {
-        Route::post('bootcamp/live-class/store', 'store')->name('bootcamp.live.class.store');
-        Route::get('bootcamp/live-class/delete/{id}', 'delete')->name('bootcamp.live.class.delete');
-        Route::post('bootcamp/live-class/update/{id}', 'update')->name('bootcamp.live.class.update');
-        Route::get('bootcamp/live-class/sort', 'sort')->name('bootcamp.live.class.sort');
-
-        Route::get('bootcamp/live/class/join/{topic}', 'join_class')->name('bootcamp.live.class.join');
-        Route::get('bootcamp/live/class/end/{id}', 'stop_class')->name('bootcamp.class.end');
-        Route::get('update/on/class/end/', 'update_on_end_class')->name('update.on.end.class');
-    });
-
-    // bootcamp resource
-    Route::controller(BootcampResourceController::class)->group(function () {
-        Route::post('bootcamp/resource/store', 'store')->name('bootcamp.resource.store');
-        Route::get('bootcamp/resource/delete/{id}', 'delete')->name('bootcamp.resource.delete');
-        Route::get('bootcamp/resource/download/{id}', 'download')->name('bootcamp.resource.download');
-    });
-
-    // team training
-    Route::controller(TeamTrainingController::class)->group(function () {
-        Route::get('team-packages', 'index')->name('team.packages');
-        Route::view('team-packages/create', 'admin.team_training.create')->name('team.packages.create');
-        Route::post('team-packages/store', 'store')->name('team.packages.store');
-        Route::get('team-packages/purchase/history', 'purchase_history')->name('team.packages.purchase.history');
-
-        Route::middleware(['record.exists:team_training_packages,id,user_id'])->group(function () {
-            Route::get('team-packages/edit/{id}', 'edit')->name('team.packages.edit');
-            Route::post('team-packages/update/{id}', 'update')->name('team.packages.update');
-            Route::get('team-packages/delete/{id}', 'delete')->name('team.packages.delete');
-            Route::get('team-packages/duplicate/{id}', 'duplicate')->name('team.packages.duplicate');
-            Route::get('team-packages/toggle-status/{id}', 'toggle_status')->name('team.toggle.status');
-            Route::get('team-packages/purchase/invoice/{id}', 'invoice')->name('team.packages.purchase.invoice');
-        });
-
-        Route::get('get-courses-by-privacy/', 'get_courses')->name('get.courses.by.privacy');
-        Route::get('get-courses-price/', 'get_course_price')->name('get.course.price');
-    });
-
-    // tutor booking
-    Route::controller(TutorBookingController::class)->group(function () {
-
-        // subjects route
-        Route::get('tutor-booking/subjects', 'subjects')->name('tutor_subjects');
-        Route::get('tutor-booking/subject/create', 'tutor_subject_create')->name('tutor_subject_create');
-        Route::post('tutor-booking/subject/store', 'tutor_subject_store')->name('tutor_subject_store');
-        Route::get('tutor-booking/subject/edit', 'tutor_subject_edit')->name('tutor_subject_edit');
-        Route::post('tutor-booking/subject/update/{id}', 'tutor_subject_update')->name('tutor_subject_update');
-        Route::get('tutor-booking/subject/subject-status-update/{id}/{status}', 'tutor_subject_status')->name('tutor_subject_status');
-        Route::get('tutor-booking/subject/delete/{id}', 'tutor_subject_delete')->name('tutor_subject_delete');
-
-        //category route
-        Route::get('tutor-booking/tutor-categories', 'tutor_categories')->name('tutor_categories');
-        Route::get('tutor-booking/category/create', 'tutor_category_create')->name('tutor_category_create');
-        Route::post('tutor-booking/category/store', 'tutor_category_store')->name('tutor_category_store');
-        Route::get('tutor-booking/category/edit', 'tutor_category_edit')->name('tutor_category_edit');
-        Route::post('tutor-booking/category/update/{id}', 'tutor_category_update')->name('tutor_category_update');
-        Route::get('tutor-booking/category/category-status-update/{id}/{status}', 'tutor_category_status')->name('tutor_category_status');
-        Route::get('tutor-booking/category/delete/{id}', 'tutor_category_delete')->name('tutor_category_delete');
-
     });
 
     //new route for knowledge
@@ -605,12 +486,12 @@ Route::name('admin.')->prefix('admin')->middleware('admin')->group(function () {
 
     // Exam Results (VIZ-18 - Export, Results View)
     Route::controller(ExamResultController::class)->group(function () {
-        Route::get('exam-reports', 'reports')->name('admin.exam_reports');
-        Route::get('exam-reports/export-pdf', 'exportReportsPdf')->name('admin.exam_reports.export_pdf');
-        Route::get('exams/{examId}/results', 'index')->name('admin.exam_result.index');
-        Route::get('exams/{examId}/results/export', 'export')->name('admin.exam_result.export');
-        Route::get('exams/{examId}/results/{attemptId}', 'detail')->name('admin.exam_result.detail');
-        Route::get('exams/{examId}/results/{attemptId}/pdf', 'exportPdf')->name('admin.exam_result.pdf');
+        Route::get('exam-reports', 'reports')->name('exam_reports');
+        Route::get('exam-reports/export-pdf', 'exportReportsPdf')->name('exam_reports.export_pdf');
+        Route::get('exams/{examId}/results', 'index')->name('exam_result.index');
+        Route::get('exams/{examId}/results/export', 'export')->name('exam_result.export');
+        Route::get('exams/{examId}/results/{attemptId}', 'detail')->name('exam_result.detail');
+        Route::get('exams/{examId}/results/{attemptId}/pdf', 'exportPdf')->name('exam_result.pdf');
     });
 
     // Exam Question Comments (VIZ-16 - User feedback management)

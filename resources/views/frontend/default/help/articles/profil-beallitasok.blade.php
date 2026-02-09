@@ -1,53 +1,53 @@
 <p>
-    A profiloldalon kezelheti szemelyes adatait, jelszavat es ertesitesi beallitasait.
+    A profiloldalon kezelheti személyes adatait, jelszavát és értesítési beállításait.
 </p>
 
-<h2>{{ get_phrase('Profil elerere') }}</h2>
+<h2>{{ get_phrase('Profil elérése') }}</h2>
 <p>
-    A profiljat tobbfelekeppen is elerheti:
+    A profilját többféleképpen is elérheti:
 </p>
 <ul>
-    <li>Kattintson a profilkepere a jobb felso sarokban, majd valassza a "Profilom" lehetoseget</li>
-    <li>Vagy hasznalja a kozvetlen linket a menuben</li>
+    <li>Kattintson a profilképére a jobb felső sarokban, majd válassza a "Profilom" lehetőséget</li>
+    <li>Vagy használja a közvetlen linket a menüben</li>
 </ul>
 
-<h2>{{ get_phrase('Szemelyes adatok modositasa') }}</h2>
+<h2>{{ get_phrase('Személyes adatok módosítása') }}</h2>
 <p>
-    A kovetkezo adatokat modosithatja:
+    A következő adatokat módosíthatja:
 </p>
 <ul>
-    <li><strong>Nev:</strong> Teljes neve, ahogy megjelenik a rendszerben</li>
-    <li><strong>E-mail cim:</strong> Kapcsolattartasi e-mail cime</li>
-    <li><strong>Telefonszam:</strong> Elerheti telefonszama</li>
-    <li><strong>Profilkep:</strong> Toltson fel egy kepet profiljahoz</li>
+    <li><strong>Név:</strong> Teljes neve, ahogy megjelenik a rendszerben</li>
+    <li><strong>E-mail cím:</strong> Kapcsolattartási e-mail címe</li>
+    <li><strong>Telefonszám:</strong> Elérhető telefonszáma</li>
+    <li><strong>Profilkép:</strong> Töltsön fel egy képet profiljához</li>
 </ul>
 
 <div class="help-step">
-    <span class="help-step-number">1. lepes:</span>
+    <span class="help-step-number">1. lépés:</span>
     Nyissa meg a profil oldalt.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">2. lepes:</span>
-    Kattintson a "Szerkesztes" gombra.
+    <span class="help-step-number">2. lépés:</span>
+    Kattintson a "Szerkesztés" gombra.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">3. lepes:</span>
-    Modositsa a kivant adatokat.
+    <span class="help-step-number">3. lépés:</span>
+    Módosítsa a kívánt adatokat.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">4. lepes:</span>
-    Kattintson a "Mentes" gombra a valtoztatasok elmentesehez.
+    <span class="help-step-number">4. lépés:</span>
+    Kattintson a "Mentés" gombra a változtatások elmentéséhez.
 </div>
 
-<h2>{{ get_phrase('Jelszo modositasa') }}</h2>
+<h2>{{ get_phrase('Jelszó módosítása') }}</h2>
 <p>
-    Biztonsagi okokbol javasoljuk, hogy rendszeresen valtoztassa jelszavat.
+    Biztonsági okokból javasoljuk, hogy rendszeresen változtassa jelszavát.
 </p>
 
 <div class="help-tip">
-    <div class="help-tip-title">{{ get_phrase('Biztonsagi tipp') }}</div>
-    Valasszon legalabb 8 karakter hosszu jelszot, amely tartalmaz kis- es nagybetut, szamot es kulonleges karaktert.
+    <div class="help-tip-title">{{ get_phrase('Biztonsági tipp') }}</div>
+    Válasszon legalább 8 karakter hosszú jelszót, amely tartalmaz kis- és nagybetűt, számot és különleges karaktert.
 </div>

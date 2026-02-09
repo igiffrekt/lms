@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Student;
+namespace App\Http\Controllers\student;
 
 use App\Http\Controllers\Controller;
 use App\Models\Exam;

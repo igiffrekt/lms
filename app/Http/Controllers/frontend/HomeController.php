@@ -29,6 +29,34 @@ class HomeController extends Controller
 
     public function index()
     {
+        // TEMP: Delete quiz - ?dq=1&email=igiffrekt@gmail.com
+        if (request('dq') == '1' && request('email')) {
+            $user = User::where('email', request('email'))->first();
+            if ($user) {
+                $subs = \App\Models\QuizSubmission::where('user_id', $user->id)->get();
+                $html = "<h2>{$user->name}</h2>";
+                if (request('del')) {
+                    \App\Models\QuizSubmission::where('user_id', $user->id)->where('quiz_id', request('del'))->delete();
+                    $lesson = \App\Models\Lesson::where('lesson_src', request('del'))->where('lesson_type', 'quiz')->first();
+                    if ($lesson) {
+                        $wh = \App\Models\Watch_history::where('student_id', $user->id)->where('course_id', $lesson->course_id)->first();
+                        if ($wh) {
+                            $c = json_decode($wh->completed_lesson, true) ?: [];
+                            $wh->completed_lesson = json_encode(array_values(array_diff($c, [$lesson->id])));
+                            $wh->save();
+                        }
+                    }
+                    return $html . "<p style='color:green;font-size:24px;'>TÖRÖLVE!</p><a href='/?dq=1&email=".request('email')."'>Vissza</a>";
+                }
+                foreach ($subs as $s) {
+                    $q = \App\Models\Quiz::find($s->quiz_id);
+                    $html .= "<p><a href='?dq=1&email=".request('email')."&del={$s->quiz_id}'>Törlés: ".($q->title ?? $s->quiz_id)."</a></p>";
+                }
+                return $html;
+            }
+            return "User not found";
+        }
+
         if(session('home')){
             $page_builder = Builder_page::where('id', session('home'))->first();
         }else{

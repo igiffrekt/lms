@@ -1,8 +1,70 @@
 @if (isset($lesson_details->lesson_type))
+    @php
+        // Check if this lesson is completed
+        $lesson_history = App\Models\Watch_history::where('course_id', $course_details->id)
+            ->where('student_id', auth()->user()->id)
+            ->first();
+        $completed_lesson_arr = $lesson_history ? json_decode($lesson_history->completed_lesson, true) : [];
+        $completed_lesson_arr = is_array($completed_lesson_arr) ? $completed_lesson_arr : [];
+        $is_lesson_completed = in_array($lesson_details->id, $completed_lesson_arr);
+
+        // Get next lesson for navigation
+        $current_section = App\Models\Lesson::where('id', $lesson_details->id)->value('section_id');
+        $next_lesson = App\Models\Lesson::where('section_id', $current_section)
+            ->where('sort', '>', $lesson_details->sort ?? 0)
+            ->orderBy('sort')
+            ->first();
+
+        // If no next lesson in current section, check next sections
+        if (!$next_lesson) {
+            $current_section_sort = App\Models\Section::where('id', $current_section)->value('sort');
+            $next_sections = App\Models\Section::where('course_id', $course_details->id)
+                ->where('sort', '>', $current_section_sort ?? 0)
+                ->orderBy('sort')
+                ->get();
+
+            foreach ($next_sections as $section) {
+                $next_lesson = App\Models\Lesson::where('section_id', $section->id)
+                    ->orderBy('sort')
+                    ->first();
+                if ($next_lesson) break;
+            }
+        }
+    @endphp
+
     @if ($lesson_details->lesson_type == 'text')
+        @php
+            // Show attachment content, or fallback to summary if attachment is empty
+            $text_content = !empty($lesson_details->attachment) ? $lesson_details->attachment : $lesson_details->summary;
+        @endphp
         <div class="course-video-area border-primary">
             <div class="text_show">
-                {!! removeScripts($lesson_details->attachment) !!}
+                {!! removeScripts($text_content) !!}
+            </div>
+
+            {{-- Mark as Complete Button for Text Lessons --}}
+            <div class="lesson-complete-btn">
+                @if ($is_lesson_completed)
+                    @if ($next_lesson)
+                        <a href="{{ route('course.player', ['slug' => $course_details->slug, 'id' => $next_lesson->id]) }}" class="btn-complete" style="background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);">
+                            <span>{{ get_phrase('Következő lecke') }}</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    @else
+                        <button type="button" class="btn-complete completed" disabled>
+                            <i class="fas fa-check-circle"></i>
+                            <span>{{ get_phrase('Tanfolyam befejezve') }}</span>
+                        </button>
+                    @endif
+                @else
+                    <button type="button" class="btn-complete" id="lesson-complete-btn"
+                            data-lesson-id="{{ $lesson_details->id }}"
+                            data-completed="false"
+                            data-next-lesson-url="{{ $next_lesson ? route('course.player', ['slug' => $course_details->slug, 'id' => $next_lesson->id]) : '' }}">
+                        <i class="fas fa-check"></i>
+                        <span>{{ get_phrase('Lecke befejezése') }}</span>
+                    </button>
+                @endif
             </div>
         </div>
     @elseif ($lesson_details->lesson_type == 'video-url')
@@ -64,7 +126,36 @@
             // $img = asset('uploads/lesson_file/attachment/' . $lesson_details->attachment);
             $img = route('course.get_file', ['course_id' => $lesson_details->course_id, 'lesson_id' => $lesson_details->id])
         @endphp
-        <img width="100%" class="max-w-auto" height="auto" src="{{ $img }}" />
+        <div class="course-video-area border-primary">
+            <div class="p-3">
+                <img width="100%" class="max-w-auto" height="auto" src="{{ $img }}" />
+            </div>
+
+            {{-- Mark as Complete Button for Image Lessons --}}
+            <div class="lesson-complete-btn">
+                @if ($is_lesson_completed)
+                    @if ($next_lesson)
+                        <a href="{{ route('course.player', ['slug' => $course_details->slug, 'id' => $next_lesson->id]) }}" class="btn-complete" style="background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);">
+                            <span>{{ get_phrase('Következő lecke') }}</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    @else
+                        <button type="button" class="btn-complete completed" disabled>
+                            <i class="fas fa-check-circle"></i>
+                            <span>{{ get_phrase('Tanfolyam befejezve') }}</span>
+                        </button>
+                    @endif
+                @else
+                    <button type="button" class="btn-complete" id="lesson-complete-btn"
+                            data-lesson-id="{{ $lesson_details->id }}"
+                            data-completed="false"
+                            data-next-lesson-url="{{ $next_lesson ? route('course.player', ['slug' => $course_details->slug, 'id' => $next_lesson->id]) : '' }}">
+                        <i class="fas fa-check"></i>
+                        <span>{{ get_phrase('Lecke befejezése') }}</span>
+                    </button>
+                @endif
+            </div>
+        </div>
     {{--
         Vimeo Video Player Integration (TAN-01 - Video Domain Restriction)
 

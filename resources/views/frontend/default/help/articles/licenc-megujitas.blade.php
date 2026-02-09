@@ -1,53 +1,53 @@
 <p>
-    A licenc megujitashoz ossze kell gyujteni az eloirt szamu kreditpontot a meghatarozott idoszakon belul.
+    A licenc megújításhoz össze kell gyűjteni az előírt számú kreditpontot a meghatározott időszakon belül.
 </p>
 
-<h2>{{ get_phrase('Megujitasi feltelek') }}</h2>
+<h2>{{ get_phrase('Megújítási feltételek') }}</h2>
 <p>
-    A licenc megujitasanak feltetelei:
+    A licenc megújításának feltételei:
 </p>
 <ul>
-    <li><strong>Elegendo kreditpont:</strong> A licenc tipusatol fuggoen meg van hatarozva a szukseges pont</li>
-    <li><strong>Kotelezo tananyagok:</strong> Bizonyos kurzusok elvegzese kotelezo lehet</li>
-    <li><strong>Idohataron belul:</strong> A pontokat a megadott idoszakon belul kell gyujteni</li>
+    <li><strong>Elegendő kreditpont:</strong> A licenc típusától függően meg van határozva a szükséges pont</li>
+    <li><strong>Kötelező tananyagok:</strong> Bizonyos kurzusok elvégzése kötelező lehet</li>
+    <li><strong>Időhatáron belül:</strong> A pontokat a megadott időszakon belül kell gyűjteni</li>
 </ul>
 
-<h2>{{ get_phrase('Automatikus megujitas') }}</h2>
+<h2>{{ get_phrase('Automatikus megújítás') }}</h2>
 <p>
-    Ha osszegyujtotte a szukseges kreditpontokat, a rendszer automatikusan megujitja a licencet. Errol ertesitest kap e-mailben.
+    Ha összegyűjtötte a szükséges kreditpontokat, a rendszer automatikusan megújítja a licencet. Erről értesítést kap e-mailben.
 </p>
 
 <div class="help-step">
-    <span class="help-step-number">1. lepes:</span>
-    Ellenorizze a szukseges kreditpontok szamat a dashboard-on.
+    <span class="help-step-number">1. lépés:</span>
+    Ellenőrizze a szükséges kreditpontok számát a dashboard-on.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">2. lepes:</span>
-    Vegezzen el kurzusokat es vizsgakat a pontok osszegyujtesere.
+    <span class="help-step-number">2. lépés:</span>
+    Végezzen el kurzusokat és vizsgákat a pontok összegyűjtésére.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">3. lepes:</span>
-    Amikor elerte a szukseges pontszamot, a licenc automatikusan megujul.
+    <span class="help-step-number">3. lépés:</span>
+    Amikor elérte a szükséges pontszámot, a licenc automatikusan megújul.
 </div>
 
-<h2>{{ get_phrase('Lejart licenc') }}</h2>
+<h2>{{ get_phrase('Lejárt licenc') }}</h2>
 <p>
-    Ha a licence lejart es nem gyujtotte ossze a szukseges pontokat:
+    Ha a licence lejárt és nem gyűjtötte össze a szükséges pontokat:
 </p>
 <ul>
-    <li>A licenc "lejart" allapotba kerul</li>
-    <li>Nem ferhet hozza bizonyos funkciokhoz</li>
-    <li>A pontgyujtesst folytathatja a reaktivalashoz</li>
+    <li>A licenc "lejárt" állapotba kerül</li>
+    <li>Nem férhet hozzá bizonyos funkciókhoz</li>
+    <li>A pontgyűjtést folytathatja a reaktiváláshoz</li>
 </ul>
 
 <div class="help-tip">
-    <div class="help-tip-title">{{ get_phrase('Figyelmezetes') }}</div>
-    A rendszer automatikusan ertesiti Ont, ha a licence hamarosan lejar. Figyelje az e-mailjeit es a dashboard uzenetet!
+    <div class="help-tip-title">{{ get_phrase('Figyelmeztetés') }}</div>
+    A rendszer automatikusan értesíti Önt, ha a licence hamarosan lejár. Figyelje az e-mailjeit és a dashboard üzenetét!
 </div>
 
 <h2>{{ get_phrase('Kapcsolat') }}</h2>
 <p>
-    Ha kerdesei vannak a licenc megujitassal kapcsolatban, vegye fel a kapcsolatot az ugyfelszolgalattal.
+    Ha kérdései vannak a licenc megújítással kapcsolatban, vegye fel a kapcsolatot az ügyfélszolgálattal.
 </p>

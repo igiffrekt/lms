@@ -2,24 +2,19 @@
 
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\frontend\HomeController;
-use App\Http\Controllers\student\BecomeInstructorController;
 use App\Http\Controllers\student\BlogCommentController;
 use App\Http\Controllers\student\BlogController;
-use App\Http\Controllers\student\BootcampPurchaseController;
 use App\Http\Controllers\student\CartController;
 use App\Http\Controllers\student\InvoiceController;
 use App\Http\Controllers\student\LiveClassController;
 use App\Http\Controllers\student\MessageController;
-use App\Http\Controllers\student\MyBootcampsController;
 use App\Http\Controllers\student\MyCoursesController;
 use App\Http\Controllers\student\MyProfileController;
-use App\Http\Controllers\student\MyTeamPackageController;
 use App\Http\Controllers\student\OfflinePaymentController;
 use App\Http\Controllers\student\PurchaseController;
 use App\Http\Controllers\student\QuizController;
 use App\Http\Controllers\student\ReviewController;
 use App\Http\Controllers\student\WishListController;
-use App\Http\Controllers\student\TutorBookingController;
 use App\Http\Controllers\student\DashboardController;
 use App\Http\Controllers\student\InPersonTrainingController;
 use Illuminate\Support\Facades\Route;
@@ -97,61 +92,16 @@ Route::middleware(['auth'])->group(function () {
 
     // message
     Route::controller(MessageController::class)->group(function () {
-        Route::get('/message', 'index')->name('message');
+        Route::get('/message', 'index')->name('student.message');
         Route::post('/message/store', 'store')->name('message.store');
         Route::get('/message/fetch', 'fetch_message')->name('message.fetch');
         Route::post('/message/search/student', 'search_student')->name('search.student');
         Route::get('/message/inbox/{user_id}', 'inbox')->name('message.inbox');
     });
 
-    // become instructor
-    Route::controller(BecomeInstructorController::class)->group(function () {
-        Route::get('/become-an-instructor', 'index')->name('become.instructor');
-        Route::post('/become-an-instructor/store', 'store')->name('become.instructor.store');
-    });
-
     // live class
     Route::controller(LiveClassController::class)->group(function () {
         Route::get('live-class/join/{id}', 'live_class_join')->name('live.class.join');
-    });
-
-    // my bootcamp routes
-    Route::controller(MyBootcampsController::class)->group(function () {
-        Route::get('my-bootcamps/', 'index')->name('my.bootcamps');
-        Route::get('my-bootcamps/details/{slug?}', 'show')->name('my.bootcamp.details');
-        Route::get('my-bootcamps/invoice/{id}', 'invoice')->name('my.bootcamp.invoice');
-        Route::get('bootcamp/live/class/join/{topic}', 'join_class')->name('bootcamp.live.class.join');
-        Route::get('bootcamp/resource/download/{id}', 'download')->name('bootcamp.resource.download');
-        Route::get('bootcamp/resource/play/{file}', 'play')->name('bootcamp.resource.play');
-    });
-
-    // purchase bootcamp routes
-    Route::controller(BootcampPurchaseController::class)->group(function () {
-        Route::get('purchase/bootcamp/{id}', 'purchase')->name('purchase.bootcamp');
-        Route::get('bootcamp/purchase/history', 'purchase_history')->name('bootcamp.purchase.history');
-        Route::get('bootcamp/invoice/{id}', 'invoice')->name('bootcamp.invoice');
-    });
-
-    // my team packages
-    Route::controller(MyTeamPackageController::class)->group(function () {
-        Route::get('my-team-packages/', 'index')->name('my.team.packages');
-        Route::get('my-team-packages/details/{slug}', 'show')->name('my.team.packages.details')
-            ->middleware('record.exists:team_training_packages,slug');
-        Route::get('my-team-packages/search/members/{package_id?}', 'search_members')->name('search.package.members');
-        Route::get('my-team-packages/{action}/members', 'member_action')->name('my.team.packages.members.action');
-        Route::get('purchase/team-package/{id}', 'purchase')->name('purchase.team.package');
-        Route::get('my-team-packages/invoice/{id}', 'invoice')->name('team.package.invoice')
-            ->middleware('record.exists:team_package_purchases,id');
-    });
-
-    // tutor booking
-    Route::controller(TutorBookingController::class)->group(function () {
-        Route::get('my-bookings', 'my_bookings')->name('my_bookings');
-        Route::get('booking-invoice/{id}', 'booking_invoice')->name('booking_invoice');
-        Route::get('purchase/schedule/{id}', 'purchase')->name('purchase_schedule');
-        Route::get('my-bookings/tution-class/join/{booking_id}', 'join_class')->name('tution_class.join');
-
-        Route::post('tutor-review', 'tutor_review')->name('tutor_review');
     });
 
     // in-person training

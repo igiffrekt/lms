@@ -1,53 +1,53 @@
 <p>
-    Udvozoljuk a platformunkon! Ez az utmutato segit az elso lepesei megteteleben.
+    Üdvözöljük a platformunkon! Ez az útmutató segít az első lépései megtételében.
 </p>
 
-<h2>{{ get_phrase('Regisztracio es bejelentkezes') }}</h2>
+<h2>{{ get_phrase('Regisztráció és bejelentkezés') }}</h2>
 <p>
-    A platform hasznalatahoz eloszor regisztralni kell. A regisztracio soran adja meg e-mail cimet es valasszon egy biztonsagos jelszot.
+    A platform használatához először regisztrálni kell. A regisztráció során adja meg e-mail címét és válasszon egy biztonságos jelszót.
 </p>
 
 <div class="help-step">
-    <span class="help-step-number">1. lepes:</span>
-    Kattintson a "Bejelentkezes" gombra az oldal jobb felso sarkaban.
+    <span class="help-step-number">1. lépés:</span>
+    Kattintson a "Bejelentkezés" gombra az oldal jobb felső sarkában.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">2. lepes:</span>
-    Valassza a "Regisztracio" lehetoseget, ha meg nincs fiokja.
+    <span class="help-step-number">2. lépés:</span>
+    Válassza a "Regisztráció" lehetőséget, ha még nincs fiókja.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">3. lepes:</span>
-    Toltse ki az adatait es kattintson a "Regisztracio" gombra.
+    <span class="help-step-number">3. lépés:</span>
+    Töltse ki az adatait és kattintson a "Regisztráció" gombra.
 </div>
 
 <div class="help-step">
-    <span class="help-step-number">4. lepes:</span>
-    Erositsen meg e-mail cimet a kapott levelben talalhato linkre kattintva.
+    <span class="help-step-number">4. lépés:</span>
+    Erősítse meg e-mail címét a kapott levélben található linkre kattintva.
 </div>
 
-<h2>{{ get_phrase('A fooldal attekintese') }}</h2>
+<h2>{{ get_phrase('A főoldal áttekintése') }}</h2>
 <p>
-    Bejelentkezes utan a foodalon talalhato:
+    Bejelentkezés után a főoldalon található:
 </p>
 <ul>
-    <li><strong>Kurzusok:</strong> Bongesszen az elerheto tananyagok kozott</li>
-    <li><strong>Sajat kurzusok:</strong> Tekintse meg a mar megkezdett tananyagait</li>
-    <li><strong>Profil:</strong> Kezelje szemelyes adatait es licenceit</li>
+    <li><strong>Kurzusok:</strong> Böngésszen az elérhető tananyagok között</li>
+    <li><strong>Saját kurzusok:</strong> Tekintse meg a már megkezdett tananyagait</li>
+    <li><strong>Profil:</strong> Kezelje személyes adatait és licenceit</li>
 </ul>
 
-<h2>{{ get_phrase('Navigacio') }}</h2>
+<h2>{{ get_phrase('Navigáció') }}</h2>
 <p>
-    A fomenu segitsegevel konnyen elerhet minden fontos funkcioit:
+    A főmenü segítségével könnyen elérhet minden fontos funkciót:
 </p>
 <ul>
-    <li><strong>Fooldal:</strong> Visszater a kezdolapra</li>
-    <li><strong>Kurzusok:</strong> Az osszes elerheto tananyag listaja</li>
-    <li><strong>Segitseg:</strong> Felhasznaloi utmutato es GYIK</li>
+    <li><strong>Főoldal:</strong> Visszatér a kezdőlapra</li>
+    <li><strong>Kurzusok:</strong> Az összes elérhető tananyag listája</li>
+    <li><strong>Segítség:</strong> Felhasználói útmutató és GYIK</li>
 </ul>
 
 <div class="help-tip">
     <div class="help-tip-title">{{ get_phrase('Tipp') }}</div>
-    A gyorsabb navigaciohoz hasznalja a kereso mezot az oldal tetejen, ahol rav kereshet kurzusokra es temakra.
+    A gyorsabb navigációhoz használja a kereső mezőt az oldal tetején, ahol rákereshet kurzusokra és témákra.
 </div>

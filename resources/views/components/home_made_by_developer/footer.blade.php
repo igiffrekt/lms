@@ -72,6 +72,7 @@
                                     </a>
                                 </li>
                             </ul>
+                            {{-- MKSZ: Newsletter feature not used in this LMS
                             <div class="newslater-bottom">
                                 <h4 class="builder-editable" builder-identity="2">{{ get_phrase('Newsletter') }}</h4>
                                 <p class="description builder-editable" builder-identity="3">{{ get_phrase("Subscribe to stay tuned for new web design and latest updates. Let's do it!") }}</p>
@@ -85,6 +86,7 @@
                                     @endif
                                 </form>
                             </div>
+                            --}}
                         </div>
                     </div>
                 </div>

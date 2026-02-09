@@ -20,18 +20,6 @@ Route::get('/clear-cache', function () {
     return 'Application cache cleared';
 });
 
-// Debug route - remove after fixing
-Route::get('/debug-asset', function () {
-    return response()->json([
-        'env_ASSET_URL' => env('ASSET_URL'),
-        'config_asset_url' => config('app.asset_url'),
-        'config_app_url' => config('app.url'),
-        'asset_test' => asset('test.css'),
-        'request_host' => request()->getHost(),
-        'request_url' => request()->url(),
-    ]);
-});
-
 Route::get('home/switch/{id}', [HomeController::class, 'homepage_switcher'])->name('home.switch');
 
 //Redirect route
@@ -60,7 +48,7 @@ Route::get('payment/web_redirect_to_pay_fee', [PaymentController::class, 'webRed
 
 //Installation routes
 Route::controller(InstallController::class)->group(function () {
-    Route::get('/', 'index');
+    Route::get('/install_ended', 'index');
     Route::get('install/step0', 'step0')->name('step0');
     Route::get('install/step1', 'step1')->name('step1');
     Route::get('install/step2', 'step2')->name('step2');
@@ -73,3 +61,12 @@ Route::controller(InstallController::class)->group(function () {
     Route::get('install/success', 'success')->name('success');
 });
 //Installation routes
+
+// DEBUG: Temporary route to check auth status - REMOVE AFTER TESTING
+Route::get('/debug-auth', function() {
+    if (Auth::check()) {
+        $user = Auth::user();
+        return 'Logged in as: ' . $user->email . ' | Role: ' . $user->role . ' | ID: ' . $user->id;
+    }
+    return 'NOT LOGGED IN';
+});

@@ -115,7 +115,7 @@
                             <div id="become-instructor-fields" class="d-none">
                                 <div class="form-group mb-5">
                                     <label for="phone" class="form-label">{{ get_phrase('Phone') }}</label>
-                                    <input class="form-control" id="phone" type="phone" name="phone" placeholder="{{ get_phrase('Enter your phone number') }}" required>
+                                    <input class="form-control" id="phone" type="tel" name="phone" placeholder="{{ get_phrase('Enter your phone number') }}">
                                 </div>
                                 <div class="form-group mb-5">
                                     <label for="document" class="form-label">{{ get_phrase('Document') }} <small>(doc, docs, pdf, txt, png, jpg, jpeg)</small></label>

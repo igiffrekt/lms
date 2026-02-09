@@ -1,5 +1,5 @@
 @extends('layouts.default')
-@push('title', get_phrase($articleData['title']) . ' - ' . get_phrase('Segitseg'))
+@push('title', get_phrase($articleData['title']) . ' - ' . get_phrase('Segítség'))
 @push('meta')@endpush
 @push('css')
 <style>
@@ -156,7 +156,7 @@
                     <div class="d-flex">
                         <img src="{{ asset('assets/frontend/images/icon/arrow-right-white.svg') }}" alt="" />
                     </div>
-                    <a href="{{ route('help.index') }}" class="fz-16 fw-500 lh-30 text-white">{{ get_phrase('Segitseg') }}</a>
+                    <a href="{{ route('help.index') }}" class="fz-16 fw-500 lh-30 text-white">{{ get_phrase('Segítség') }}</a>
                 </li>
                 <li class="d-flex align-items-center cg-12">
                     <div class="d-flex">
@@ -183,7 +183,7 @@
                 <!-- Sidebar -->
                 <div class="col-lg-3 mb-4 mb-lg-0">
                     <div class="help-sidebar">
-                        <h4 class="help-sidebar-title">{{ get_phrase('Kategoriak') }}</h4>
+                        <h4 class="help-sidebar-title">{{ get_phrase('Kategóriák') }}</h4>
                         @foreach($allCategories as $catSlug => $cat)
                             <div class="help-sidebar-category">
                                 <div class="help-sidebar-category-title">
@@ -210,7 +210,7 @@
                     <div class="help-content">
                         <a href="{{ route('help.index') }}" class="help-back-link">
                             <i class="fi-rr-arrow-left"></i>
-                            {{ get_phrase('Vissza a Segitseghez') }}
+                            {{ get_phrase('Vissza a Segítséghez') }}
                         </a>
 
                         <h1 class="help-content-title">{{ get_phrase($articleData['title']) }}</h1>
